@@ -20,6 +20,17 @@ button{cursor:pointer}
 h1,h2,h3{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.pl-c.s,.pl-c.s.we{background:color-mix(in srgb,var(--t) 17%,transparent)}
+.pl-c.s:hover{background:var(--lime-soft)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.lg{display:flex;gap:9px;align-items:flex-start;font-size:13px}
+.lg>i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:3px}
+.lg b{display:block}.lg small,.lg span{display:block;color:var(--muted);font-size:12px}
+.lg span b{display:inline;color:var(--ink)}
+.docpage{white-space:pre-wrap;font:14px/1.55 Georgia,'Times New Roman',serif;border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#fff;min-height:280px;outline:none}
+@media print{body>*:not(#veil){display:none!important}#veil{position:static!important;background:none!important;padding:0!important;display:block!important}.sheet{box-shadow:none!important;max-height:none!important;width:auto!important;overflow:visible!important}.sh-h,.sh-f,.sh-b>.empty{display:none!important}.docpage{border:0!important;padding:0!important}}
+</style>
 </head>
 <body>
 <style>
@@ -207,8 +218,9 @@ function defaults(){
       {id:'bebe',name:'Kit bébé (lit + chaise)',price:15,mode:'sejour',on:true},
       {id:'tard',name:'Départ tardif (16 h)',price:25,mode:'sejour',on:true},
       {id:'petitdej',name:'Petit-déjeuner',price:9,mode:'personne_nuit',on:false}],
-    units:[],bookings:[]};
+    units:[],bookings:[],contacts:[],owner:{name:'',address:'',siret:'',email:'',tel:''},docSet:{arrivee:'16h00',depart:'10h00',validite:7,annulation:"Annulation à plus de 30 jours de l'arrivée : l'acompte est remboursé. Entre 30 et 15 jours : l'acompte reste acquis. Moins de 15 jours : la totalité du séjour reste due.",tva:''},docs:docDefaults(),planSel:null,planDays:28};
 }
+const CITY=[['Lyon','69003'],['Paris','75011'],['Lille','59000'],['Bordeaux','33000'],['Toulouse','31000'],['Nantes','44000']];
 function seed(){
   S.name='Résidence Les Pins Bleus';S.iban='FR76 1234 5678 9012 3456 7890 123';S.address='12 avenue de la Mer, 83400 Hyères';
   const u=[['101','T1',2,24,1],['102','T1',2,24,1],['103','T1',3,28,1],['201','T2',4,38,2],['202','T2',4,38,2],['203','T2',4,40,2],['301','T3',6,56,3],['302','T3',6,58,3],['401','T4',8,78,4],['402','T4',8,80,4]];
@@ -227,7 +239,7 @@ function seed(){
   L.forEach((x,i)=>{
     const unit=S.units[x[0]],from=add(TODAY,x[1]),to=add(TODAY,x[2]);
     if(x[7]==='bloque'){S.bookings.push({id:S.nextId++,unit:unit.id,from,to,status:'bloque',note:'Travaux de peinture'});return}
-    createBooking({unit,from,to,adults:x[4],kids:x[5],opts:x[6],status:x[7],name:x[3]+' (exemple)',mail:x[3].toLowerCase().replace('é','e')+'@exemple.fr',tel:'06 00 00 00 '+String(10+i),source:SOURCES[i%4],note:'',seed:true,idx:i});
+    createBooking({unit,from,to,adults:x[4],kids:x[5],opts:x[6],status:x[7],cx:{address:(10+i*3)+' rue des Lilas',zip:CITY[i%6][1],city:CITY[i%6][0],country:i%7===3?'Belgique':'France',nat:i%7===3?'Belge':'Française',lang:'Français',plate:'AB-'+(100+i*7)+'-CD',idType:"Carte d'identité"},name:x[3]+' (exemple)',mail:x[3].toLowerCase().replace('é','e')+'@exemple.fr',tel:'06 00 00 00 '+String(10+i),source:SOURCES[i%4],note:'',seed:true,idx:i});
   });
 }
 
@@ -261,27 +273,29 @@ const pid=()=>'p'+S.nextId++;
 function soldeDate(from,seed){const d=add(from,-S.rules.soldeJours);return seed?d:(d<TODAY?TODAY:d)}
 function createBooking(d){
   const q=quote(d.unit,d.from,d.to,d.adults,d.opts),R=S.rules,id=S.nextId++;
-  const acompte=r2(q.total*R.acompte/100);
+  const pct=d.acPct!=null?d.acPct:R.acompte,cau=d.caution!=null?d.caution:R.caution;const acompte=r2(q.total*pct/100);
   const conf=d.status==='confirme',started=d.from<=TODAY;
   const sDue=soldeDate(d.from,d.seed&&conf);
   const soldePaid=conf&&(started||(d.seed&&sDue<TODAY&&d.idx%4!==0));
   const P=(label,amount,due,paid,kind)=>({id:pid(),label,amount,due,kind,paid:!!paid,mode:paid?'Virement':null,date:paid?(due<TODAY?due:TODAY):null});
   const b={id,unit:d.unit.id,from:d.from,to:d.to,adults:d.adults,kids:d.kids||0,client:{name:d.name,mail:d.mail||'',tel:d.tel||''},
     status:d.status,source:d.source||'Direct',note:d.note||'',opts:d.opts.slice(),lines:q.lines,total:q.total,taxe:q.taxe,rib:started&&conf?'recu':'none',
-    pays:[P('Acompte '+R.acompte+' %',acompte,d.seed?add(TODAY,-12):TODAY,conf,'acompte'),
+    pays:[P('Acompte '+pct+' %',acompte,d.seed?add(TODAY,-12):TODAY,conf,'acompte'),
           P('Solde + taxe de séjour',r2(q.total-acompte+q.taxe),sDue,soldePaid,'solde'),
-          P('Caution (restituée au départ)',R.caution,d.from,conf&&started,'caution')]};
+          P('Caution (restituée au départ)',cau,d.from,conf&&started,'caution')]};
   if(!conf)b.pays[0].due=add(TODAY,3);
+  b.acPct=pct;b.docs={};linkContact(b,d);
+  if(d.seed&&conf&&(started||d.idx%3!==0)){const t0=add(TODAY,-20);b.docs={precontrat:{sent:t0,signed:t0},contrat:{sent:t0,signed:t0}}}
   S.bookings.push(b);return b;
 }
 function updateBooking(b,d){
   const q=quote(d.unit,d.from,d.to,d.adults,d.opts);
   Object.assign(b,{unit:d.unit.id,from:d.from,to:d.to,adults:d.adults,kids:d.kids,status:d.status,source:d.source,note:d.note,opts:d.opts.slice(),lines:q.lines,total:q.total,taxe:q.taxe});
-  b.client={name:d.name,mail:d.mail,tel:d.tel};
+  b.acPct=d.acPct;linkContact(b,d);
   const ac=b.pays.find(p=>p.kind==='acompte'),so=b.pays.find(p=>p.kind==='solde'),ca=b.pays.find(p=>p.kind==='caution');
-  if(ac&&!ac.paid)ac.amount=r2(q.total*S.rules.acompte/100);
+  if(ac&&!ac.paid){ac.amount=r2(q.total*d.acPct/100);ac.label='Acompte '+d.acPct+' %'}
   if(so&&!so.paid){so.amount=r2(q.total-(ac?ac.amount:0)+q.taxe);so.due=soldeDate(d.from)}
-  if(ca&&!ca.paid)ca.due=d.from;
+  if(ca&&!ca.paid){ca.due=d.from;ca.amount=d.caution}
 }
 const unitOf=id=>S.units.find(u=>u.id===id)||{name:'?',type:'',cap:0};
 const live=()=>S.bookings.filter(b=>b.status!=='annule');
@@ -306,7 +320,7 @@ function occupancy(from,days){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){
-  try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.v===2){S=o;return}}}catch(e){}
+  try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.v===2){S=fix(o);return}}}catch(e){}
   S=defaults();
 }
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
@@ -314,12 +328,12 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 
 <script>
 /* ---------- Vues ---------- */
-const TABS=[['accueil','Accueil'],['planning','Planning'],['resas','Réservations'],['logements','Logements'],['tarifs','Tarifs'],['options','Options'],['finances','Finances'],['reglages','Réglages']];
+const TABS=[['accueil','Accueil'],['planning','Calendrier'],['resas','Réservations'],['contacts','Contacts'],['logements','Logements'],['tarifs','Tarifs'],['options','Options'],['finances','Finances'],['documents','Documents'],['reglages','Réglages']];
 function render(){
   $('#brand').textContent=S.name||'Ma résidence';
   document.title=(S.name||'Ma résidence')+' · gestion saisonnière';
   $('#nav').innerHTML=TABS.map(t=>'<button data-act="tab" data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('');
-  $('#view').innerHTML=({accueil:vAccueil,planning:vPlanning,resas:vResas,logements:vLogements,tarifs:vTarifs,options:vOptions,finances:vFinances,reglages:vReglages})[tab]();
+  $('#view').innerHTML=({accueil:vAccueil,planning:vPlanning,resas:vResas,contacts:vContacts,documents:vDocuments,logements:vLogements,tarifs:vTarifs,options:vOptions,finances:vFinances,reglages:vReglages})[tab]();
 }
 const needUnits=()=>'<div class="card"><p class="empty">Ajoutez d\'abord vos logements pour commencer.</p><p style="margin:8px 4px 0"><button class="btn pri" data-act="unit" data-id="new">+ Ajouter un logement</button></p></div>';
 
@@ -340,6 +354,7 @@ function vAccueil(){
   late.forEach(x=>todo.push({b:x.b,t:'Paiement en retard : '+x.p.label+' ('+eur(x.p.amount)+')',c:'bad'}));
   stays().filter(b=>b.rib==='none'&&b.status==='confirme'&&b.to<=add(TODAY,7)&&b.to>=TODAY).forEach(b=>todo.push({b,t:'Demander le RIB pour rendre la caution',c:'warn'}));
   stays().filter(b=>b.status==='option').forEach(b=>todo.push({b,t:'Option à confirmer ou libérer',c:'warn'}));
+  stays().filter(b=>b.status==='confirme'&&b.to>TODAY&&b.from<add(TODAY,45)&&!(b.docs&&b.docs.contrat&&b.docs.contrat.signed)).forEach(b=>todo.push({b,t:'Contrat à faire signer',c:'info'}));
   const wk=[];for(let i=0;i<8;i++)wk.push({l:fd(add(TODAY,i*7)),v:Math.round(occupancy(add(TODAY,i*7),7)*100)});
   return w+'<div class="tiles">'+
    '<div class="tile"><small>Occupation, 30 prochains jours</small><strong>'+occ+' %</strong></div>'+
@@ -352,15 +367,17 @@ function vAccueil(){
    '<div class="card" style="grid-column:1/-1"><h2>Occupation par semaine <span class="pill gray">8 prochaines semaines</span></h2><div class="bars">'+wk.map(w=>'<div class="bar"><b>'+w.v+' %</b><i style="height:'+Math.max(w.v,1)+'%"></i>'+w.l+'</div>').join('')+'</div></div></div>';
 }
 
-const DW=28;
+function planUnits(){return S.planSel?S.units.filter(u=>S.planSel.includes(u.id)):S.units}
+function rangesText(k,i){const r=S.ranges.filter(x=>x.s===k.id).map(x=>fd('2027-'+x.f)+' → '+fd('2027-'+x.t));if(i===0)r.push('toutes les autres dates');return r.join(', ')||'aucune période'}
 function vPlanning(){
   if(!S.units.length)return needUnits();
+  const U=planUnits(),DW=S.planDays||28;
   const days=[];for(let i=0;i<DW;i++)days.push(add(planStart,i));
-  const seasonCols=S.seasons.map(k=>'<span><i style="background:'+k.color+'"></i>'+esc(k.label)+'</span>').join('');
   const head=days.map(d=>{const dt=parse(d),we=dt.getDay()===0||dt.getDay()===6;
     return '<div class="pl-d'+(we?' we':'')+(d===TODAY?' td':'')+(d.slice(8)==='01'?' mo':'')+'"><em style="font-style:normal;font-size:10px">'+(d.slice(8)==='01'||d===planStart?fd(d,{month:'short'}):'&nbsp;')+'</em><b>'+dt.getDate()+'</b>'+dt.toLocaleDateString('fr-FR',{weekday:'narrow'})+'<u style="background:'+seasonById(seasonOf(d)).color+'"></u></div>'}).join('');
-  const rows=S.units.map(u=>{
-    const cells=days.map(d=>{const we=[0,6].includes(parse(d).getDay());return '<div class="pl-c'+(we?' we':'')+(d===TODAY?' td':'')+'" data-act="cell" data-unit="'+u.id+'" data-date="'+d+'"></div>'}).join('');
+  const tint={};days.forEach(d=>{tint[d]=seasonById(seasonOf(d)).color});
+  const rows=U.map(u=>{
+    const cells=days.map(d=>{const we=[0,6].includes(parse(d).getDay());return '<div class="pl-c s'+(we?' we':'')+(d===TODAY?' td':'')+'" style="--t:'+tint[d]+'" data-act="cell" data-unit="'+u.id+'" data-date="'+d+'"></div>'}).join('');
     const bars=live().filter(b=>b.unit===u.id&&b.from<add(planStart,DW)&&b.to>planStart).map(b=>{
       const i0=diff(planStart,b.from),i1=diff(planStart,b.to);
       const l=Math.max(0,i0+0.5),r=Math.min(DW,i1+0.5);
@@ -370,9 +387,17 @@ function vPlanning(){
     }).join('');
     return '<div class="pl-row"><div class="pl-lab"><b>'+esc(u.name)+'</b><small>'+esc(u.type)+' · '+u.cap+' pers.</small></div><div class="pl-cells">'+cells+bars+'</div></div>';
   }).join('');
-  return '<div class="plan-bar"><button class="btn" data-act="plan" data-n="-7">◀ Semaine</button><button class="btn" data-act="plan" data-n="today">Aujourd\'hui</button><button class="btn" data-act="plan" data-n="7">Semaine ▶</button><input type="date" id="goto" value="'+planStart+'" aria-label="Aller à la date"><span class="sp"></span><div class="legend">'+seasonCols+'<span><i style="background:#b06f00"></i>Option</span><span><i style="background:#6d756c"></i>Bloqué</span></div></div>'+
-   '<div class="plan-wrap"><div class="plan"><div class="pl-head"><div class="pl-lab" style="height:58px"><small>Cliquez une case pour réserver</small></div><div class="pl-days">'+head+'</div></div>'+rows+'</div></div>';
+  const types=[...new Set(U.map(u=>u.type))];
+  const legend=S.seasons.map((k,i)=>'<div class="lg"><i style="background:'+k.color+'"></i><div><b>'+esc(k.label)+'</b><small>'+esc(rangesText(k,i))+' · séjour min. '+k.min+' nuits</small><span>'+(types.length?types.map(t=>esc(t)+' <b>'+eur(+k.prices[t]||0)+'</b>').join(' · '):'—')+'</span></div></div>').join('');
+  const bar='<div class="plan-bar"><button class="btn" data-act="plan" data-n="-7">◀ Semaine</button><button class="btn" data-act="plan" data-n="today">Aujourd\'hui</button><button class="btn" data-act="plan" data-n="7">Semaine ▶</button><button class="btn" data-act="pmonth" data-n="-1">◀ Mois</button><button class="btn" data-act="pmonth" data-n="1">Mois ▶</button><input type="date" id="goto" value="'+planStart+'" aria-label="Aller à la date"><select id="pdays" aria-label="Nombre de jours">'+[14,28,60].map(n=>'<option value="'+n+'"'+(n===DW?' selected':'')+'>'+n+' jours</option>').join('')+'</select><span class="sp"></span><button class="btn pri" data-act="pickunits">Logements affichés : '+U.length+' sur '+S.units.length+'</button></div>';
+  return bar+(U.length?'<div class="plan-wrap"><div class="plan"><div class="pl-head"><div class="pl-lab" style="height:58px"><small>Cliquez une case pour réserver</small></div><div class="pl-days">'+head+'</div></div>'+rows+'</div></div>':'<div class="card"><p class="empty">Aucun logement affiché. Utilisez le bouton « Logements affichés ».</p></div>')+
+   '<div class="card" style="margin-top:12px"><h2>Saisons et tarifs <span class="pill gray">prix de la semaine, logements affichés</span></h2><div class="lgrid">'+legend+'<div class="lg"><i style="background:#b06f00"></i><div><b>Option</b><small>Réservation sans acompte</small></div></div><div class="lg"><i style="background:#6d756c"></i><div><b>Bloqué</b><small>Travaux ou propriétaire</small></div></div></div></div>';
 }
+function pickList(){const sel=S.planSel||S.units.map(u=>u.id);return S.units.map(u=>'<label class="chk"><input type="checkbox" data-usel="'+u.id+'"'+(sel.includes(u.id)?' checked':'')+'> '+esc(u.name)+' <span style="color:var(--muted)">'+esc(u.type)+'</span></label>').join('')}
+function openPick(){
+  modal('Logements affichés dans le calendrier','<div class="chips"><button class="btn sm" data-act="usel-all">Tout afficher</button><button class="btn sm" data-act="usel-none">Tout masquer</button>'+S.types.map(t=>'<button class="btn sm" data-act="usel-type" data-t="'+esc(t)+'">Seulement '+esc(t)+'</button>').join('')+'</div><div class="fgrid" id="pk">'+pickList()+'</div>','<button class="btn pri" data-act="close">Terminé</button>',true);
+}
+
 
 function rlHtml(){
   const q=resF.q.toLowerCase();
@@ -425,13 +450,13 @@ function vFinances(){
   const due=P.filter(x=>!x.p.paid&&x.p.kind!=='caution').reduce((a,x)=>a+x.p.amount,0);
   const late=P.filter(x=>payState(x.p)==='late');
   const taxe=stays().reduce((a,b)=>a+b.taxe,0);
-  const cautions=P.filter(x=>x.p.kind==='caution'&&x.p.paid&&x.b.to>=TODAY).reduce((a,x)=>a+x.p.amount,0);
+  const cautions=P.filter(x=>x.p.kind==='caution'&&x.p.paid&&!x.p.refunded&&x.b.to>=TODAY).reduce((a,x)=>a+x.p.amount,0);
   const F=P.filter(x=>payFilter==='all'||(payFilter==='todo'&&!x.p.paid)||(payFilter==='late'&&payState(x.p)==='late')||(payFilter==='paid'&&x.p.paid));
   const chip=(k,t)=>'<button class="btn sm'+(payFilter===k?' pri':'')+'" data-act="pf" data-k="'+k+'">'+t+'</button>';
   return '<div class="tiles"><div class="tile ok"><small>Encaissé</small><strong>'+eur(paid)+'</strong></div><div class="tile"><small>À encaisser</small><strong>'+eur(due)+'</strong></div><div class="tile '+(late.length?'bad':'')+'"><small>En retard</small><strong>'+late.length+'</strong></div><div class="tile"><small>Cautions détenues</small><strong>'+eur(cautions)+'</strong></div><div class="tile"><small>Taxe de séjour à reverser</small><strong>'+eur(taxe)+'</strong></div></div>'+
   '<div class="card" style="margin-bottom:12px"><h2>RIB de la résidence <span><button class="btn sm" data-act="copyiban">Copier</button> <button class="btn sm" data-act="tab" data-tab="reglages">Modifier</button></span></h2><b style="font-variant-numeric:tabular-nums">'+(S.iban?esc(S.iban):'<span style="color:var(--muted);font-weight:500">Non renseigné (onglet Réglages)</span>')+'</b></div>'+
   '<div class="card"><h2>Paiements <span class="chips">'+chip('all','Tous')+chip('todo','À encaisser')+chip('late','En retard')+chip('paid','Payés')+'<button class="btn sm" data-act="copytab">Copier pour Excel</button></span></h2><div class="tw"><table><thead><tr><th>Échéance</th><th>Client</th><th>Logt</th><th>Paiement</th><th class="num">Montant</th><th>État</th><th></th></tr></thead><tbody>'+
-  F.slice(0,payMax).map(x=>{const s=payState(x.p);return '<tr><td>'+fd(x.p.due)+'</td><td><a href="#" data-act="open" data-id="'+x.b.id+'" style="color:var(--accent);font-weight:600">'+esc(short(x.b.client.name))+'</a></td><td>'+esc(unitOf(x.b.unit).name)+'</td><td>'+esc(x.p.label)+'</td><td class="num">'+eur(x.p.amount)+'</td><td><span class="pill '+(s==='paid'?'ok':s==='late'?'bad':'info')+'">'+(s==='paid'?'Payé':s==='late'?'En retard':'À encaisser')+'</span></td><td class="num">'+(x.p.paid?'':'<button class="btn sm" data-act="pay" data-id="'+x.b.id+'" data-p="'+x.p.id+'">Encaisser</button> <button class="btn sm" data-act="remind" data-id="'+x.b.id+'" data-p="'+x.p.id+'">Relancer</button>')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  F.slice(0,payMax).map(x=>{const s=payState(x.p);return '<tr><td>'+fd(x.p.due)+'</td><td><a href="#" data-act="open" data-id="'+x.b.id+'" style="color:var(--accent);font-weight:600">'+esc(short(x.b.client.name))+'</a></td><td>'+esc(unitOf(x.b.unit).name)+'</td><td>'+esc(x.p.label)+'</td><td class="num">'+eur(x.p.amount)+'</td><td><span class="pill '+(s==='paid'?'ok':s==='late'?'bad':'info')+'">'+(s==='paid'?'Payé':s==='late'?'En retard':'À encaisser')+'</span></td><td class="num">'+(x.p.paid?'<button class="btn sm" data-act="opendoc" data-t="recu" data-id="'+x.b.id+'" data-p="'+x.p.id+'">Reçu</button>':'<button class="btn sm" data-act="pay" data-id="'+x.b.id+'" data-p="'+x.p.id+'">Encaisser</button> <button class="btn sm" data-act="remind" data-id="'+x.b.id+'" data-p="'+x.p.id+'">Relancer</button>')+'</td></tr>'}).join('')+'</tbody></table></div>'+
   (F.length>payMax?'<p style="text-align:center;margin:10px 0 0"><button class="btn sm" data-act="more">Afficher la suite ('+(F.length-payMax)+')</button></p>':'')+(F.length?'':'<p class="empty">Aucun paiement dans cette liste.</p>')+'</div>';
 }
 
@@ -466,12 +491,14 @@ function openBookingForm(pref,editId){
   if(!S.units.length){toast('Ajoutez d\'abord un logement');tab='logements';render();return}
   const u=eb?eb.unit:(pref.unit||S.units[0].id),from=eb?eb.from:(pref.from||TODAY);
   const to=eb?eb.to:add(from,seasonById(seasonOf(from)).min);
-  const c=eb?eb.client:{name:'',mail:'',tel:''};
+  const cc=S.contacts.find(x=>x.id===(eb?eb.cid:pref.cid)),c=cc?{name:cc.name,mail:cc.mail,tel:cc.tel}:(eb?eb.client:{name:'',mail:'',tel:''});
+  const R0=S.rules,cau0=eb?((eb.pays.find(p=>p.kind==='caution')||{}).amount??R0.caution):R0.caution,acp0=eb&&eb.acPct!=null?eb.acPct:R0.acompte;
   BF={kind:'res',edit:editId||null};
   modal(eb?'Modifier la réservation':'Nouvelle réservation','<div class="two"><div style="display:grid;gap:12px">'+(eb?'':'<div class="seg" id="bfk"><button class="on" data-act="bfkind" data-k="res">Réservation</button><button data-act="bfkind" data-k="block">Blocage (travaux, propriétaire)</button></div>')+
    '<div class="fgrid"><label class="f">Logement<select id="bf-u">'+S.units.map(x=>'<option value="'+x.id+'"'+(x.id===u?' selected':'')+'>'+esc(x.name)+' · '+esc(x.type)+' · '+x.cap+' pers.</option>').join('')+'</select></label>'+fld('bf-from','Arrivée',from,'date')+fld('bf-to','Départ',to,'date')+'</div>'+
    '<div id="bf-cl" style="display:grid;gap:12px"><div class="fgrid">'+fld('bf-ad','Adultes',eb?eb.adults:2,'number','min="1"')+fld('bf-kid','Enfants',eb?eb.kids:0,'number','min="0"')+'<label class="f">Statut<select id="bf-st"><option value="confirme"'+(eb&&eb.status==='confirme'?' selected':'')+'>Confirmée</option><option value="option"'+(eb&&eb.status==='option'?' selected':'')+'>Option (sans acompte)</option></select></label></div>'+
-   '<div class="fgrid">'+fld('bf-nm','Nom du client',c.name)+fld('bf-ml','E-mail',c.mail,'email')+fld('bf-tl','Téléphone',c.tel)+'</div>'+
+   '<label class="f">Contact enregistré<select id="bf-ct"><option value="">+ Nouveau contact (rempli ci-dessous)</option>'+S.contacts.slice().sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(x=>'<option value="'+x.id+'"'+(cc&&cc.id===x.id?' selected':'')+'>'+esc(short(x.name))+(x.city?' · '+esc(x.city):'')+'</option>').join('')+'</select></label><div class="fgrid">'+fld('bf-nm','Nom du client',c.name)+fld('bf-ml','E-mail',c.mail,'email')+fld('bf-tl','Téléphone',c.tel)+'</div>'+
+   '<div class="fgrid">'+fld('bf-acp','Acompte (%)',acp0,'number','min="0" max="100"')+fld('bf-cau','Caution (€)',cau0,'number','min="0"')+'</div>'+
    '<div class="fgrid"><label class="f">Origine<select id="bf-src">'+SOURCES.map(x=>'<option'+(eb&&eb.source===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+fld('bf-note','Note',eb?eb.note:'')+'</div>'+
    '<div><small style="font-weight:700;color:var(--muted)">OPTIONS ET SERVICES</small>'+S.options.filter(o=>o.on||(eb&&eb.opts.includes(o.id))).map(o=>'<label class="chk"><input type="checkbox" class="bf-o" value="'+o.id+'"'+(eb&&eb.opts.includes(o.id)?' checked':'')+'> '+esc(o.name)+' <span style="color:var(--muted)">· '+optLabel(o)+'</span></label>').join('')+(S.options.some(o=>o.on)?'':'<p class="empty">Aucune option active (onglet Options).</p>')+'</div></div></div>'+
    '<div class="quote" id="bf-q"></div></div><div id="bf-m"></div>',
@@ -480,7 +507,7 @@ function openBookingForm(pref,editId){
 }
 function bfRead(){
   const g=id=>$('#'+id).value;
-  return {unit:unitOf(g('bf-u')),from:g('bf-from'),to:g('bf-to'),adults:Math.max(1,+g('bf-ad')||1),kids:Math.max(0,+g('bf-kid')||0),status:g('bf-st'),name:g('bf-nm').trim(),mail:g('bf-ml').trim(),tel:g('bf-tl').trim(),source:g('bf-src'),note:g('bf-note').trim(),opts:[...document.querySelectorAll('.bf-o:checked')].map(x=>x.value)};
+  return {unit:unitOf(g('bf-u')),from:g('bf-from'),to:g('bf-to'),adults:Math.max(1,+g('bf-ad')||1),kids:Math.max(0,+g('bf-kid')||0),status:g('bf-st'),name:g('bf-nm').trim(),mail:g('bf-ml').trim(),tel:g('bf-tl').trim(),source:g('bf-src'),note:g('bf-note').trim(),cid:g('bf-ct'),acPct:Math.min(100,Math.max(0,+g('bf-acp')||0)),caution:Math.max(0,+g('bf-cau')||0),opts:[...document.querySelectorAll('.bf-o:checked')].map(x=>x.value)};
 }
 function bfUpdate(){
   const d=bfRead(),m=[];let ok=true;const Q=$('#bf-q');
@@ -493,10 +520,10 @@ function bfUpdate(){
       const q=quote(d.unit,d.from,d.to,d.adults,d.opts);
       if(d.adults+d.kids>d.unit.cap)m.push(['warn','Ce logement accueille '+d.unit.cap+' personnes au maximum.']);
       if(q.n<q.min)m.push(['warn','Séjour minimum conseillé à cette période : '+q.min+' nuits.']);
-      const ac=r2(q.total*S.rules.acompte/100);
+      const ac=r2(q.total*d.acPct/100);
       Q.innerHTML='<b>Devis · '+q.n+' nuit'+(q.n>1?'s':'')+'</b>'+q.lines.map(l=>'<div class="ln"><span>'+esc(l.label)+'</span><span>'+eur(l.amount)+'</span></div>').join('')+
         '<div class="ln tot"><span>Total séjour</span><span>'+eur(q.total)+'</span></div>'+
-        '<div class="ln sub"><span>+ Taxe de séjour</span><span>'+eur(q.taxe)+'</span></div><div class="ln sub"><span>Acompte à la réservation</span><span>'+eur(ac)+'</span></div><div class="ln sub"><span>Solde + taxe</span><span>'+eur(q.total-ac+q.taxe)+'</span></div><div class="ln sub"><span>Caution à l\'arrivée</span><span>'+eur(S.rules.caution)+'</span></div>';
+        '<div class="ln sub"><span>+ Taxe de séjour</span><span>'+eur(q.taxe)+'</span></div><div class="ln sub"><span>Acompte à la réservation ('+d.acPct+' %)</span><span>'+eur(ac)+'</span></div><div class="ln sub"><span>Solde + taxe</span><span>'+eur(q.total-ac+q.taxe)+'</span></div><div class="ln sub"><span>Caution à l\'arrivée</span><span>'+eur(d.caution)+'</span></div>';
     }
   }
   $('#bf-m').innerHTML=m.map(x=>'<p class="msg '+x[0]+'" style="margin:0 0 6px">'+x[1]+'</p>').join('');
@@ -514,29 +541,96 @@ function bfSave(){
   render();
 }
 
-/* Fiche d'une réservation */
-function openBooking(id){
+</script>
+<script>
+/* ---------- Contacts ---------- */
+const TAGS=['','Fidèle','VIP','À surveiller'];
+const blankContact=()=>({name:'',kind:'particulier',company:'',siret:'',mail:'',tel:'',tel2:'',address:'',zip:'',city:'',country:'France',nat:'',lang:'Français',birth:'',birthplace:'',idType:"Carte d'identité",idNum:'',plate:'',iban:'',tag:'',notes:'',created:TODAY});
+function linkContact(b,d){
+  let c=d.cid&&S.contacts.find(x=>x.id===d.cid);
+  if(!c)c=S.contacts.find(x=>x.name.toLowerCase()===d.name.toLowerCase()&&(x.mail||'')===(d.mail||''));
+  if(!c){c=Object.assign(blankContact(),{id:'c'+S.nextId++});S.contacts.push(c)}
+  c.name=d.name;if(d.mail)c.mail=d.mail;if(d.tel)c.tel=d.tel;if(d.cx)Object.assign(c,d.cx);
+  b.cid=c.id;b.client={name:c.name,mail:c.mail,tel:c.tel};
+}
+function fix(o){
+  const D=defaults();
+  ['owner','docSet','contacts','planDays'].forEach(k=>{if(o[k]==null)o[k]=D[k]});
+  if(o.planSel===undefined)o.planSel=null;
+  const DD=docDefaults();if(!o.docs)o.docs={};DOCTYPES.forEach(t=>{if(!o.docs[t[0]])o.docs[t[0]]=DD[t[0]]});
+  o.bookings.forEach(b=>{if(b.status==='bloque')return;b.docs=b.docs||{};if(b.acPct==null)b.acPct=o.rules.acompte;
+    if(!b.cid&&b.client){let c=o.contacts.find(x=>x.name===b.client.name&&(x.mail||'')===(b.client.mail||''));
+      if(!c){c=Object.assign(blankContact(),{id:'c'+o.nextId++,name:b.client.name,mail:b.client.mail,tel:b.client.tel});o.contacts.push(c)}b.cid=c.id}});
+  return o;
+}
+const cStays=c=>S.bookings.filter(b=>b.cid===c.id&&b.status!=='bloque'&&b.status!=='annule');
+let ctQ='',ctMax=30;
+function contactRows(){
+  const q=ctQ.toLowerCase();
+  const L=S.contacts.filter(c=>!q||[c.name,c.company,c.mail,c.tel,c.city,c.plate].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  if(!L.length)return '<p class="empty">'+(S.contacts.length?'Aucun contact ne correspond.':'Aucun contact pour le moment. Ils se créent aussi tout seuls à chaque réservation.')+'</p>';
+  return '<div class="tw"><table><thead><tr><th>Nom</th><th>Téléphone</th><th>E-mail</th><th>Ville</th><th class="num">Séjours</th><th class="num">Total</th><th></th></tr></thead><tbody>'+L.slice(0,ctMax).map(c=>{
+    const st=cStays(c),tot=st.reduce((a,b)=>a+b.total,0);
+    return '<tr><td><b>'+esc(short(c.name))+'</b>'+(c.tag?' <span class="pill '+(c.tag==='À surveiller'?'bad':'info')+'">'+esc(c.tag)+'</span>':'')+(c.company?'<br><small style="color:var(--muted)">'+esc(c.company)+'</small>':'')+'</td><td>'+esc(c.tel)+'</td><td>'+esc(c.mail)+'</td><td>'+esc(c.city)+'</td><td class="num">'+st.length+'</td><td class="num">'+eur(tot)+'</td><td class="num"><button class="btn sm" data-act="ct" data-id="'+c.id+'">Ouvrir</button></td></tr>'}).join('')+'</tbody></table></div>'+(L.length>ctMax?'<p style="text-align:center;margin:10px 0 0"><button class="btn sm" data-act="ctmore">Afficher la suite ('+(L.length-ctMax)+')</button></p>':'');
+}
+function vContacts(){
+  return '<div class="card"><h2>Contacts et locataires <span class="chips"><input type="search" id="cq" placeholder="Nom, téléphone, ville, plaque…" value="'+esc(ctQ)+'" style="width:230px"><button class="btn sm" data-act="ctcopy">Copier pour Excel</button><button class="btn pri sm" data-act="ct" data-id="new">+ Nouveau contact</button></span></h2><div id="cl">'+contactRows()+'</div></div>';
+}
+function openContact(id){
+  const nw=id==='new',c=nw?blankContact():S.contacts.find(x=>x.id===id);if(!c)return;
+  const st=nw?[]:S.bookings.filter(b=>b.cid===c.id&&b.status!=='bloque').sort((a,b)=>a.from<b.from?1:-1);
+  const sel=(i,l,opts,v)=>'<label class="f">'+l+'<select id="'+i+'">'+opts.map(o=>'<option'+(o===v?' selected':'')+' value="'+esc(o)+'">'+(esc(o)||'Aucune')+'</option>').join('')+'</select></label>';
+  const H=t=>'<small style="font-weight:700;color:var(--muted);display:block;margin:4px 0 6px">'+t+'</small>';
+  modal(nw?'Nouveau contact':esc(short(c.name)),
+   (nw?'':'<div>'+H('SÉJOURS ('+st.length+')')+(st.length?st.slice(0,6).map(b=>{const s=stateOf(b);return '<button class="row" data-act="open" data-id="'+b.id+'"><span class="pill '+s[1]+'">'+s[0]+'</span><span class="grow"><b>Logement '+esc(unitOf(b.unit).name)+' · '+fd(b.from,{day:'numeric',month:'short',year:'2-digit'})+' → '+fd(b.to,{day:'numeric',month:'short',year:'2-digit'})+'</b><span>'+eur(b.total)+' · '+esc(b.source||'Direct')+'</span></span></button>'}).join(''):'<p class="empty">Aucun séjour pour le moment.</p>')+'</div>')+
+   '<div>'+H('IDENTITÉ')+'<div class="fgrid">'+fld('ct-name','Nom et prénom',c.name)+sel('ct-kind','Type',['particulier','société'],c.kind)+fld('ct-company','Société (si pro)',c.company)+fld('ct-siret','SIRET (si pro)',c.siret)+sel('ct-tag','Étiquette',TAGS,c.tag)+'</div></div>'+
+   '<div>'+H('COORDONNÉES')+'<div class="fgrid">'+fld('ct-mail','E-mail',c.mail,'email')+fld('ct-tel','Téléphone',c.tel,'tel')+fld('ct-tel2','Autre téléphone',c.tel2,'tel')+fld('ct-address','Adresse',c.address)+fld('ct-zip','Code postal',c.zip)+fld('ct-city','Ville',c.city)+fld('ct-country','Pays',c.country)+fld('ct-lang','Langue',c.lang)+'</div></div>'+
+   '<div>'+H("PIÈCE D'IDENTITÉ ET VOYAGE (utile pour le contrat et la fiche de police)")+'<div class="fgrid">'+fld('ct-nat','Nationalité',c.nat)+fld('ct-birth','Date de naissance',c.birth,'date')+fld('ct-birthplace','Lieu de naissance',c.birthplace)+sel('ct-idType','Pièce fournie',["Carte d'identité",'Passeport','Permis de conduire','Titre de séjour'],c.idType)+fld('ct-idNum','Numéro de la pièce',c.idNum)+fld('ct-plate','Plaque du véhicule',c.plate)+'</div></div>'+
+   '<div>'+H('REMBOURSEMENT DE LA CAUTION')+fld('ct-iban','IBAN du client',c.iban)+'</div>'+
+   '<label class="f">Notes (préférences, demandes, remarques)<textarea id="ct-notes" rows="3">'+esc(c.notes)+'</textarea></label>',
+   (nw?'':'<button class="btn bad" data-act="ctdel" data-id="'+c.id+'">Supprimer</button>')+'<span style="flex:1"></span><button class="btn" data-act="close">Annuler</button>'+(nw?'':'<button class="btn" data-act="ctres" data-id="'+c.id+'">Nouvelle réservation</button>')+'<button class="btn pri" data-act="ctsave" data-id="'+id+'">Enregistrer</button>');
+}
+function ctRead(){const g=i=>$('#ct-'+i).value.trim();const o={};['name','kind','company','siret','tag','mail','tel','tel2','address','zip','city','country','lang','nat','birth','birthplace','idType','idNum','plate','iban','notes'].forEach(k=>o[k]=g(k));return o}
+
+/* ---------- Fiche d'une réservation ---------- */
+let BSUB='sejour';
+function openBooking(id,sub){
   const b=S.bookings.find(x=>x.id===id);if(!b)return;
+  if(sub)BSUB=sub;
   const u=unitOf(b.unit);
   if(b.status==='bloque'){
     modal('Logement bloqué','<p style="margin:0"><b>'+esc(u.name)+' · '+esc(u.type)+'</b><br>Du '+fd(b.from,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(b.to,{weekday:'long',day:'numeric',month:'long'})+'<br><span style="color:var(--muted)">'+esc(b.note||'')+'</span></p>','<button class="btn" data-act="close">Fermer</button><button class="btn bad" data-act="del" data-id="'+b.id+'">Supprimer le blocage</button>',true);return;
   }
-  const st=stateOf(b);
+  const st=stateOf(b),c=S.contacts.find(x=>x.id===b.cid)||{};
   const rib={none:['Pas encore demandé','gray'],demande:['Demandé au client','warn'],recu:['Reçu','ok']}[b.rib];
-  const payHtml=b.pays.map(p=>'<div class="payrow"><div class="ed"><input type="text" value="'+esc(p.label)+'" data-bind="pay:'+b.id+':'+p.id+':label" aria-label="Libellé"></div><button class="x" data-act="delpay" data-id="'+b.id+'" data-p="'+p.id+'" aria-label="Supprimer la ligne">🗑</button><div class="ed"><input type="number" step="0.01" value="'+p.amount+'" data-bind="pay:'+b.id+':'+p.id+':amount" aria-label="Montant"> €<input type="date" value="'+p.due+'" data-bind="pay:'+b.id+':'+p.id+':due" aria-label="Échéance"></div><div class="ed">'+(p.paid?'<span class="pill ok">Payé le '+fd(p.date)+' · '+esc(p.mode)+'</span><button class="btn sm" data-act="unpay" data-id="'+b.id+'" data-p="'+p.id+'">Annuler</button>':'<button class="btn sm" data-act="pay" data-id="'+b.id+'" data-p="'+p.id+'">Encaisser</button>')+'</div></div>').join('');
-  modal(esc(short(b.client.name))+' <span class="pill '+st[1]+'" style="vertical-align:middle">'+st[0]+'</span>',
-   '<div class="two"><div style="display:grid;gap:10px;align-content:start"><div><b>Logement '+esc(u.name)+' · '+esc(u.type)+'</b><br>Du '+fd(b.from,{weekday:'short',day:'numeric',month:'long'})+' au '+fd(b.to,{weekday:'short',day:'numeric',month:'long'})+' · '+diff(b.from,b.to)+' nuits<br>'+b.adults+' adulte'+(b.adults>1?'s':'')+(b.kids?' + '+b.kids+' enfant'+(b.kids>1?'s':''):'')+' · '+esc(b.source||'Direct')+'</div>'+
-   '<div style="color:var(--muted);font-size:13px">'+esc(b.client.mail)+(b.client.tel?' · '+esc(b.client.tel):'')+(b.note?'<br>Note : '+esc(b.note):'')+'</div>'+
-   '<div class="quote">'+b.lines.map(l=>'<div class="ln"><span>'+esc(l.label)+'</span><span>'+eur(l.amount)+'</span></div>').join('')+'<div class="ln tot"><span>Total séjour</span><span>'+eur(b.total)+'</span></div><div class="ln sub"><span>+ Taxe de séjour</span><span>'+eur(b.taxe)+'</span></div></div></div>'+
-   '<div style="display:grid;gap:6px;align-content:start"><b>Paiements <small style="color:var(--muted);font-weight:500">(montants et dates modifiables)</small></b>'+payHtml+'<div><button class="btn sm" data-act="addpay" data-id="'+b.id+'">+ Ajouter une ligne</button></div>'+
-   '<div class="row" style="padding:8px 0 4px"><span class="grow"><b>RIB du client</b><span>Pour rembourser la caution</span></span><span class="pill '+rib[1]+'">'+rib[0]+'</span></div><div class="chips"><button class="btn sm" data-act="ribask" data-id="'+b.id+'">Demander le RIB</button>'+(b.rib==='recu'?'':'<button class="btn sm" data-act="ribok" data-id="'+b.id+'">Marquer comme reçu</button>')+'</div></div></div>',
+  const paidSum=b.pays.filter(x=>x.paid&&x.kind!=='caution').reduce((a,x)=>a+x.amount,0);
+  let body='';
+  if(BSUB==='sejour'){
+    body='<div class="two"><div style="display:grid;gap:10px;align-content:start"><div><b>Logement '+esc(u.name)+' · '+esc(u.type)+'</b><br>Du '+fd(b.from,{weekday:'short',day:'numeric',month:'long'})+' au '+fd(b.to,{weekday:'short',day:'numeric',month:'long'})+' · '+diff(b.from,b.to)+' nuits<br>'+b.adults+' adulte'+(b.adults>1?'s':'')+(b.kids?' + '+b.kids+' enfant'+(b.kids>1?'s':''):'')+' · '+esc(b.source||'Direct')+'</div>'+
+     '<div class="quote">'+b.lines.map(l=>'<div class="ln"><span>'+esc(l.label)+'</span><span>'+eur(l.amount)+'</span></div>').join('')+'<div class="ln tot"><span>Total séjour</span><span>'+eur(b.total)+'</span></div><div class="ln sub"><span>+ Taxe de séjour</span><span>'+eur(b.taxe)+'</span></div></div></div>'+
+     '<div style="display:grid;gap:8px;align-content:start"><b>Locataire</b><div style="font-size:14px"><b>'+esc(short(b.client.name))+'</b>'+(c.company?' · '+esc(c.company):'')+'<br><span style="color:var(--muted)">'+esc(b.client.tel||'')+(b.client.tel&&b.client.mail?' · ':'')+esc(b.client.mail||'')+(c.city?'<br>'+esc([c.address,c.zip,c.city].filter(Boolean).join(' ')):'')+(c.nat?'<br>Nationalité : '+esc(c.nat):'')+(c.plate?'<br>Véhicule : '+esc(c.plate):'')+'</span></div>'+(b.note?'<div style="font-size:13px;color:var(--muted)">Note : '+esc(b.note)+'</div>':'')+'<div><button class="btn sm" data-act="ct" data-id="'+esc(b.cid||'')+'">Fiche du contact</button></div></div></div>';
+  }else if(BSUB==='paiements'){
+    const rows=b.pays.map(p=>'<div class="payrow"><div class="ed"><input type="text" value="'+esc(p.label)+'" data-bind="pay:'+b.id+':'+p.id+':label" aria-label="Libellé"></div><button class="x" data-act="delpay" data-id="'+b.id+'" data-p="'+p.id+'" aria-label="Supprimer la ligne">🗑</button><div class="ed"><input type="number" step="0.01" value="'+p.amount+'" data-bind="pay:'+b.id+':'+p.id+':amount" aria-label="Montant"> €<input type="date" value="'+p.due+'" data-bind="pay:'+b.id+':'+p.id+':due" aria-label="Échéance"></div><div class="ed">'+
+      (p.paid?'<span class="pill ok">Payé le '+fd(p.date)+' · '+esc(p.mode)+'</span><button class="btn sm" data-act="opendoc" data-t="recu" data-id="'+b.id+'" data-p="'+p.id+'">Reçu</button>'+(p.kind==='caution'?(p.refunded?'<span class="pill gray">Restituée le '+fd(p.refunded)+'</span>':'<button class="btn sm" data-act="refund" data-id="'+b.id+'" data-p="'+p.id+'">Restituer</button>'):'')+'<button class="btn sm" data-act="unpay" data-id="'+b.id+'" data-p="'+p.id+'">Annuler</button>':'<button class="btn sm" data-act="pay" data-id="'+b.id+'" data-p="'+p.id+'">Encaisser</button><button class="btn sm" data-act="remind" data-id="'+b.id+'" data-p="'+p.id+'">Relancer</button>')+'</div></div>').join('');
+    body='<div class="two"><div style="display:grid;gap:6px;align-content:start"><b>Paiements <small style="color:var(--muted);font-weight:500">(montants et dates modifiables)</small></b>'+rows+'<div><button class="btn sm" data-act="addpay" data-id="'+b.id+'">+ Ajouter une ligne</button></div></div>'+
+     '<div style="display:grid;gap:8px;align-content:start"><div class="quote"><div class="ln"><span>Total + taxe de séjour</span><span>'+eur(b.total+b.taxe)+'</span></div><div class="ln"><span>Déjà réglé</span><span>'+eur(paidSum)+'</span></div><div class="ln tot"><span>Reste à payer</span><span>'+eur(b.total+b.taxe-paidSum)+'</span></div><div class="ln sub"><span>Acompte prévu</span><span>'+(b.acPct!=null?b.acPct:S.rules.acompte)+' %</span></div></div>'+
+     '<div class="row" style="padding:4px 0"><span class="grow"><b>RIB du client</b><span>Pour rembourser la caution</span></span><span class="pill '+rib[1]+'">'+rib[0]+'</span></div><div class="chips"><button class="btn sm" data-act="ribask" data-id="'+b.id+'">Demander le RIB</button>'+(b.rib==='recu'?'':'<button class="btn sm" data-act="ribok" data-id="'+b.id+'">Marquer comme reçu</button>')+'</div></div></div>';
+  }else{
+    body='<div style="display:grid;gap:2px">'+DOCTYPES.filter(t=>t[0]!=='recu').map(t=>{const f=(b.docs&&b.docs[t[0]])||{},track=t[0]==='precontrat'||t[0]==='contrat';
+      return '<div class="row"><span class="grow"><b>'+t[1]+'</b><span style="white-space:normal">'+(track?(f.sent?'Envoyé le '+fd(f.sent):'Pas encore envoyé')+' · '+(f.signed?'Signé le '+fd(f.signed):'Pas encore signé'):t[2])+'</span></span><span class="chips">'+(track?'<button class="btn sm'+(f.sent?' pri':'')+'" data-act="docflag" data-id="'+b.id+'" data-t="'+t[0]+'" data-k="sent">'+(f.sent?'Envoyé ✓':'Marquer envoyé')+'</button><button class="btn sm'+(f.signed?' pri':'')+'" data-act="docflag" data-id="'+b.id+'" data-t="'+t[0]+'" data-k="signed">'+(f.signed?'Signé ✓':'Marquer signé')+'</button>':'')+'<button class="btn sm pri" data-act="opendoc" data-t="'+t[0]+'" data-id="'+b.id+'">Ouvrir</button></span></div>'}).join('')+'<p class="empty" style="margin-top:6px">Les reçus se génèrent depuis l\'onglet Paiements (bouton « Reçu »). Les modèles se modifient dans l\'onglet Documents.</p></div>';
+  }
+  const seg='<div class="seg" style="justify-self:start">'+[['sejour','Séjour'],['paiements','Paiements'],['documents','Documents']].map(x=>'<button class="'+(BSUB===x[0]?'on':'')+'" data-act="bsub" data-id="'+b.id+'" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+  modal(esc(short(b.client.name))+' <span class="pill '+st[1]+'" style="vertical-align:middle">'+st[0]+'</span>',seg+body,
    '<button class="btn bad" data-act="del" data-id="'+b.id+'">Supprimer</button>'+(b.status==='annule'?'<button class="btn" data-act="restore" data-id="'+b.id+'">Rétablir</button>':'<button class="btn bad" data-act="cancel" data-id="'+b.id+'">Annuler la réservation</button>')+'<span style="flex:1"></span><button class="btn" data-act="confirmtxt" data-id="'+b.id+'">Message de confirmation</button><button class="btn" data-act="edit" data-id="'+b.id+'">Modifier</button><button class="btn pri" data-act="close">Fermer</button>');
 }
+</script>
+
+<script>
 function msgConfirm(b){
   const u=unitOf(b.unit),R=S.rules,ac=b.pays.find(p=>p.kind==='acompte'),so=b.pays.find(p=>p.kind==='solde');
-  return 'Bonjour '+short(b.client.name)+',\n\nVotre séjour à '+S.name+' est '+(b.status==='option'?'réservé en option':'confirmé')+' :\n• Logement '+u.name+' ('+u.type+')\n• Du '+fd(b.from,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' au '+fd(b.to,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+diff(b.from,b.to)+' nuits)\n• Total du séjour : '+eur(b.total)+' + taxe de séjour '+eur(b.taxe)+'\n\nPaiements :\n'+(ac?'• '+ac.label+' : '+eur(ac.amount)+' avant le '+fd(ac.due)+'\n':'')+(so?'• Solde : '+eur(so.amount)+' avant le '+fd(so.due)+'\n':'')+'• Caution : '+eur(R.caution)+' à l\'arrivée, restituée au départ\n\n'+(S.iban?'Par virement : '+S.iban+'\n':'')+'Référence à indiquer : RES-'+b.id+' '+short(b.client.name)+'\n\nÀ bientôt,\n'+S.name+(S.address?'\n'+S.address:'');
+  return 'Bonjour '+short(b.client.name)+',\n\nVotre séjour à '+S.name+' est '+(b.status==='option'?'réservé en option':'confirmé')+' :\n• Logement '+u.name+' ('+u.type+')\n• Du '+fd(b.from,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' au '+fd(b.to,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+diff(b.from,b.to)+' nuits)\n• Total du séjour : '+eur(b.total)+' + taxe de séjour '+eur(b.taxe)+'\n\nPaiements :\n'+(ac?'• '+ac.label+' : '+eur(ac.amount)+' avant le '+fd(ac.due)+'\n':'')+(so?'• Solde : '+eur(so.amount)+' avant le '+fd(so.due)+'\n':'')+'• Caution : '+eur((b.pays.find(x=>x.kind==='caution')||{amount:R.caution}).amount)+' à l\'arrivée, restituée au départ\n\n'+(S.iban?'Par virement : '+S.iban+'\n':'')+'Référence à indiquer : RES-'+b.id+' '+short(b.client.name)+'\n\nÀ bientôt,\n'+S.name+(S.address?'\n'+S.address:'');
 }
-const msgRib=b=>'Bonjour '+short(b.client.name)+',\n\nPour vous restituer votre caution de '+eur(S.rules.caution)+' après votre départ le '+fd(b.to)+', pourriez-vous nous répondre avec votre RIB (IBAN et BIC) ?\n\nMerci beaucoup,\n'+S.name;
+const msgRib=b=>'Bonjour '+short(b.client.name)+',\n\nPour vous restituer votre caution de '+eur((b.pays.find(x=>x.kind==='caution')||{amount:S.rules.caution}).amount)+' après votre départ le '+fd(b.to)+', pourriez-vous nous répondre avec votre RIB (IBAN et BIC) ?\n\nMerci beaucoup,\n'+S.name;
 const msgRemind=(b,p)=>'Bonjour '+short(b.client.name)+',\n\nSauf erreur de notre part, le paiement suivant n\'est pas encore arrivé : '+p.label+', '+eur(p.amount)+' (échéance du '+fd(p.due)+').\n\n'+(S.iban?'Par virement : '+S.iban+'\n':'')+'Référence : RES-'+b.id+' '+short(b.client.name)+'\n\nMerci,\n'+S.name;
 
 function openPay(id,pidv){
@@ -562,6 +656,169 @@ function openSimple(title,label,val,act,extra){
 </script>
 
 <script>
+/* ---------- Documents ---------- */
+const DOCTYPES=[['precontrat','Pré-contrat de réservation','Proposition envoyée au client pour bloquer le logement avant le contrat.'],['contrat','Contrat de location saisonnière','Contrat à faire signer avant l\'arrivée.'],['recu','Reçu de paiement','Remis après chaque paiement (fiche réservation ou Finances).'],['facture','Facture du séjour','Récapitulatif du séjour, des paiements et du reste à payer.']];
+const PH=['ref','date','bailleur_nom','bailleur_adresse','bailleur_siret','bailleur_contact','client_nom','client_contact','client_adresse','client_naissance','client_piece','logement','type','capacite','residence','adresse','arrivee','depart','nuits','heure_arrivee','heure_depart','voyageurs','recap_tarif','total','taxe','acompte','solde','caution','echeancier','validite','annulation','iban','reste_a_payer','montant_paye','libelle_paiement','date_paiement','mode_paiement','mention_tva'];
+function docDefaults(){return {
+precontrat:{title:'Pré-contrat de réservation',body:`PRÉ-CONTRAT DE RÉSERVATION
+Référence {{ref}} · établi le {{date}}
+
+LE LOUEUR
+{{bailleur_nom}}
+{{bailleur_adresse}}
+{{bailleur_siret}}
+{{bailleur_contact}}
+
+LE LOCATAIRE
+{{client_nom}}
+{{client_contact}}
+
+OBJET
+Le Loueur propose au Locataire la location saisonnière du logement {{logement}} ({{type}}, {{capacite}} personnes maximum) de la {{residence}}, {{adresse}}.
+
+DURÉE DU SÉJOUR
+Du {{arrivee}} au {{depart}} ({{nuits}} nuits), pour {{voyageurs}}.
+Arrivée à partir de {{heure_arrivee}}, départ avant {{heure_depart}}.
+
+PRIX
+{{recap_tarif}}
+Total du séjour : {{total}}
+Taxe de séjour en sus : {{taxe}}
+
+PAIEMENTS
+{{echeancier}}
+
+VALIDITÉ DE LA PROPOSITION
+Cette proposition est valable {{validite}} jours à compter du {{date}}. La réservation devient ferme à réception de l'acompte et du contrat de location signé.
+
+Fait le {{date}}.
+
+Le Loueur :                                   Le Locataire (« Bon pour accord ») :
+`},
+contrat:{title:'Contrat de location saisonnière',body:`CONTRAT DE LOCATION SAISONNIÈRE
+Référence {{ref}} · établi le {{date}}
+
+ENTRE
+{{bailleur_nom}}, {{bailleur_adresse}}. {{bailleur_siret}}. {{bailleur_contact}}.
+ci-après « le Loueur »
+
+ET
+{{client_nom}}, {{client_adresse}}. {{client_naissance}} {{client_piece}}. {{client_contact}}.
+ci-après « le Locataire »
+
+ARTICLE 1 · DÉSIGNATION DU LOGEMENT
+Logement {{logement}} ({{type}}) de la {{residence}}, {{adresse}}. Capacité maximale : {{capacite}} personnes.
+
+ARTICLE 2 · DURÉE
+Location du {{arrivee}} au {{depart}}, soit {{nuits}} nuits. Arrivée à partir de {{heure_arrivee}}, départ avant {{heure_depart}}. Le Locataire n'acquiert aucun droit au maintien dans les lieux à l'issue du séjour.
+
+ARTICLE 3 · OCCUPANTS
+Le logement sera occupé par {{voyageurs}}. Le nombre d'occupants ne peut pas dépasser la capacité maximale.
+
+ARTICLE 4 · PRIX ET PAIEMENT
+{{recap_tarif}}
+Total du séjour : {{total}}. Taxe de séjour en sus : {{taxe}}.
+Échéancier :
+{{echeancier}}
+Règlement par virement : {{iban}}. Référence à indiquer : {{ref}}.
+
+ARTICLE 5 · DÉPÔT DE GARANTIE
+Une caution de {{caution}} est versée à l'arrivée. Elle est restituée après l'état des lieux de sortie, déduction faite des éventuels dommages ou manquements constatés.
+
+ARTICLE 6 · ANNULATION
+{{annulation}}
+
+ARTICLE 7 · ÉTAT DES LIEUX ET ENTRETIEN
+Un état des lieux est réalisé à l'arrivée et au départ. Le Locataire s'engage à user paisiblement du logement et à le rendre dans l'état où il l'a trouvé.
+
+ARTICLE 8 · ASSURANCE
+Le Locataire déclare être couvert par une assurance responsabilité civile villégiature.
+
+ARTICLE 9 · LITIGES
+En cas de désaccord, les parties chercheront d'abord une solution amiable.
+
+Fait en deux exemplaires, le {{date}}.
+
+Le Loueur :                                   Le Locataire (« Lu et approuvé ») :
+`},
+recu:{title:'Reçu de paiement',body:`REÇU DE PAIEMENT
+Référence {{ref}} · établi le {{date}}
+
+{{bailleur_nom}}
+{{bailleur_adresse}}
+{{bailleur_siret}}
+
+Nous avons reçu de {{client_nom}} la somme de {{montant_paye}}
+au titre de : {{libelle_paiement}}
+le {{date_paiement}}, par {{mode_paiement}}.
+
+Séjour : logement {{logement}} ({{type}}), du {{arrivee}} au {{depart}}.
+Total du séjour : {{total}} · taxe de séjour : {{taxe}}
+Reste à payer à ce jour : {{reste_a_payer}}
+
+{{mention_tva}}
+
+Pour valoir ce que de droit.
+Le Loueur :
+`},
+facture:{title:'Facture',body:`FACTURE {{ref}}
+Établie le {{date}}
+
+{{bailleur_nom}}
+{{bailleur_adresse}}
+{{bailleur_siret}}
+
+Facturé à : {{client_nom}}
+{{client_contact}}
+
+Séjour du {{arrivee}} au {{depart}} · logement {{logement}} ({{type}}) · {{voyageurs}}
+
+DÉTAIL
+{{recap_tarif}}
+
+Total du séjour : {{total}}
+Taxe de séjour : {{taxe}}
+
+RÈGLEMENTS
+{{echeancier}}
+
+Reste à payer : {{reste_a_payer}}
+Par virement : {{iban}}
+
+{{mention_tva}}
+`}}}
+function docVars(b,p){
+  const u=unitOf(b.unit),O=S.owner,D=S.docSet,ct=S.contacts.find(x=>x.id===b.cid)||{};
+  const ac=b.pays.find(x=>x.kind==='acompte'),so=b.pays.find(x=>x.kind==='solde'),ca=b.pays.find(x=>x.kind==='caution');
+  const paidSum=b.pays.filter(x=>x.paid&&x.kind!=='caution').reduce((a,x)=>a+x.amount,0);
+  const long=s=>fd(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return {ref:'RES-'+b.id,date:fd(TODAY,{day:'numeric',month:'long',year:'numeric'}),bailleur_nom:O.name||S.name,bailleur_adresse:O.address||S.address,bailleur_siret:O.siret?('SIRET '+O.siret):'',bailleur_contact:[O.email,O.tel].filter(Boolean).join(' · '),
+    client_nom:short(b.client.name),client_contact:[b.client.mail,b.client.tel].filter(Boolean).join(' · '),client_adresse:[ct.address,[ct.zip,ct.city].filter(Boolean).join(' '),ct.country].filter(Boolean).join(', '),client_naissance:ct.birth?('né(e) le '+fd(ct.birth,{day:'numeric',month:'long',year:'numeric'})+(ct.birthplace?' à '+ct.birthplace:'')):'',client_piece:ct.idNum?(ct.idType+' n° '+ct.idNum):'',logement:u.name,type:u.type,capacite:u.cap,residence:S.name,adresse:S.address,
+    arrivee:long(b.from),depart:long(b.to),nuits:diff(b.from,b.to),heure_arrivee:D.arrivee,heure_depart:D.depart,voyageurs:b.adults+' adulte'+(b.adults>1?'s':'')+(b.kids?' et '+b.kids+' enfant'+(b.kids>1?'s':''):''),
+    recap_tarif:b.lines.map(l=>'• '+l.label+' : '+eur(l.amount)).join('\n'),total:eur(b.total),taxe:eur(b.taxe),acompte:ac?eur(ac.amount):'',solde:so?eur(so.amount):'',caution:ca?eur(ca.amount):eur(S.rules.caution),
+    echeancier:b.pays.map(x=>'• '+x.label+' : '+eur(x.amount)+' — '+(x.paid?'réglé le '+fd(x.date):'à régler avant le '+fd(x.due))).join('\n'),
+    validite:D.validite,annulation:D.annulation,iban:S.iban||'(IBAN à renseigner)',mention_tva:D.tva||'',reste_a_payer:eur(b.total+b.taxe-paidSum),
+    montant_paye:p?eur(p.amount):'',libelle_paiement:p?p.label:'',date_paiement:p&&p.date?fd(p.date,{day:'numeric',month:'long',year:'numeric'}):'',mode_paiement:p?(p.mode||''):''};
+}
+function docRender(type,b,p){const V=docVars(b,p);return S.docs[type].body.replace(/\{\{(\w+)\}\}/g,(m,k)=>(k in V)?V[k]:m).split('\n').map(l=>/^Le Loueur :/.test(l)?l:l.replace(/\.(\s*\.)+/g,'.').replace(/ {2,}/g,' ').replace(/ +$/,'')).join('\n').replace(/\n{3,}/g,'\n\n')}
+function openDoc(type,id,payId){
+  const b=S.bookings.find(x=>x.id===id);if(!b)return;
+  let p=null;
+  if(type==='recu'){p=b.pays.find(x=>x.id===payId)||b.pays.filter(x=>x.paid).slice(-1)[0]||null;if(!p){toast('Aucun paiement reçu pour le moment');return}}
+  modal(esc(S.docs[type].title),'<div class="docpage" id="docp" contenteditable="true" spellcheck="false">'+esc(docRender(type,b,p))+'</div><p class="empty">Le texte est modifiable ici avant impression. Pour changer le modèle pour toutes les réservations, onglet Documents.</p>','<button class="btn" data-act="close">Fermer</button><button class="btn" data-act="doccopy">Copier le texte</button><button class="btn pri" data-act="docprint">Imprimer / PDF</button>');
+}
+function vDocuments(){
+  const O=S.owner,D=S.docSet,inp=(k,l,v,ph)=>'<label class="f">'+l+'<input type="text" value="'+esc(v)+'" data-bind="'+k+'" placeholder="'+(ph||'')+'"></label>';
+  return '<div class="grid2"><div class="card"><h2>Modèles de documents</h2>'+DOCTYPES.map(d=>'<div class="row"><span class="grow"><b>'+d[1]+'</b><span style="white-space:normal">'+d[2]+'</span></span><button class="btn sm" data-act="docview" data-t="'+d[0]+'">Aperçu</button><button class="btn sm pri" data-act="docedit" data-t="'+d[0]+'">Modifier</button></div>').join('')+'<p class="empty" style="margin-top:8px">Les modèles sont remplis automatiquement avec les données de la réservation. Faites-les relire par un professionnel avant usage réel.</p></div>'+
+  '<div class="card"><h2>Informations reprises dans les documents</h2><div class="fgrid">'+inp('own:name','Loueur (société ou nom)',O.name)+inp('own:address','Adresse du loueur',O.address)+inp('own:siret','SIRET',O.siret)+inp('own:email','E-mail',O.email)+inp('own:tel','Téléphone',O.tel)+inp('ds:arrivee','Heure d\'arrivée',D.arrivee)+inp('ds:depart','Heure de départ',D.depart)+inp('ds:validite','Validité du pré-contrat (jours)',D.validite)+'</div><div style="display:grid;gap:10px;margin-top:10px"><label class="f">Conditions d\'annulation (à adapter)<textarea rows="3" data-bind="ds:annulation">'+esc(D.annulation)+'</textarea></label>'+inp('ds:tva','Mention légale ou TVA (facultatif)',D.tva)+'</div></div></div>';
+}
+function openDocEdit(t){
+  const d=S.docs[t];
+  modal('Modifier le modèle','<label class="f">Titre<input type="text" id="de-t" value="'+esc(d.title)+'"></label><label class="f">Texte du document<textarea id="de-b" rows="16" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">'+esc(d.body)+'</textarea></label><div><small style="font-weight:700;color:var(--muted)">CHAMPS AUTOMATIQUES (cliquez pour insérer)</small><div class="chips" style="margin-top:6px">'+PH.map(k=>'<button class="btn sm" data-act="phins" data-k="'+k+'">'+k+'</button>').join('')+'</div></div>','<button class="btn" data-act="docreset" data-t="'+t+'">Revenir au modèle d\'origine</button><span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="docsave" data-t="'+t+'">Enregistrer</button>');
+}
+</script>
+
+<script>
 /* ---------- Actions ---------- */
 const byId=id=>S.bookings.find(x=>x.id===+id);
 document.addEventListener('click',e=>{
@@ -574,8 +831,34 @@ document.addEventListener('click',e=>{
     case 'newres':openBookingForm();break;
     case 'close':closeModal();break;
     case 'cell':openBookingForm({unit:t.dataset.unit,from:t.dataset.date});break;
-    case 'open':openBooking(num);break;
+    case 'open':BSUB='sejour';openBooking(num);break;
     case 'edit':openBookingForm(null,num);break;
+    case 'bsub':openBooking(num,t.dataset.k);break;
+    case 'pmonth':{const d=parse(planStart);d.setMonth(d.getMonth()+(+t.dataset.n),1);planStart=iso(d);render();break}
+    case 'pickunits':openPick();break;
+    case 'usel-all':S.planSel=null;save();render();$('#pk').innerHTML=pickList();break;
+    case 'usel-none':S.planSel=[];save();render();$('#pk').innerHTML=pickList();break;
+    case 'usel-type':S.planSel=S.units.filter(u=>u.type===t.dataset.t).map(u=>u.id);save();render();$('#pk').innerHTML=pickList();break;
+    case 'refund':{const b=byId(id),p=b.pays.find(x=>x.id===t.dataset.p);p.refunded=TODAY;save();render();openBooking(b.id);toast(b.rib==='recu'?'Caution restituée':'Caution restituée (RIB du client pas encore reçu)');break}
+    case 'opendoc':openDoc(t.dataset.t,num,t.dataset.p);break;
+    case 'docflag':{const b=byId(id);b.docs=b.docs||{};const f=b.docs[t.dataset.t]=b.docs[t.dataset.t]||{};f[t.dataset.k]=f[t.dataset.k]?null:TODAY;save();render();openBooking(b.id,'documents');break}
+    case 'docview':{const b=stays()[0];if(!b){toast("Créez d'abord une réservation pour voir l'aperçu");break}openDoc(t.dataset.t,b.id);break}
+    case 'docedit':openDocEdit(t.dataset.t);break;
+    case 'docsave':S.docs[t.dataset.t]={title:$('#de-t').value.trim()||S.docs[t.dataset.t].title,body:$('#de-b').value};save();closeModal();render();toast('Modèle enregistré');break;
+    case 'docreset':S.docs[t.dataset.t]=docDefaults()[t.dataset.t];save();openDocEdit(t.dataset.t);toast('Modèle d\'origine rétabli');break;
+    case 'phins':{const ta=$('#de-b'),s=ta.selectionStart,e2=ta.selectionEnd,k=t.dataset.k;ta.value=ta.value.slice(0,s)+'{{'+k+'}}'+ta.value.slice(e2);ta.focus();ta.selectionStart=ta.selectionEnd=s+k.length+4;break}
+    case 'doccopy':copyText($('#docp').innerText);break;
+    case 'docprint':try{window.print()}catch(x){toast('Impression impossible ici : utilisez Copier le texte')}break;
+    case 'ct':openContact(id);break;
+    case 'ctmore':ctMax+=30;render();break;
+    case 'ctcopy':copyText(['Nom\tSociété\tTéléphone\tE-mail\tAdresse\tCode postal\tVille\tPays\tNationalité\tPlaque'].concat(S.contacts.map(c=>[c.name,c.company,c.tel,c.mail,c.address,c.zip,c.city,c.country,c.nat,c.plate].join('\t'))).join('\n'));break;
+    case 'ctsave':{const v=ctRead();if(!v.name){toast('Indiquez le nom du contact');break}
+      let c;if(id==='new'){c=Object.assign(blankContact(),{id:'c'+S.nextId++});S.contacts.push(c)}else c=S.contacts.find(x=>x.id===id);
+      Object.assign(c,v);S.bookings.forEach(b=>{if(b.cid===c.id)b.client={name:c.name,mail:c.mail,tel:c.tel}});
+      save();closeModal();render();toast('Contact enregistré');break}
+    case 'ctdel':{const c=S.contacts.find(x=>x.id===id);if(S.bookings.some(b=>b.cid===id)){toast('Ce contact a des réservations : supprimez-les d\'abord');break}
+      if(t.dataset.sure){S.contacts=S.contacts.filter(x=>x.id!==id);save();closeModal();render();toast('Contact supprimé');break}t.dataset.sure='1';t.textContent='Confirmer la suppression';break}
+    case 'ctres':closeModal();openBookingForm({cid:id});break;
     case 'plan':planStart=t.dataset.n==='today'?add(TODAY,-2):add(planStart,+t.dataset.n);render();break;
     case 'bfkind':BF.kind=t.dataset.k;document.querySelectorAll('#bfk button').forEach(x=>x.classList.toggle('on',x===t));$('#bf-cl').style.display=BF.kind==='block'?'none':'grid';bfUpdate();break;
     case 'bfsave':bfSave();break;
@@ -603,7 +886,7 @@ document.addEventListener('click',e=>{
     case 'unit':openUnit(id);break;
     case 'unitsave':{const n=$('#un-n').value.trim();if(!n)return;
       const v={name:n,type:$('#un-t').value,cap:+$('#un-c').value||1,surf:+$('#un-s').value||1,floor:+$('#un-f').value||0};
-      if(id==='new')S.units.push(Object.assign({id:'u'+S.nextId++},v));else Object.assign(unitOf(id),v);
+      if(id==='new'){const nu=Object.assign({id:'u'+S.nextId++},v);S.units.push(nu);if(S.planSel)S.planSel.push(nu.id)}else Object.assign(unitOf(id),v);
       save();closeModal();render();break}
     case 'unitdel':{if(S.bookings.some(b=>b.unit===id)){toast('Des réservations existent pour ce logement : supprimez-les d\'abord');break}
       if(t.dataset.sure){S.units=S.units.filter(u=>u.id!==id);save();closeModal();render();break}t.dataset.sure='1';t.textContent='Confirmer la suppression';break}
@@ -636,19 +919,26 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   if($('#bf-q')&&e.target.closest('#veil'))bfUpdate();
+  if(e.target.id==='cq'){ctQ=e.target.value;ctMax=30;$('#cl').innerHTML=contactRows()}
+  if(e.target.id==='bf-nm'){const s=$('#bf-ct'),c=s&&S.contacts.find(x=>x.id===s.value);if(c&&c.name!==e.target.value)s.value=''}
   if(e.target.id==='rq'){resF.q=e.target.value;resMax=12;$('#rl').innerHTML=rlHtml()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='goto'&&t.value){planStart=t.value;render();return}
-  if(t.id==='restore'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.v===2&&o.units){S=o;save();render();toast('Données restaurées')}else toast('Fichier non reconnu')}catch(x){toast('Fichier illisible')}};r.readAsText(t.files[0]);return}
+  if(t.id==='restore'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.v===2&&o.units){S=fix(o);save();render();toast('Données restaurées')}else toast('Fichier non reconnu')}catch(x){toast('Fichier illisible')}};r.readAsText(t.files[0]);return}
+  if(t.id==='pdays'){S.planDays=+t.value;save();render();return}
+  if(t.dataset&&t.dataset.usel){const sel=new Set(S.planSel||S.units.map(u=>u.id));t.checked?sel.add(t.dataset.usel):sel.delete(t.dataset.usel);S.planSel=S.units.map(u=>u.id).filter(i=>sel.has(i));if(S.planSel.length===S.units.length)S.planSel=null;save();render();return}
+  if(t.id==='bf-ct'){const c=S.contacts.find(x=>x.id===t.value);if(c){$('#bf-nm').value=c.name;$('#bf-ml').value=c.mail;$('#bf-tl').value=c.tel}else{$('#bf-nm').value='';$('#bf-ml').value='';$('#bf-tl').value=''}}
   if(t.id==='op-bt'){$('#op-types').style.display=t.checked?'grid':'none';return}
   if($('#bf-q')&&(/^bf-/.test(t.id)||t.classList.contains('bf-o'))){
     if(t.id==='bf-from'&&t.value&&!BF.edit)$('#bf-to').value=add(t.value,seasonById(seasonOf(t.value)).min);
     bfUpdate();return}
   const k=t.dataset&&t.dataset.bind;if(!k)return;
   const p=k.split(':'),num=Math.max(0,+t.value||0);let rerender=false;
-  if(p[0]==='sp')seasonById(p[1]).prices[p[2]]=num;
+  if(p[0]==='own')S.owner[p[1]]=t.value.trim();
+  else if(p[0]==='ds')S.docSet[p[1]]=p[1]==='validite'?Math.max(1,num):t.value;
+  else if(p[0]==='sp')seasonById(p[1]).prices[p[2]]=num;
   else if(p[0]==='sm')seasonById(p[1]).min=Math.max(1,num);
   else if(p[0]==='sn'){seasonById(p[1]).label=t.value.trim()||'Saison';rerender=true}
   else if(p[0]==='sc'){seasonById(p[1]).color=t.value;rerender=true}

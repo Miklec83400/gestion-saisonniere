@@ -19,6 +19,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:230px;overflow:auto}.gal img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
 </style>
 <style>
 .pl-c.s,.pl-c.s.we{background:color-mix(in srgb,var(--t) 17%,transparent)}
@@ -30,6 +31,38 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .lg span b{display:inline;color:var(--ink)}
 .docpage{white-space:pre-wrap;font:14px/1.55 Georgia,'Times New Roman',serif;border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#fff;min-height:280px;outline:none}
 @media print{body>*:not(#veil){display:none!important}#veil{position:static!important;background:none!important;padding:0!important;display:block!important}.sheet{box-shadow:none!important;max-height:none!important;width:auto!important;overflow:visible!important}.sh-h,.sh-f,.sh-b>.empty{display:none!important}.docpage{border:0!important;padding:0!important}}
+</style>
+<style>
+.plan-layout{display:block}.pmain{min-width:0}
+.upanel{position:fixed;top:0;right:0;bottom:0;width:min(320px,88vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 40px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .2s;z-index:40;padding:14px;overflow:auto;display:grid;gap:10px;align-content:start}
+.upanel.open{transform:none}
+.up-dim{display:none;position:fixed;inset:0;background:rgba(20,26,19,.4);z-index:39}.up-dim.open{display:block}
+.up-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.up-h>span{display:flex;gap:6px;align-items:center}
+.up-x{border:0;background:var(--bg);width:30px;height:30px;border-radius:50%;font-size:18px}
+.up-g{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:6px}
+.up-t{border:0;background:none;text-align:left;font-weight:800;padding:2px 0;color:var(--accent)}
+@media(min-width:900px){.plan-layout.dock{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}.plan-layout.dock .upanel{position:sticky;top:8px;transform:none;box-shadow:none;border:1px solid var(--line);border-radius:14px;width:auto;max-height:calc(100vh - 16px);z-index:1}.plan-layout.dock .up-x,.plan-layout.dock .up-dim,.plan-layout.dock .ubtn{display:none!important}}
+.optrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.optrow .chk.off{font-size:12px;color:var(--warn);white-space:nowrap}
+.docpage{white-space:normal}
+.docpage .lh,.rep .lh{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--lime);padding-bottom:12px;margin-bottom:14px;font-family:Inter,system-ui,sans-serif}
+.lh-logo{width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center}.lh-logo img{max-width:100%;max-height:100%;object-fit:contain}.lh-logo svg{width:52px;height:52px}
+.lh-t b{display:block;font-size:16px}.lh-t span{display:block;font-size:12px;color:var(--muted)}
+.docpage h1{font:800 20px Inter,system-ui,sans-serif;margin:6px 0 10px;color:var(--dark)}
+.docpage h3{font:800 13px Inter,system-ui,sans-serif;letter-spacing:.03em;margin:14px 0 4px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:3px}
+.docpage p{margin:0 0 3px;white-space:pre-wrap}.docpage .gap{height:6px}
+.sig{display:flex;gap:24px;margin-top:26px;break-inside:avoid}.sig>div{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:96px;font:600 13px Inter,system-ui,sans-serif}.sig small{font-weight:400;color:var(--muted)}
+.rep .rks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 14px}.rk{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:8px 10px;font-family:Inter,system-ui,sans-serif;break-inside:avoid}.rk small{display:block;color:var(--muted);font-size:11px}.rk b{font-size:18px}
+.rsub{color:var(--muted);font:13px Inter,system-ui,sans-serif;margin:0 0 8px}
+.hb{display:grid;gap:5px;font:12px Inter,system-ui,sans-serif}.hb-r{display:grid;grid-template-columns:minmax(60px,110px) 1fr auto;gap:8px;align-items:center}.hb-b{background:#eef2ec;border-radius:6px;height:12px;overflow:hidden}.hb-b i{display:block;height:100%}
+.dn{display:flex;gap:14px;align-items:center;font:12px Inter,system-ui,sans-serif;flex-wrap:wrap}.dn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rep table{font:12px Inter,system-ui,sans-serif}.rep svg,.rep table{break-inside:avoid}
+@media(max-width:640px){.r2{grid-template-columns:1fr}.sig{flex-direction:column;gap:10px}}
+.sheet,.sh-b,.sh-b>*,.two>*{min-width:0}
+.docpage,.rep{overflow-wrap:anywhere}
+.payrow .ed{min-width:0}.payrow .x{justify-self:end}
+@media(max-width:720px){.two{grid-template-columns:1fr}.sh-b{padding:12px}.sh-h{padding:12px}.sh-f{padding:10px 12px}.sh-f .btn{flex:1 1 auto}.row{flex-wrap:wrap}.row .grow{flex-basis:60%}.docpage{padding:14px}.rep .lh,.docpage .lh{flex-wrap:wrap}.payrow{grid-template-columns:1fr auto}}
+@media print{@page{margin:14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -174,7 +207,7 @@ textarea.cp{width:100%;min-height:200px;resize:vertical;font-size:13px}
 .payrow input[type=number]{width:90px}
 </style>
 <header class="top">
-  <div class="brand"><b id="brand">Ma résidence</b><span>Gestion locative saisonnière · version de démonstration</span></div>
+  <div class="brand"><b id="brand">Résidence Azur-Mare</b><span>Gestion locative · Le Lavandou</span></div>
   <nav class="nav" id="nav"></nav>
   <button class="btn pri" data-act="newres">+ Nouvelle réservation</button>
 </header>
@@ -200,31 +233,38 @@ let S=null, tab='accueil', planStart=add(TODAY,-2), payFilter='all', payMax=8, r
 
 /* ---------- Données ---------- */
 function defaults(){
-  return {v:2,name:'Ma résidence',address:'',iban:'',nextId:1,
-    types:['T1','T2','T3','T4'],
-    rules:{taxe:1.5,acompte:30,soldeJours:30,caution:300,courtSejour:15},
+  const T1=[],units=[];let id=1;
+  for(let k=1;k<=14;k++)units.push(['T1-'+String(k).padStart(2,'0'),'T1',3,32,'Appartement meublé de 32 m² : grande pièce à vivre ouverte sur un balcon avec salon de jardin, cuisine équipée, salle d\'eau avec WC, rangements. Couchages : lits doubles et lit BZ (2 adultes et 1 enfant maximum).']);
+  units.push(['T2-01','T2',4,41,'Appartement meublé de 41 m² : grand séjour lumineux sur terrasse avec salon de jardin, chambre séparée, cuisine équipée, salle d\'eau avec WC, rangements. Couchages : lits doubles et lit BZ (2 adultes et 2 enfants maximum).']);
+  units.push(['T3-01','T3',5,64,'Appartement meublé de 64 m² : grand séjour avec cuisine ouverte entièrement équipée, deux chambres, salle d\'eau à double vasque, WC séparé, deux terrasses, rangements. Couchages : 2 lits doubles (4 adultes et 2 enfants maximum).']);
+  units.push(['T3-02','T3',5,64,'Appartement meublé de 64 m² : grand séjour avec cuisine ouverte entièrement équipée, deux chambres, salle d\'eau à double vasque, WC séparé, deux terrasses, rangements. Couchages : 2 lits doubles (4 adultes et 2 enfants maximum).']);
+  const U=units.map(x=>({id:'u'+(id++),name:x[0],type:x[1],cap:x[2],surf:x[3],floor:'',stars:'',reg:'',dpe:'',desc:x[4]}));
+  const P=(a,b,c)=>({T1:a,T2:b,T3:c});
+  return {v:2,name:'Résidence Azur-Mare',address:'Chemin des Naiades, Saint-Clair, 83980 Le Lavandou',iban:'',nextId:id+100,
+    types:['T1','T2','T3'],
+    rules:{taxe:0,acompte:25,soldeJours:30,caution:500,cautionBy:{T1:500,T2:500,T3:1000},cautionLabel:'Caution (non encaissée, sécurisée via Swikly)',courtSejour:0},
     seasons:[
-      {id:'basse',label:'Basse saison',color:'#8fb3c4',min:2,prices:{T1:280,T2:360,T3:450,T4:560}},
-      {id:'moyenne',label:'Moyenne saison',color:'#62aa47',min:3,prices:{T1:380,T2:480,T3:600,T4:740}},
-      {id:'haute',label:'Haute saison',color:'#f2a43a',min:7,prices:{T1:620,T2:780,T3:980,T4:1190}},
-      {id:'fetes',label:'Fin d\'année',color:'#b58be0',min:5,prices:{T1:450,T2:560,T3:700,T4:860}}],
-    ranges:[{s:'fetes',f:'12-20',t:'01-05'},{s:'haute',f:'07-04',t:'08-28'},{s:'moyenne',f:'04-01',t:'07-03'},{s:'moyenne',f:'08-29',t:'10-31'}],
+      {id:'ferme',label:'Hors ouverture',color:'#c9cec7',min:7,prices:P(0,0,0),short:P(0,0,0)},
+      {id:'printemps',label:'Printemps (25 avril au 13 juin)',color:'#8fb3c4',min:4,prices:P(620,660,990),short:P(110,130,160)},
+      {id:'debut',label:'Début d\'été (13 juin au 4 juillet)',color:'#62aa47',min:7,prices:P(690,770,1110),short:P(0,0,0)},
+      {id:'haute',label:'Haute saison (4 juillet au 22 août)',color:'#f2a43a',min:7,prices:P(780,830,1290),short:P(0,0,0)},
+      {id:'fin',label:'Fin d\'été (22 août au 5 septembre)',color:'#b58be0',min:4,prices:P(690,770,1110),short:P(110,130,160)},
+      {id:'automne',label:'Automne (5 septembre au 24 octobre)',color:'#4aa3c7',min:4,prices:P(620,660,990),short:P(110,130,160)}],
+    ranges:[{s:'printemps',f:'04-25',t:'06-12'},{s:'debut',f:'06-13',t:'07-03'},{s:'haute',f:'07-04',t:'08-21'},{s:'fin',f:'08-22',t:'09-04'},{s:'automne',f:'09-05',t:'10-23'}],
     options:[
-      {id:'menage',name:'Ménage de fin de séjour',price:60,mode:'sejour',on:true,byType:{T1:40,T2:55,T3:70,T4:90}},
-      {id:'linge',name:'Linge de lit',price:12,mode:'personne',on:true},
-      {id:'toilette',name:'Linge de toilette',price:8,mode:'personne',on:true},
-      {id:'parking',name:'Place de parking',price:7,mode:'nuit',on:true},
-      {id:'animal',name:'Animal de compagnie',price:30,mode:'sejour',on:true},
-      {id:'bebe',name:'Kit bébé (lit + chaise)',price:15,mode:'sejour',on:true},
-      {id:'tard',name:'Départ tardif (16 h)',price:25,mode:'sejour',on:true},
-      {id:'petitdej',name:'Petit-déjeuner',price:9,mode:'personne_nuit',on:false}],
-    units:[],bookings:[],contacts:[],owner:{name:'',address:'',siret:'',email:'',tel:''},docSet:{arrivee:'16h00',depart:'10h00',validite:7,annulation:"Annulation à plus de 30 jours de l'arrivée : l'acompte est remboursé. Entre 30 et 15 jours : l'acompte reste acquis. Moins de 15 jours : la totalité du séjour reste due.",tva:''},docs:docDefaults(),planSel:null,planDays:28};
+      {id:'dossier',name:'Frais de dossier',price:20,mode:'sejour',on:true,auto:true},
+      {id:'menage',name:'Ménage de fin de séjour (tarif à renseigner)',price:0,mode:'sejour',on:false},
+      {id:'linge',name:'Linge de lit (tarif à renseigner)',price:0,mode:'personne',on:false},
+      {id:'animal',name:'Animal de compagnie, sur accord (tarif à renseigner)',price:0,mode:'sejour',on:false}],
+    units:U,bookings:[],contacts:[],owner:{name:'',address:'',siret:'',email:'azurmare@groupepbi.immo',tel:'04 94 46 15 02 · 06 70 32 74 43',logo:''},
+    docSet:{arrivee:'15h00',depart:'10h00',validite:7,annulation:"Les arrhes de 25 % versées à la réservation ne sont pas remboursables. Le solde est à régler 30 jours avant l'arrivée, sans rappel de la résidence. En cas de départ anticipé, quelle qu'en soit la raison, le séjour reste intégralement dû.",tva:'',mediateur:'',reglement:'animaux acceptés uniquement sur accord préalable de la résidence ; respect de la tranquillité du voisinage et des espaces communs.',juridiction:'du lieu de situation du logement',cautionModalites:"Il n'est pas encaissé : il est sécurisé via le partenaire Swikly."},
+    docs:docDefaults(),planSel:null,planDays:28,planPin:true,docsVer:3,tax:{name:'Le Lavandou',pct:5,cap:3.6,dep:10,reg:0,rates:{1:0.8,2:1,3:1.7,4:2.6,5:3.6}}};
 }
 const CITY=[['Lyon','69003'],['Paris','75011'],['Lille','59000'],['Bordeaux','33000'],['Toulouse','31000'],['Nantes','44000']];
 function seed(){
-  S.name='Résidence Les Pins Bleus';S.iban='FR76 1234 5678 9012 3456 7890 123';S.address='12 avenue de la Mer, 83400 Hyères';
-  const u=[['101','T1',2,24,1],['102','T1',2,24,1],['103','T1',3,28,1],['201','T2',4,38,2],['202','T2',4,38,2],['203','T2',4,40,2],['301','T3',6,56,3],['302','T3',6,58,3],['401','T4',8,78,4],['402','T4',8,80,4]];
-  S.units=u.map((x,i)=>({id:'u'+S.nextId++,name:x[0],type:x[1],cap:x[2],surf:x[3],floor:x[4]}));
+  const yr=+TODAY.slice(0,4);let ref=TODAY;
+  if(seasonOf(TODAY)===S.seasons[0].id)ref=(TODAY>yr+'-10-24'?(yr+1):yr)+'-07-05';
+  planStart=add(ref,-2);const IM=[0,1,2,14,3,4,15,16,5,6];
   const L=[
    [0,-2,3,'Martin',2,0,['menage'],'confirme'],[0,5,12,'Durand',2,0,['menage','linge'],'confirme'],[0,20,27,'Leroy',1,0,['menage'],'option'],
    [1,-5,2,'Moreau',2,0,['menage'],'confirme'],[1,2,9,'Garcia',2,0,['menage','parking'],'confirme'],[1,14,21,'Bernard',2,0,['menage'],'confirme'],
@@ -237,10 +277,11 @@ function seed(){
    [8,-4,3,'Rousseau',6,2,['menage','linge','toilette','parking'],'confirme'],[8,7,14,'Nicolas',5,3,['menage','bebe'],'confirme'],[8,21,28,'Perrin',6,2,['menage'],'confirme'],
    [9,2,9,'Clément',8,0,['menage','linge','toilette'],'confirme'],[9,12,19,'Morel',6,2,['menage'],'confirme']];
   L.forEach((x,i)=>{
-    const unit=S.units[x[0]],from=add(TODAY,x[1]),to=add(TODAY,x[2]);
+    const unit=S.units[IM[x[0]]],from=add(ref,x[1]),to=add(ref,x[2]);
     if(x[7]==='bloque'){S.bookings.push({id:S.nextId++,unit:unit.id,from,to,status:'bloque',note:'Travaux de peinture'});return}
-    createBooking({unit,from,to,adults:x[4],kids:x[5],opts:x[6],status:x[7],cx:{address:(10+i*3)+' rue des Lilas',zip:CITY[i%6][1],city:CITY[i%6][0],country:i%7===3?'Belgique':'France',nat:i%7===3?'Belge':'Française',lang:'Français',plate:'AB-'+(100+i*7)+'-CD',idType:"Carte d'identité"},name:x[3]+' (exemple)',mail:x[3].toLowerCase().replace('é','e')+'@exemple.fr',tel:'06 00 00 00 '+String(10+i),source:SOURCES[i%4],note:'',seed:true,idx:i});
+    createBooking({unit,from,to,adults:Math.min(x[4],unit.cap),kids:Math.min(x[5],Math.max(0,unit.cap-Math.min(x[4],unit.cap))),opts:['dossier'],status:x[7],cx:{address:(10+i*3)+' rue des Lilas',zip:CITY[i%6][1],city:CITY[i%6][0],country:i%7===3?'Belgique':'France',nat:i%7===3?'Belge':'Française',lang:'Français',plate:'AB-'+(100+i*7)+'-CD',idType:"Carte d'identité"},name:x[3]+' (exemple)',mail:x[3].toLowerCase().replace('é','e')+'@exemple.fr',tel:'06 00 00 00 '+String(10+i),source:SOURCES[i%4],note:'',seed:true,idx:i,free:{opts:i%5===0?['dossier']:[],tax:i%9===0},remise:i%11===0?25:0});
   });
+  seedHistory();
 }
 
 /* ---------- Saisons et prix ---------- */
@@ -251,29 +292,52 @@ function seasonOf(d){
   return S.seasons[0].id;
 }
 const optPrice=(o,unit)=>(o.byType&&unit&&o.byType[unit.type]!=null)?+o.byType[unit.type]:+o.price;
-function quote(unit,from,to,adults,optIds){
-  const n=diff(from,to);if(n<=0)return null;
-  const by={};let base=0;
+function taxNight(unit,adults,kids,nightPrice){
+  const T=S.tax,st=unit.stars||'';let base;
+  if(st&&T.rates[st]!=null)base=+T.rates[st];
+  else base=Math.min(+T.cap||0,(nightPrice/Math.max(1,adults+kids))*(+T.pct||0)/100);
+  return r2(r2(base)*(1+((+T.dep||0)+(+T.reg||0))/100))*adults;
+}
+const qx=d=>({kids:d.kids||0,freeOpts:(d.free&&d.free.opts)||[],freeTax:!!(d.free&&d.free.tax),remise:+d.remise||0});
+function quote(unit,from,to,adults,optIds,x){
+  x=x||{};const kids=x.kids||0,n=diff(from,to);if(n<=0)return null;
+  const by={};let base=0,taxe=0;
   for(let i=0;i<n;i++){
-    const s=seasonOf(add(from,i)),night=(+seasonById(s).prices[unit.type]||0)/7;
-    base+=night;by[s]=by[s]||{n:0,a:0};by[s].n++;by[s].a+=night;
+    const s=seasonOf(add(from,i)),se=seasonById(s),sp=n<7&&se.short?(+se.short[unit.type]||0):0,night=sp>0?sp:(+se.prices[unit.type]||0)/7;
+    base+=night;by[s]=by[s]||{n:0,a:0};by[s].n++;by[s].a+=night;taxe+=taxNight(unit,adults,kids,night);
   }
-  const lines=Object.keys(by).map(s=>({label:seasonById(s).label+' · '+by[s].n+(by[s].n>1?' nuits':' nuit'),amount:r2(by[s].a)}));
-  if(n<7&&S.rules.courtSejour>0)lines.push({label:'Supplément court séjour ('+S.rules.courtSejour+' %)',amount:r2(base*S.rules.courtSejour/100)});
+  const lines=Object.keys(by).map(s=>({kind:'heb',season:s,nights:by[s].n,label:seasonById(s).label+' · '+by[s].n+(by[s].n>1?' nuits':' nuit'),amount:r2(by[s].a)}));
+  if(n<7&&S.rules.courtSejour>0)lines.push({kind:'court',label:'Supplément court séjour ('+S.rules.courtSejour+' %)',amount:r2(base*S.rules.courtSejour/100)});
   optIds.forEach(id=>{
-    const o=S.options.find(x=>x.id===id);if(!o)return;
-    const q={sejour:1,nuit:n,personne:adults,personne_nuit:adults*n}[o.mode];
-    lines.push({label:o.name+(q>1?' × '+q:''),amount:r2(optPrice(o,unit)*q)});
+    const o=S.options.find(y=>y.id===id);if(!o)return;
+    const q={sejour:1,nuit:n,personne:adults,personne_nuit:adults*n}[o.mode],val=r2(optPrice(o,unit)*q),free=(x.freeOpts||[]).includes(id);
+    lines.push({kind:'opt',id,free,value:val,label:o.name+(q>1?' × '+q:'')+(free?' (offert)':''),amount:free?0:val});
   });
-  return {n,lines,total:r2(lines.reduce((a,l)=>a+l.amount,0)),taxe:r2(S.rules.taxe*adults*n),min:seasonById(seasonOf(from)).min};
+  if(x.remise>0)lines.push({kind:'remise',label:'Remise commerciale',amount:-r2(x.remise)});
+  const brute=r2(taxe);
+  return {n,lines,total:Math.max(0,r2(lines.reduce((a,l)=>a+l.amount,0))),taxe:x.freeTax?0:brute,taxeBrute:brute,taxFree:!!x.freeTax,
+    taxLabel:adults+' adulte'+(adults>1?'s':'')+' × '+n+' nuit'+(n>1?'s':'')+(kids?' · mineurs exonérés':''),min:seasonById(seasonOf(from)).min};
+}
+/* offert / stats d'une réservation */
+function bStats(b){
+  let heb=0,court=0,opt=0,remise=0,offO=0;const seas={};
+  (b.lines||[]).forEach(l=>{
+    if(l.kind==='heb'){heb+=l.amount;const s=seas[l.season]=seas[l.season]||{n:0,a:0};s.n+=l.nights;s.a+=l.amount}
+    else if(l.kind==='court')court+=l.amount;
+    else if(l.kind==='remise')remise+=-l.amount;
+    else if(l.kind==='opt'){opt+=l.amount;if(l.free)offO+=l.value}});
+  const tv=b.taxeBrute!=null?b.taxeBrute:b.taxe,offT=b.free&&b.free.tax?tv:0;
+  return {heb,court,hebC:heb+court,opt,remise,offO,offT,off:offO+offT+remise,taxe:b.taxe,total:b.total,nights:diff(b.from,b.to),seas,
+    paid:b.pays.filter(p=>p.paid&&p.kind!=='caution').reduce((a,p)=>a+p.amount,0)};
 }
 
 /* ---------- Réservations et paiements ---------- */
+const cautionFor=u=>{const c=S.rules.cautionBy&&S.rules.cautionBy[u.type];return c!=null?+c:+S.rules.caution};
 const pid=()=>'p'+S.nextId++;
 function soldeDate(from,seed){const d=add(from,-S.rules.soldeJours);return seed?d:(d<TODAY?TODAY:d)}
 function createBooking(d){
-  const q=quote(d.unit,d.from,d.to,d.adults,d.opts),R=S.rules,id=S.nextId++;
-  const pct=d.acPct!=null?d.acPct:R.acompte,cau=d.caution!=null?d.caution:R.caution;const acompte=r2(q.total*pct/100);
+  const q=quote(d.unit,d.from,d.to,d.adults,d.opts,qx(d)),R=S.rules,id=S.nextId++;
+  const pct=d.acPct!=null?d.acPct:R.acompte,cau=d.caution!=null?d.caution:cautionFor(d.unit);const acompte=r2(q.total*pct/100);
   const conf=d.status==='confirme',started=d.from<=TODAY;
   const sDue=soldeDate(d.from,d.seed&&conf);
   const soldePaid=conf&&(started||(d.seed&&sDue<TODAY&&d.idx%4!==0));
@@ -282,15 +346,17 @@ function createBooking(d){
     status:d.status,source:d.source||'Direct',note:d.note||'',opts:d.opts.slice(),lines:q.lines,total:q.total,taxe:q.taxe,rib:started&&conf?'recu':'none',
     pays:[P('Acompte '+pct+' %',acompte,d.seed?add(TODAY,-12):TODAY,conf,'acompte'),
           P('Solde + taxe de séjour',r2(q.total-acompte+q.taxe),sDue,soldePaid,'solde'),
-          P('Caution (restituée au départ)',cau,d.from,conf&&started,'caution')]};
+          P(R.cautionLabel||'Caution (restituée au départ)',cau,d.from,conf&&started,'caution')]};
   if(!conf)b.pays[0].due=add(TODAY,3);
-  b.acPct=pct;b.docs={};linkContact(b,d);
+  b.acPct=pct;b.docs={};b.taxeBrute=q.taxeBrute;b.taxLabel=q.taxLabel;b.free=d.free||{opts:[],tax:false};b.remise=d.remise||0;linkContact(b,d);
+  if(d.hist){const A=b.pays[0],B=b.pays[1],C=b.pays[2];A.due=A.date=add(d.from,-60);B.due=B.date=add(d.from,-30);C.date=d.from}
+  if(b.to<TODAY&&b.pays[2]&&b.pays[2].paid)b.pays[2].refunded=b.to;
   if(d.seed&&conf&&(started||d.idx%3!==0)){const t0=add(TODAY,-20);b.docs={precontrat:{sent:t0,signed:t0},contrat:{sent:t0,signed:t0}}}
   S.bookings.push(b);return b;
 }
 function updateBooking(b,d){
-  const q=quote(d.unit,d.from,d.to,d.adults,d.opts);
-  Object.assign(b,{unit:d.unit.id,from:d.from,to:d.to,adults:d.adults,kids:d.kids,status:d.status,source:d.source,note:d.note,opts:d.opts.slice(),lines:q.lines,total:q.total,taxe:q.taxe});
+  const q=quote(d.unit,d.from,d.to,d.adults,d.opts,qx(d));
+  Object.assign(b,{unit:d.unit.id,from:d.from,to:d.to,adults:d.adults,kids:d.kids,status:d.status,source:d.source,note:d.note,opts:d.opts.slice(),lines:q.lines,total:q.total,taxe:q.taxe,taxeBrute:q.taxeBrute,taxLabel:q.taxLabel,free:d.free||{opts:[],tax:false},remise:d.remise||0});
   b.acPct=d.acPct;linkContact(b,d);
   const ac=b.pays.find(p=>p.kind==='acompte'),so=b.pays.find(p=>p.kind==='solde'),ca=b.pays.find(p=>p.kind==='caution');
   if(ac&&!ac.paid){ac.amount=r2(q.total*d.acPct/100);ac.label='Acompte '+d.acPct+' %'}
@@ -328,18 +394,18 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 
 <script>
 /* ---------- Vues ---------- */
-const TABS=[['accueil','Accueil'],['planning','Calendrier'],['resas','Réservations'],['contacts','Contacts'],['logements','Logements'],['tarifs','Tarifs'],['options','Options'],['finances','Finances'],['documents','Documents'],['reglages','Réglages']];
+const TABS=[['accueil','Accueil'],['planning','Calendrier'],['resas','Réservations'],['contacts','Contacts'],['logements','Logements'],['tarifs','Tarifs'],['options','Options'],['finances','Finances'],['bilan','Bilan'],['documents','Documents'],['reglages','Réglages']];
 function render(){
   $('#brand').textContent=S.name||'Ma résidence';
   document.title=(S.name||'Ma résidence')+' · gestion saisonnière';
   $('#nav').innerHTML=TABS.map(t=>'<button data-act="tab" data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('');
-  $('#view').innerHTML=({accueil:vAccueil,planning:vPlanning,resas:vResas,contacts:vContacts,documents:vDocuments,logements:vLogements,tarifs:vTarifs,options:vOptions,finances:vFinances,reglages:vReglages})[tab]();
+  $('#view').innerHTML=({accueil:vAccueil,planning:vPlanning,resas:vResas,contacts:vContacts,bilan:vBilan,documents:vDocuments,logements:vLogements,tarifs:vTarifs,options:vOptions,finances:vFinances,reglages:vReglages})[tab]();
 }
 const needUnits=()=>'<div class="card"><p class="empty">Ajoutez d\'abord vos logements pour commencer.</p><p style="margin:8px 4px 0"><button class="btn pri" data-act="unit" data-id="new">+ Ajouter un logement</button></p></div>';
 
 function vAccueil(){
   let w='';
-  if(!S.units.length)w='<div class="welcome"><h2>Bienvenue dans votre logiciel de location saisonnière</h2><p>Tout est vide et tout se modifie : logements, tarifs par saison, options, réservations, paiements. Commencez de zéro, ou chargez une résidence d\'exemple de 10 appartements pour tester tout de suite.</p><div class="btns"><button class="btn pri" data-act="unit" data-id="new">+ Ajouter mon premier logement</button><button class="btn" data-act="example">Charger la résidence d\'exemple</button><button class="btn" data-act="tab" data-tab="tarifs">Régler mes tarifs</button></div></div>';
+  if(!S.bookings.length)w='<div class="welcome"><h2>Bienvenue dans la gestion de la résidence Azur-Mare</h2><p>Les 17 logements (14 T1, 1 T2, 2 T3), les saisons et les tarifs 2026 du site de la résidence sont déjà en place, et tout reste modifiable. Il ne reste qu\'à saisir vos réservations, ou à charger des réservations d\'exemple pour tout tester.</p><div class="btns"><button class="btn pri" data-act="newres">+ Nouvelle réservation</button><button class="btn" data-act="example">Charger des réservations d\'exemple</button><button class="btn" data-act="tab" data-tab="tarifs">Voir les tarifs</button></div></div>';
   const occ=Math.round(occupancy(TODAY,30)*100);
   const arr=stays().filter(b=>b.from>=TODAY&&b.from<add(TODAY,7)).length;
   const P=allPays(),due=P.filter(x=>!x.p.paid&&x.p.kind!=='caution').reduce((a,x)=>a+x.p.amount,0);
@@ -367,8 +433,16 @@ function vAccueil(){
    '<div class="card" style="grid-column:1/-1"><h2>Occupation par semaine <span class="pill gray">8 prochaines semaines</span></h2><div class="bars">'+wk.map(w=>'<div class="bar"><b>'+w.v+' %</b><i style="height:'+Math.max(w.v,1)+'%"></i>'+w.l+'</div>').join('')+'</div></div></div>';
 }
 
+let UP=false;
 function planUnits(){return S.planSel?S.units.filter(u=>S.planSel.includes(u.id)):S.units}
 function rangesText(k,i){const r=S.ranges.filter(x=>x.s===k.id).map(x=>fd('2027-'+x.f)+' → '+fd('2027-'+x.t));if(i===0)r.push('toutes les autres dates');return r.join(', ')||'aucune période'}
+function unitPanel(){
+  const sel=S.planSel||S.units.map(u=>u.id);
+  const groups=S.types.map(t=>({t,L:S.units.filter(u=>u.type===t)})).filter(g=>g.L.length);
+  return '<aside class="upanel'+(UP?' open':'')+'"><div class="up-h"><b>Logements affichés</b><span><button class="btn sm'+(S.planPin?' pri':'')+'" data-act="upin" title="Garder ce panneau affiché sur le côté (écran large)">'+(S.planPin?'📌 Épinglé':'📌 Épingler')+'</button><button class="up-x" data-act="upclose" aria-label="Fermer">×</button></span></div>'+
+   '<div class="chips"><button class="btn sm" data-act="usel-all">Tous</button><button class="btn sm" data-act="usel-none">Aucun</button></div>'+
+   groups.map(g=>'<div class="up-g"><button class="up-t" data-act="usel-type" data-t="'+esc(g.t)+'" title="Afficher seulement ce type">'+esc(g.t)+' <small>('+g.L.length+')</small></button>'+g.L.map(u=>'<label class="chk"><input type="checkbox" data-usel="'+u.id+'"'+(sel.includes(u.id)?' checked':'')+'> '+esc(u.name)+'<span style="color:var(--muted);font-size:12px"> · '+u.cap+' pers.</span></label>').join('')+'</div>').join('')+'</aside><div class="up-dim'+(UP?' open':'')+'" data-act="upclose"></div>';
+}
 function vPlanning(){
   if(!S.units.length)return needUnits();
   const U=planUnits(),DW=S.planDays||28;
@@ -389,15 +463,10 @@ function vPlanning(){
   }).join('');
   const types=[...new Set(U.map(u=>u.type))];
   const legend=S.seasons.map((k,i)=>'<div class="lg"><i style="background:'+k.color+'"></i><div><b>'+esc(k.label)+'</b><small>'+esc(rangesText(k,i))+' · séjour min. '+k.min+' nuits</small><span>'+(types.length?types.map(t=>esc(t)+' <b>'+eur(+k.prices[t]||0)+'</b>').join(' · '):'—')+'</span></div></div>').join('');
-  const bar='<div class="plan-bar"><button class="btn" data-act="plan" data-n="-7">◀ Semaine</button><button class="btn" data-act="plan" data-n="today">Aujourd\'hui</button><button class="btn" data-act="plan" data-n="7">Semaine ▶</button><button class="btn" data-act="pmonth" data-n="-1">◀ Mois</button><button class="btn" data-act="pmonth" data-n="1">Mois ▶</button><input type="date" id="goto" value="'+planStart+'" aria-label="Aller à la date"><select id="pdays" aria-label="Nombre de jours">'+[14,28,60].map(n=>'<option value="'+n+'"'+(n===DW?' selected':'')+'>'+n+' jours</option>').join('')+'</select><span class="sp"></span><button class="btn pri" data-act="pickunits">Logements affichés : '+U.length+' sur '+S.units.length+'</button></div>';
-  return bar+(U.length?'<div class="plan-wrap"><div class="plan"><div class="pl-head"><div class="pl-lab" style="height:58px"><small>Cliquez une case pour réserver</small></div><div class="pl-days">'+head+'</div></div>'+rows+'</div></div>':'<div class="card"><p class="empty">Aucun logement affiché. Utilisez le bouton « Logements affichés ».</p></div>')+
-   '<div class="card" style="margin-top:12px"><h2>Saisons et tarifs <span class="pill gray">prix de la semaine, logements affichés</span></h2><div class="lgrid">'+legend+'<div class="lg"><i style="background:#b06f00"></i><div><b>Option</b><small>Réservation sans acompte</small></div></div><div class="lg"><i style="background:#6d756c"></i><div><b>Bloqué</b><small>Travaux ou propriétaire</small></div></div></div></div>';
+  const bar='<div class="plan-bar"><button class="btn" data-act="plan" data-n="-7">◀ Semaine</button><button class="btn" data-act="plan" data-n="today">Aujourd\'hui</button><button class="btn" data-act="plan" data-n="7">Semaine ▶</button><button class="btn" data-act="pmonth" data-n="-1">◀ Mois</button><button class="btn" data-act="pmonth" data-n="1">Mois ▶</button><input type="date" id="goto" value="'+planStart+'" aria-label="Aller à la date"><select id="pdays" aria-label="Nombre de jours">'+[14,28,60].map(n=>'<option value="'+n+'"'+(n===DW?' selected':'')+'>'+n+' jours</option>').join('')+'</select><span class="sp"></span><button class="btn pri ubtn" data-act="pickunits">Logements : '+U.length+'/'+S.units.length+'</button></div>';
+  return '<div class="plan-layout'+(S.planPin?' dock':'')+'">'+unitPanel()+'<div class="pmain">'+bar+(U.length?'<div class="plan-wrap"><div class="plan"><div class="pl-head"><div class="pl-lab" style="height:58px"><small>Cliquez une case pour réserver</small></div><div class="pl-days">'+head+'</div></div>'+rows+'</div></div>':'<div class="card"><p class="empty">Aucun logement affiché. Cochez des logements dans le panneau.</p></div>')+
+   '<div class="card" style="margin-top:12px"><h2>Saisons et tarifs <span class="pill gray">prix de la semaine, logements affichés</span></h2><div class="lgrid">'+legend+'<div class="lg"><i style="background:#b06f00"></i><div><b>Option</b><small>Réservation sans acompte</small></div></div><div class="lg"><i style="background:#6d756c"></i><div><b>Bloqué</b><small>Travaux ou propriétaire</small></div></div></div></div></div></div>';
 }
-function pickList(){const sel=S.planSel||S.units.map(u=>u.id);return S.units.map(u=>'<label class="chk"><input type="checkbox" data-usel="'+u.id+'"'+(sel.includes(u.id)?' checked':'')+'> '+esc(u.name)+' <span style="color:var(--muted)">'+esc(u.type)+'</span></label>').join('')}
-function openPick(){
-  modal('Logements affichés dans le calendrier','<div class="chips"><button class="btn sm" data-act="usel-all">Tout afficher</button><button class="btn sm" data-act="usel-none">Tout masquer</button>'+S.types.map(t=>'<button class="btn sm" data-act="usel-type" data-t="'+esc(t)+'">Seulement '+esc(t)+'</button>').join('')+'</div><div class="fgrid" id="pk">'+pickList()+'</div>','<button class="btn pri" data-act="close">Terminé</button>',true);
-}
-
 
 function rlHtml(){
   const q=resF.q.toLowerCase();
@@ -418,10 +487,13 @@ function vResas(){
   return '<div class="card"><h2>Réservations <span class="chips"><input type="search" id="rq" placeholder="Rechercher un client ou un logement" value="'+esc(resF.q)+'" style="width:240px">'+chip('all','Toutes')+chip('avenir','À venir')+chip('cours','En séjour')+chip('fin','Terminées')+chip('option','Options')+chip('annule','Annulées')+'</span></h2><div id="rl">'+rlHtml()+'</div></div>';
 }
 
+function galerie(){
+  return '<div class="card"><h2>Photos de la résidence <span class="pill info">site azurmareresidence.com</span></h2><div class="gal">'+PHOTOS.map(p=>'<a href="'+p.replace('?w=640','')+'" target="_blank" rel="noopener"><img loading="lazy" src="'+p+'" alt="Photo de la résidence Azur-Mare" onerror="this.parentNode.remove()"></a>').join('')+'</div></div>';
+}
 function vLogements(){
   const c=t=>S.units.filter(u=>u.type===t);
   return '<div class="units">'+S.types.map(t=>'<div class="tile"><small>'+esc(t)+'</small><strong>'+c(t).length+'</strong><small>'+(c(t).length?'jusqu\'à '+Math.max.apply(null,c(t).map(u=>u.cap))+' pers.':'aucun')+'</small></div>').join('')+'</div>'+
-  '<div class="card"><h2>Logements de la résidence <button class="btn sm pri" data-act="unit" data-id="new">+ Ajouter</button></h2>'+(S.units.length?'<div class="tw"><table><thead><tr><th>N°</th><th>Type</th><th class="num">Personnes</th><th class="num">Surface</th><th class="num">Étage</th><th>Maintenant</th><th></th></tr></thead><tbody>'+
+  galerie()+'<div class="card"><h2>Logements de la résidence <button class="btn sm pri" data-act="unit" data-id="new">+ Ajouter</button></h2>'+(S.units.length?'<div class="tw"><table><thead><tr><th>N°</th><th>Type</th><th class="num">Personnes</th><th class="num">Surface</th><th class="num">Étage</th><th>Maintenant</th><th></th></tr></thead><tbody>'+
   S.units.map(u=>{const cur=stays().find(b=>b.unit===u.id&&b.from<=TODAY&&b.to>TODAY);
     return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.type)+'</td><td class="num">'+u.cap+'</td><td class="num">'+u.surf+' m²</td><td class="num">'+u.floor+'</td><td>'+(cur?'<span class="pill ok">Occupé · '+esc(short(cur.client.name))+'</span>':'<span class="pill gray">Libre</span>')+'</td><td class="num"><button class="btn sm" data-act="unit" data-id="'+u.id+'">Modifier</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">Aucun logement pour le moment.</p>')+'</div>';
 }
@@ -431,11 +503,17 @@ function vTarifs(){
   const inp=(k,v,step,w)=>'<input type="number" min="0" step="'+(step||1)+'" value="'+v+'" data-bind="'+k+'"'+(w?' style="width:'+w+'"':'')+'>';
   return '<div class="card" style="margin-bottom:12px"><h2>Prix de la semaine (7 nuits) par type et par saison <span class="chips"><span class="pill info">1 nuit = prix ÷ 7</span><button class="btn sm" data-act="addtype">+ Type de logement</button><button class="btn sm pri" data-act="addseason">+ Saison</button></span></h2><div class="tw"><table><thead><tr><th>Saison</th>'+S.types.map(t=>'<th class="num">'+esc(t)+' <button class="x" data-act="deltype" data-t="'+esc(t)+'" title="Supprimer ce type" aria-label="Supprimer le type '+esc(t)+'">×</button></th>').join('')+'<th class="num">Séjour min. (nuits)</th><th></th></tr></thead><tbody>'+
   S.seasons.map((k,i)=>'<tr><td><span style="display:flex;gap:6px;align-items:center"><input type="color" value="'+k.color+'" data-bind="sc:'+k.id+'" aria-label="Couleur"><input class="nm" type="text" value="'+esc(k.label)+'" data-bind="sn:'+k.id+'" aria-label="Nom de la saison">'+(i===0?'<span class="pill gray" title="Saison appliquée en dehors des périodes définies">par défaut</span>':'')+'</span></td>'+S.types.map(t=>'<td class="num">'+inp('sp:'+k.id+':'+t,+k.prices[t]||0)+'</td>').join('')+'<td class="num">'+inp('sm:'+k.id,k.min,1,'64px')+'</td><td class="num"><button class="x" data-act="delseason" data-id="'+k.id+'" title="Supprimer la saison" aria-label="Supprimer la saison">🗑</button></td></tr>').join('')+'</tbody></table></div></div>'+
-  '<div class="grid2"><div class="card"><h2>Périodes de chaque saison <button class="btn sm pri" data-act="range" data-i="new">+ Ajouter</button></h2><div class="chips">'+
+  shortCard()+'<div class="grid2"><div class="card"><h2>Périodes de chaque saison <button class="btn sm pri" data-act="range" data-i="new">+ Ajouter</button></h2><div class="chips">'+
   S.ranges.map((r,i)=>'<span class="chip"><i style="background:'+seasonById(r.s).color+'"></i><button class="ed" data-act="range" data-i="'+i+'" title="Modifier">'+esc(seasonById(r.s).label)+' · '+rl(r.f)+' → '+rl(r.t)+'</button><button data-act="delrange" data-i="'+i+'" aria-label="Supprimer">×</button></span>').join('')+'</div><p class="empty">En dehors de ces périodes, c\'est la première saison du tableau qui s\'applique ('+esc(S.seasons[0].label)+'). Les périodes se répètent chaque année.</p></div>'+
   '<div class="card"><h2>Règles de paiement</h2><div class="fgrid">'+
-  '<label class="f">Acompte (%)'+inp('r:acompte',R.acompte)+'</label><label class="f">Solde, jours avant arrivée'+inp('r:soldeJours',R.soldeJours)+'</label><label class="f">Caution (€)'+inp('r:caution',R.caution)+'</label><label class="f">Taxe de séjour (€ par adulte et par nuit)'+inp('r:taxe',R.taxe,0.1)+'</label><label class="f">Supplément séjour de moins de 7 nuits (%)'+inp('r:courtSejour',R.courtSejour)+'</label></div><p class="empty">Ces règles s\'appliquent aux nouvelles réservations. Les montants de chaque réservation restent modifiables dans sa fiche.</p></div></div>';
+  '<label class="f">Acompte (%)'+inp('r:acompte',R.acompte)+'</label><label class="f">Solde, jours avant arrivée'+inp('r:soldeJours',R.soldeJours)+'</label>'+S.types.map(t=>'<label class="f">Caution '+esc(t)+' (€)'+inp('cb:'+t,(R.cautionBy||{})[t]!=null?R.cautionBy[t]:R.caution)+'</label>').join('')+'<label class="f">Supplément séjour de moins de 7 nuits (%)'+inp('r:courtSejour',R.courtSejour)+'</label></div><p class="empty">Ces règles s\'appliquent aux nouvelles réservations. Les montants de chaque réservation restent modifiables dans sa fiche.</p></div></div>'+taxCard();
 }
+function shortCard(){
+  const inp=(k,v)=>'<input type="number" min="0" step="1" value="'+v+'" data-bind="'+k+'">';
+  return '<div class="card" style="margin-bottom:12px"><h2>Prix par nuit des séjours de moins de 7 nuits <span class="pill info">0 = non proposé</span></h2><div class="tw"><table><thead><tr><th>Saison</th>'+S.types.map(t=>'<th class="num">'+esc(t)+' (€ / nuit)</th>').join('')+'</tr></thead><tbody>'+S.seasons.map(k=>'<tr><td><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:'+k.color+';margin-right:6px"></i>'+esc(k.label)+'</td>'+S.types.map(t=>'<td class="num">'+inp('ss:'+k.id+':'+t,(k.short&&+k.short[t])||0)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="empty">Quand le séjour dure moins de 7 nuits, ce prix par nuit remplace le prix de la semaine divisé par 7. Laissez 0 si la saison ne propose que des semaines (renseignez alors « Séjour min. » à 7).</p></div>';
+}
+function taxCard(){const T=S.tax,I=(k,v,st)=>'<input type="number" min="0" step="'+(st||0.01)+'" value="'+v+'" data-bind="'+k+'" style="width:96px">',LIM={1:'0,20 – 0,80',2:'0,30 – 1,00',3:'0,50 – 1,70',4:'0,70 – 2,60',5:'0,70 – 3,60'};
+  return '<div class="card" style="margin-top:12px"><h2>Taxe de séjour <span class="pill info">reprise automatiquement dans chaque devis</span></h2><div class="grid2"><div><div class="fgrid"><label class="f">Commune<input type="text" data-bind="tx:name" value="'+esc(T.name)+'"></label><label class="f">Taxe additionnelle départementale (%)'+I('tx:dep',T.dep,1)+'</label><label class="f">Taxe additionnelle régionale (%)'+I('tx:reg',T.reg,1)+'</label></div><p class="empty">Logements non classés : un pourcentage du prix de la nuit par personne (de 1 à 5 %), plafonné au tarif le plus élevé de la commune.</p><div class="fgrid"><label class="f">Pourcentage appliqué (%)'+I('tx:pct',T.pct,0.5)+'</label><label class="f">Plafond par personne et par nuit (€)'+I('tx:cap',T.cap)+'</label></div></div><div><b>Logements classés : tarif par personne et par nuit</b><div class="tw"><table><thead><tr><th>Classement</th><th class="num">Tarif commune (€)</th><th class="num">Barème légal 2026</th><th class="num">Avec taxes additionnelles</th></tr></thead><tbody>'+[1,2,3,4,5].map(n=>'<tr><td>'+n+' étoile'+(n>1?'s':'')+'</td><td class="num">'+I('txr:'+n,T.rates[n])+'</td><td class="num">'+LIM[n]+'</td><td class="num">'+eur(r2(r2(+T.rates[n]||0)*(1+((+T.dep||0)+(+T.reg||0))/100)))+'</td></tr>').join('')+'</tbody></table></div></div></div><p class="empty">Les mineurs sont exonérés : seuls les adultes sont taxés. Les valeurs par défaut sont indicatives : reprenez celles de la délibération de votre commune. Le classement de chaque logement se règle dans l\'onglet Logements (bouton Modifier).</p></div>';}
 const rl=md=>fd('2027-'+md,{day:'numeric',month:'short'});
 
 function optLabel(o){return eur(o.price)+' '+MODES[o.mode]}
@@ -462,7 +540,7 @@ function vFinances(){
 
 function vReglages(){
   return '<div class="grid2"><div class="card"><h2>Ma résidence</h2><div style="display:grid;gap:10px"><label class="f">Nom<input type="text" value="'+esc(S.name)+'" data-bind="set:name"></label><label class="f">Adresse<input type="text" value="'+esc(S.address)+'" data-bind="set:address"></label><label class="f">IBAN pour les virements (exemple uniquement)<input type="text" value="'+esc(S.iban)+'" data-bind="set:iban"></label></div></div>'+
-  '<div class="card"><h2>Mes données</h2><div style="display:grid;gap:8px;justify-items:start"><button class="btn" data-act="backup">Sauvegarder dans un fichier</button><label class="btn" style="cursor:pointer">Restaurer depuis un fichier<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn" data-act="example">Charger la résidence d\'exemple</button><button class="btn bad" data-act="blank">Tout effacer et repartir à vide</button></div><p class="empty" style="margin-top:8px">Les données sont gardées dans ce navigateur. Sauvegardez dans un fichier pour les déplacer sur un autre appareil.</p></div></div>';
+  '<div class="card"><h2>Mes données</h2><div style="display:grid;gap:8px;justify-items:start"><button class="btn" data-act="backup">Sauvegarder dans un fichier</button><label class="btn" style="cursor:pointer">Restaurer depuis un fichier<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn" data-act="example">Charger des réservations d\'exemple</button><button class="btn bad" data-act="blank">Tout effacer et repartir à vide</button></div><p class="empty" style="margin-top:8px">Les données sont gardées dans ce navigateur. Sauvegardez dans un fichier pour les déplacer sur un autre appareil.</p></div></div>';
 }
 </script>
 
@@ -492,7 +570,7 @@ function openBookingForm(pref,editId){
   const u=eb?eb.unit:(pref.unit||S.units[0].id),from=eb?eb.from:(pref.from||TODAY);
   const to=eb?eb.to:add(from,seasonById(seasonOf(from)).min);
   const cc=S.contacts.find(x=>x.id===(eb?eb.cid:pref.cid)),c=cc?{name:cc.name,mail:cc.mail,tel:cc.tel}:(eb?eb.client:{name:'',mail:'',tel:''});
-  const R0=S.rules,cau0=eb?((eb.pays.find(p=>p.kind==='caution')||{}).amount??R0.caution):R0.caution,acp0=eb&&eb.acPct!=null?eb.acPct:R0.acompte;
+  const remv=eb?(eb.remise||0):0,ftv=!!(eb&&eb.free&&eb.free.tax),R0=S.rules,cau0=eb?((eb.pays.find(p=>p.kind==='caution')||{}).amount??cautionFor(unitOf(u))):cautionFor(unitOf(u)),acp0=eb&&eb.acPct!=null?eb.acPct:R0.acompte;
   BF={kind:'res',edit:editId||null};
   modal(eb?'Modifier la réservation':'Nouvelle réservation','<div class="two"><div style="display:grid;gap:12px">'+(eb?'':'<div class="seg" id="bfk"><button class="on" data-act="bfkind" data-k="res">Réservation</button><button data-act="bfkind" data-k="block">Blocage (travaux, propriétaire)</button></div>')+
    '<div class="fgrid"><label class="f">Logement<select id="bf-u">'+S.units.map(x=>'<option value="'+x.id+'"'+(x.id===u?' selected':'')+'>'+esc(x.name)+' · '+esc(x.type)+' · '+x.cap+' pers.</option>').join('')+'</select></label>'+fld('bf-from','Arrivée',from,'date')+fld('bf-to','Départ',to,'date')+'</div>'+
@@ -500,14 +578,14 @@ function openBookingForm(pref,editId){
    '<label class="f">Contact enregistré<select id="bf-ct"><option value="">+ Nouveau contact (rempli ci-dessous)</option>'+S.contacts.slice().sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(x=>'<option value="'+x.id+'"'+(cc&&cc.id===x.id?' selected':'')+'>'+esc(short(x.name))+(x.city?' · '+esc(x.city):'')+'</option>').join('')+'</select></label><div class="fgrid">'+fld('bf-nm','Nom du client',c.name)+fld('bf-ml','E-mail',c.mail,'email')+fld('bf-tl','Téléphone',c.tel)+'</div>'+
    '<div class="fgrid">'+fld('bf-acp','Acompte (%)',acp0,'number','min="0" max="100"')+fld('bf-cau','Caution (€)',cau0,'number','min="0"')+'</div>'+
    '<div class="fgrid"><label class="f">Origine<select id="bf-src">'+SOURCES.map(x=>'<option'+(eb&&eb.source===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+fld('bf-note','Note',eb?eb.note:'')+'</div>'+
-   '<div><small style="font-weight:700;color:var(--muted)">OPTIONS ET SERVICES</small>'+S.options.filter(o=>o.on||(eb&&eb.opts.includes(o.id))).map(o=>'<label class="chk"><input type="checkbox" class="bf-o" value="'+o.id+'"'+(eb&&eb.opts.includes(o.id)?' checked':'')+'> '+esc(o.name)+' <span style="color:var(--muted)">· '+optLabel(o)+'</span></label>').join('')+(S.options.some(o=>o.on)?'':'<p class="empty">Aucune option active (onglet Options).</p>')+'</div></div></div>'+
+   '<div><small style="font-weight:700;color:var(--muted)">OPTIONS ET SERVICES</small>'+S.options.filter(o=>o.on||(eb&&eb.opts.includes(o.id))).map(o=>'<div class="optrow"><label class="chk"><input type="checkbox" class="bf-o" value="'+o.id+'"'+((eb?eb.opts.includes(o.id):(o.auto&&o.on))?' checked':'')+'> '+esc(o.name)+' <span style="color:var(--muted)">· '+optLabel(o)+'</span></label><label class="chk off"><input type="checkbox" class="bf-f" value="'+o.id+'"'+(eb&&eb.free&&eb.free.opts.includes(o.id)?' checked':'')+'> offert</label></div>').join('')+(S.options.some(o=>o.on)?'':'<p class="empty">Aucune option active (onglet Options).</p>')+'<div class="fgrid" style="margin-top:8px">'+fld('bf-rem','Remise (€)',remv,'number','min="0" step="1"')+'<label class="chk" style="align-self:end"><input type="checkbox" id="bf-ft"'+(ftv?' checked':'')+'> Taxe de séjour offerte</label></div></div></div></div>'+
    '<div class="quote" id="bf-q"></div></div><div id="bf-m"></div>',
    '<button class="btn" data-act="close">Annuler</button><button class="btn pri" id="bf-save" data-act="bfsave">Enregistrer</button>');
   bfUpdate();
 }
 function bfRead(){
   const g=id=>$('#'+id).value;
-  return {unit:unitOf(g('bf-u')),from:g('bf-from'),to:g('bf-to'),adults:Math.max(1,+g('bf-ad')||1),kids:Math.max(0,+g('bf-kid')||0),status:g('bf-st'),name:g('bf-nm').trim(),mail:g('bf-ml').trim(),tel:g('bf-tl').trim(),source:g('bf-src'),note:g('bf-note').trim(),cid:g('bf-ct'),acPct:Math.min(100,Math.max(0,+g('bf-acp')||0)),caution:Math.max(0,+g('bf-cau')||0),opts:[...document.querySelectorAll('.bf-o:checked')].map(x=>x.value)};
+  return {unit:unitOf(g('bf-u')),from:g('bf-from'),to:g('bf-to'),adults:Math.max(1,+g('bf-ad')||1),kids:Math.max(0,+g('bf-kid')||0),status:g('bf-st'),name:g('bf-nm').trim(),mail:g('bf-ml').trim(),tel:g('bf-tl').trim(),source:g('bf-src'),note:g('bf-note').trim(),cid:g('bf-ct'),acPct:Math.min(100,Math.max(0,+g('bf-acp')||0)),caution:Math.max(0,+g('bf-cau')||0),opts:[...document.querySelectorAll('.bf-o:checked')].map(x=>x.value),free:{opts:[...document.querySelectorAll('.bf-f:checked')].map(x=>x.value),tax:$('#bf-ft').checked},remise:Math.max(0,+g('bf-rem')||0)};
 }
 function bfUpdate(){
   const d=bfRead(),m=[];let ok=true;const Q=$('#bf-q');
@@ -517,13 +595,14 @@ function bfUpdate(){
     if(ov){ok=false;m.push(['bad','Logement déjà pris du '+fd(ov.from)+' au '+fd(ov.to)+'.'])}
     if(BF.kind==='block'){Q.innerHTML='<p class="empty">Ces dates seront fermées à la réservation.</p>'}
     else{
-      const q=quote(d.unit,d.from,d.to,d.adults,d.opts);
+      const q=quote(d.unit,d.from,d.to,d.adults,d.opts,qx(d));
       if(d.adults+d.kids>d.unit.cap)m.push(['warn','Ce logement accueille '+d.unit.cap+' personnes au maximum.']);
       if(q.n<q.min)m.push(['warn','Séjour minimum conseillé à cette période : '+q.min+' nuits.']);
+      if(!(q.lines.some(l=>l.kind==='heb'&&l.amount>0)))m.push(['bad','Aucun tarif défini pour ces dates (résidence fermée ?). Vérifiez l\'onglet Tarifs.']);
       const ac=r2(q.total*d.acPct/100);
       Q.innerHTML='<b>Devis · '+q.n+' nuit'+(q.n>1?'s':'')+'</b>'+q.lines.map(l=>'<div class="ln"><span>'+esc(l.label)+'</span><span>'+eur(l.amount)+'</span></div>').join('')+
         '<div class="ln tot"><span>Total séjour</span><span>'+eur(q.total)+'</span></div>'+
-        '<div class="ln sub"><span>+ Taxe de séjour</span><span>'+eur(q.taxe)+'</span></div><div class="ln sub"><span>Acompte à la réservation ('+d.acPct+' %)</span><span>'+eur(ac)+'</span></div><div class="ln sub"><span>Solde + taxe</span><span>'+eur(q.total-ac+q.taxe)+'</span></div><div class="ln sub"><span>Caution à l\'arrivée</span><span>'+eur(d.caution)+'</span></div>';
+        '<div class="ln sub"><span>+ Taxe de séjour ('+q.taxLabel+')'+(q.taxFree?' · offerte':'')+'</span><span>'+(q.taxFree?'<s>'+eur(q.taxeBrute)+'</s> 0 €':eur(q.taxe))+'</span></div><div class="ln sub"><span>Acompte à la réservation ('+d.acPct+' %)</span><span>'+eur(ac)+'</span></div><div class="ln sub"><span>Solde + taxe</span><span>'+eur(q.total-ac+q.taxe)+'</span></div><div class="ln sub"><span>Caution à l\'arrivée</span><span>'+eur(d.caution)+'</span></div>';
     }
   }
   $('#bf-m').innerHTML=m.map(x=>'<p class="msg '+x[0]+'" style="margin:0 0 6px">'+x[1]+'</p>').join('');
@@ -561,6 +640,15 @@ function fix(o){
   o.bookings.forEach(b=>{if(b.status==='bloque')return;b.docs=b.docs||{};if(b.acPct==null)b.acPct=o.rules.acompte;
     if(!b.cid&&b.client){let c=o.contacts.find(x=>x.name===b.client.name&&(x.mail||'')===(b.client.mail||''));
       if(!c){c=Object.assign(blankContact(),{id:'c'+o.nextId++,name:b.client.name,mail:b.client.mail,tel:b.client.tel});o.contacts.push(c)}b.cid=c.id}});
+  if(!o.tax)o.tax=D.tax;if(o.planPin===undefined)o.planPin=true;if(o.owner.logo===undefined)o.owner.logo='';
+  if(o.docSet.mediateur===undefined)o.docSet.mediateur='';if(o.docSet.reglement===undefined)o.docSet.reglement='';if(o.docSet.juridiction===undefined)o.docSet.juridiction=D.docSet.juridiction;
+  if(o.docsVer!==3){o.docs=docDefaults();o.docsVer=3}
+  if(o.docSet.cautionModalites===undefined)o.docSet.cautionModalites='';o.seasons.forEach(k=>{if(!k.short)k.short={}});if(!o.rules.cautionBy)o.rules.cautionBy={};
+  o.units.forEach(u=>{if(u.stars===undefined){u.stars='';u.reg='';u.dpe='';u.desc=''}});
+  o.bookings.forEach(b=>{if(b.status==='bloque')return;if(b.free===undefined){b.free={opts:[],tax:false};b.remise=0}
+    if(b.lines&&b.lines[0]&&b.lines[0].kind===undefined)b.lines.forEach(l=>{const sk=o.seasons.find(s=>l.label.startsWith(s.label+' · '));
+      if(/^Supplément court/.test(l.label))l.kind='court';else if(sk){l.kind='heb';l.season=sk.id;l.nights=parseInt(l.label.split(' · ')[1])||0}
+      else{const op=o.options.find(x=>l.label.startsWith(x.name));l.kind='opt';l.id=op?op.id:'';l.free=false;l.value=l.amount}})});
   return o;
 }
 const cStays=c=>S.bookings.filter(b=>b.cid===c.id&&b.status!=='bloque'&&b.status!=='annule');
@@ -639,12 +727,12 @@ function openPay(id,pidv){
 }
 function openUnit(id){
   const nw=id==='new',u=nw?{name:'',type:S.types[0]||'',cap:4,surf:40,floor:1}:unitOf(id);
-  modal(nw?'Nouveau logement':'Logement '+esc(u.name),'<div class="fgrid">'+fld('un-n','Numéro ou nom',u.name)+'<label class="f">Type<select id="un-t">'+S.types.map(t=>'<option'+(t===u.type?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+fld('un-c','Personnes max',u.cap,'number','min="1"')+fld('un-s','Surface (m²)',u.surf,'number','min="1"')+fld('un-f','Étage',u.floor,'number')+'</div>','<button class="btn" data-act="close">Annuler</button>'+(nw?'':'<button class="btn bad" data-act="unitdel" data-id="'+id+'">Supprimer</button>')+'<button class="btn pri" data-act="unitsave" data-id="'+id+'">Enregistrer</button>',true);
+  modal(nw?'Nouveau logement':'Logement '+esc(u.name),'<div class="fgrid">'+fld('un-n','Numéro ou nom',u.name)+'<label class="f">Type<select id="un-t">'+S.types.map(t=>'<option'+(t===u.type?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+fld('un-c','Personnes max',u.cap,'number','min="1"')+fld('un-s','Surface (m²)',u.surf,'number','min="1"')+fld('un-f','Étage',u.floor,'number')+'<label class="f">Classement (étoiles)<select id="un-st">'+['','1','2','3','4','5'].map(s=>'<option value="'+s+'"'+((u.stars||'')===s?' selected':'')+'>'+(s?s+' étoile'+(s>1?'s':''):'Non classé')+'</option>').join('')+'</select></label>'+fld('un-rg','N° d\'enregistrement (mairie)',u.reg||'')+fld('un-dpe','Classe DPE (A à G)',u.dpe||'')+'</div><label class="f" style="margin-top:10px">Description (pièces, équipements : reprise dans le contrat)<textarea id="un-ds" rows="3">'+esc(u.desc||'')+'</textarea></label>','<button class="btn" data-act="close">Annuler</button>'+(nw?'':'<button class="btn bad" data-act="unitdel" data-id="'+id+'">Supprimer</button>')+'<button class="btn pri" data-act="unitsave" data-id="'+id+'">Enregistrer</button>',true);
 }
 function openOpt(id){
   const nw=id==='new',o=nw?{id:'',name:'',price:10,mode:'sejour',on:true,byType:null}:S.options.find(x=>x.id===id);
   modal(nw?'Nouvelle option':'Modifier l\'option','<div class="fgrid">'+fld('op-n','Nom',o.name)+fld('op-p','Prix (€)',o.price,'number','min="0" step="0.5"')+'<label class="f">Facturé<select id="op-m">'+Object.keys(MODES).map(k=>'<option value="'+k+'"'+(k===o.mode?' selected':'')+'>'+MODES[k]+'</option>').join('')+'</select></label></div>'+
-   '<label class="chk"><input type="checkbox" id="op-bt"'+(o.byType?' checked':'')+'> Prix différent selon le type de logement</label><div class="fgrid" id="op-types" style="'+(o.byType?'':'display:none')+'">'+S.types.map(t=>fld('op-t-'+t,t+' (€)',o.byType&&o.byType[t]!=null?o.byType[t]:o.price,'number','min="0" step="0.5" class="op-t" data-t="'+esc(t)+'"')).join('')+'</div>','<button class="btn" data-act="close">Annuler</button>'+(nw?'':'<button class="btn bad" data-act="optdel" data-id="'+id+'">Supprimer</button>')+'<button class="btn pri" data-act="optsave" data-id="'+id+'">Enregistrer</button>',true);
+   '<label class="chk"><input type="checkbox" id="op-auto"'+(o.auto?' checked':'')+'> Ajoutée automatiquement aux nouvelles réservations</label><label class="chk"><input type="checkbox" id="op-bt"'+(o.byType?' checked':'')+'> Prix différent selon le type de logement</label><div class="fgrid" id="op-types" style="'+(o.byType?'':'display:none')+'">'+S.types.map(t=>fld('op-t-'+t,t+' (€)',o.byType&&o.byType[t]!=null?o.byType[t]:o.price,'number','min="0" step="0.5" class="op-t" data-t="'+esc(t)+'"')).join('')+'</div>','<button class="btn" data-act="close">Annuler</button>'+(nw?'':'<button class="btn bad" data-act="optdel" data-id="'+id+'">Supprimer</button>')+'<button class="btn pri" data-act="optsave" data-id="'+id+'">Enregistrer</button>',true);
 }
 function openRange(i){
   const nw=i==='new',r=nw?{s:S.seasons[Math.min(1,S.seasons.length-1)].id,f:'02-13',t:'02-28'}:S.ranges[+i];
@@ -657,11 +745,11 @@ function openSimple(title,label,val,act,extra){
 
 <script>
 /* ---------- Documents ---------- */
-const DOCTYPES=[['precontrat','Pré-contrat de réservation','Proposition envoyée au client pour bloquer le logement avant le contrat.'],['contrat','Contrat de location saisonnière','Contrat à faire signer avant l\'arrivée.'],['recu','Reçu de paiement','Remis après chaque paiement (fiche réservation ou Finances).'],['facture','Facture du séjour','Récapitulatif du séjour, des paiements et du reste à payer.']];
-const PH=['ref','date','bailleur_nom','bailleur_adresse','bailleur_siret','bailleur_contact','client_nom','client_contact','client_adresse','client_naissance','client_piece','logement','type','capacite','residence','adresse','arrivee','depart','nuits','heure_arrivee','heure_depart','voyageurs','recap_tarif','total','taxe','acompte','solde','caution','echeancier','validite','annulation','iban','reste_a_payer','montant_paye','libelle_paiement','date_paiement','mode_paiement','mention_tva'];
+const DOCTYPES=[['precontrat','Pré-contrat (proposition de location)','Proposition envoyée au client pour bloquer le logement avant le contrat.'],['contrat','Contrat de location saisonnière meublée','Contrat à faire signer avant l\'arrivée.'],['etat','État des lieux et inventaire','Feuille à remplir à l\'arrivée et au départ.'],['recu','Reçu de paiement','Remis après chaque paiement (onglet Paiements).'],['facture','Facture du séjour','Détail du séjour, taxe de séjour, paiements et reste à payer.']];
+const PH=['ref','date','bailleur_nom','bailleur_adresse','bailleur_siret','bailleur_contact','client_nom','client_contact','client_adresse','client_naissance','client_piece','logement','type','capacite','logement_adresse','logement_classement','logement_enreg','logement_dpe','logement_desc','residence','arrivee','depart','nuits','heure_arrivee','heure_depart','voyageurs','recap_tarif','total','taxe','taxe_detail','total_a_payer','offerts','acompte','solde','caution','echeancier','validite','annulation','iban','reste_a_payer','montant_paye','libelle_paiement','date_paiement','mode_paiement','mention_tva','mediateur','reglement','juridiction','caution_modalites'];
 function docDefaults(){return {
-precontrat:{title:'Pré-contrat de réservation',body:`PRÉ-CONTRAT DE RÉSERVATION
-Référence {{ref}} · établi le {{date}}
+precontrat:{title:'Proposition de location saisonnière (pré-contrat)',body:`PROPOSITION DE LOCATION SAISONNIÈRE
+Référence {{ref}} · établie le {{date}}
 
 LE LOUEUR
 {{bailleur_nom}}
@@ -671,150 +759,428 @@ LE LOUEUR
 
 LE LOCATAIRE
 {{client_nom}}
+{{client_adresse}}
 {{client_contact}}
 
-OBJET
-Le Loueur propose au Locataire la location saisonnière du logement {{logement}} ({{type}}, {{capacite}} personnes maximum) de la {{residence}}, {{adresse}}.
+OBJET DE LA PROPOSITION
+Le Loueur propose au Locataire la location saisonnière, à titre de villégiature, du logement {{logement}} ({{type}}, {{capacite}} personnes maximum) situé {{logement_adresse}}.
+{{logement_classement}}
+{{logement_enreg}}
 
 DURÉE DU SÉJOUR
-Du {{arrivee}} au {{depart}} ({{nuits}} nuits), pour {{voyageurs}}.
-Arrivée à partir de {{heure_arrivee}}, départ avant {{heure_depart}}.
+Du {{arrivee}} au {{depart}}, soit {{nuits}} nuits, pour {{voyageurs}}.
+Arrivée à partir de {{heure_arrivee}} et départ avant {{heure_depart}}.
 
-PRIX
+PRIX DU SÉJOUR
 {{recap_tarif}}
 Total du séjour : {{total}}
-Taxe de séjour en sus : {{taxe}}
+Taxe de séjour : {{taxe}} ({{taxe_detail}})
+Montant total à régler : {{total_a_payer}}
+{{offerts}}
 
-PAIEMENTS
+MODALITÉS DE PAIEMENT
 {{echeancier}}
+Règlement par virement : {{iban}} (référence {{ref}}).
+Dépôt de garantie (caution) : {{caution}}. {{caution_modalites}} Il est restitué ou libéré après l'état des lieux de sortie.
 
-VALIDITÉ DE LA PROPOSITION
-Cette proposition est valable {{validite}} jours à compter du {{date}}. La réservation devient ferme à réception de l'acompte et du contrat de location signé.
+VALIDITÉ ET ENGAGEMENT
+Cette proposition est valable {{validite}} jours à compter du {{date}}. Passé ce délai, le logement est remis à la location sans préavis.
+La réservation devient ferme et définitive à la réception de l'acompte et du contrat de location signé. Jusque-là, aucune des parties n'est engagée.
 
-Fait le {{date}}.
-
-Le Loueur :                                   Le Locataire (« Bon pour accord ») :
-`},
-contrat:{title:'Contrat de location saisonnière',body:`CONTRAT DE LOCATION SAISONNIÈRE
-Référence {{ref}} · établi le {{date}}
-
-ENTRE
-{{bailleur_nom}}, {{bailleur_adresse}}. {{bailleur_siret}}. {{bailleur_contact}}.
-ci-après « le Loueur »
-
-ET
-{{client_nom}}, {{client_adresse}}. {{client_naissance}} {{client_piece}}. {{client_contact}}.
-ci-après « le Locataire »
-
-ARTICLE 1 · DÉSIGNATION DU LOGEMENT
-Logement {{logement}} ({{type}}) de la {{residence}}, {{adresse}}. Capacité maximale : {{capacite}} personnes.
-
-ARTICLE 2 · DURÉE
-Location du {{arrivee}} au {{depart}}, soit {{nuits}} nuits. Arrivée à partir de {{heure_arrivee}}, départ avant {{heure_depart}}. Le Locataire n'acquiert aucun droit au maintien dans les lieux à l'issue du séjour.
-
-ARTICLE 3 · OCCUPANTS
-Le logement sera occupé par {{voyageurs}}. Le nombre d'occupants ne peut pas dépasser la capacité maximale.
-
-ARTICLE 4 · PRIX ET PAIEMENT
-{{recap_tarif}}
-Total du séjour : {{total}}. Taxe de séjour en sus : {{taxe}}.
-Échéancier :
-{{echeancier}}
-Règlement par virement : {{iban}}. Référence à indiquer : {{ref}}.
-
-ARTICLE 5 · DÉPÔT DE GARANTIE
-Une caution de {{caution}} est versée à l'arrivée. Elle est restituée après l'état des lieux de sortie, déduction faite des éventuels dommages ou manquements constatés.
-
-ARTICLE 6 · ANNULATION
+CONDITIONS D'ANNULATION
 {{annulation}}
 
-ARTICLE 7 · ÉTAT DES LIEUX ET ENTRETIEN
-Un état des lieux est réalisé à l'arrivée et au départ. Le Locataire s'engage à user paisiblement du logement et à le rendre dans l'état où il l'a trouvé.
+[[SIGNATURES]]`},
+contrat:{title:'Contrat de location saisonnière meublée',body:`CONTRAT DE LOCATION SAISONNIÈRE MEUBLÉE
+Référence {{ref}} · établi le {{date}}
 
-ARTICLE 8 · ASSURANCE
-Le Locataire déclare être couvert par une assurance responsabilité civile villégiature.
+ENTRE LES SOUSSIGNÉS
+Le Loueur : {{bailleur_nom}}, {{bailleur_adresse}}. {{bailleur_siret}}. {{bailleur_contact}}.
+Ci-après « le Loueur ».
 
-ARTICLE 9 · LITIGES
-En cas de désaccord, les parties chercheront d'abord une solution amiable.
+ET
+Le Locataire : {{client_nom}}, {{client_adresse}}. {{client_naissance}} {{client_piece}}. {{client_contact}}.
+Ci-après « le Locataire ».
+
+IL A ÉTÉ CONVENU CE QUI SUIT :
+
+ARTICLE 1 · OBJET ET NATURE DU CONTRAT
+Le Loueur donne en location saisonnière, à titre exclusif de villégiature, au Locataire qui l'accepte, le logement meublé désigné à l'article 2, pour la durée et aux conditions ci-après. Ce contrat est régi par les articles 1709 et suivants du Code civil et, lorsque le logement est un meublé de tourisme, par les articles L.324-1 et suivants du Code du tourisme. Il n'est pas soumis à la loi du 6 juillet 1989 : le Locataire déclare que le logement ne constitue pas sa résidence principale et qu'il le loue pour un séjour de courte durée.
+
+ARTICLE 2 · DÉSIGNATION DU LOGEMENT
+Logement {{logement}} ({{type}}), situé {{logement_adresse}}.
+Capacité d'accueil maximale : {{capacite}} personnes.
+{{logement_classement}}
+{{logement_enreg}}
+Performance énergétique (DPE) : {{logement_dpe}}
+Description : {{logement_desc}}
+Le logement est loué meublé et équipé. Un état descriptif et un inventaire sont remis au Locataire à son arrivée. Les observations doivent être formulées par écrit dans les 24 heures suivant l'entrée dans les lieux ; à défaut, le logement est réputé conforme à sa description.
+
+ARTICLE 3 · DURÉE
+La location est consentie du {{arrivee}} à partir de {{heure_arrivee}}, au {{depart}} avant {{heure_depart}}, soit {{nuits}} nuits. Sa durée ne peut excéder 90 jours consécutifs. Le contrat n'est pas renouvelable et le Locataire n'acquiert aucun droit au maintien dans les lieux à l'issue du séjour. Tout départ anticipé ou tardif ne donne lieu à aucun remboursement, sauf accord écrit du Loueur.
+
+ARTICLE 4 · OCCUPANTS
+Le logement sera occupé par {{voyageurs}}. Le nombre d'occupants ne peut en aucun cas dépasser la capacité maximale indiquée à l'article 2. Le Loueur peut refuser l'accès à toute personne supplémentaire ou résilier le contrat sans remboursement en cas de dépassement.
+
+ARTICLE 5 · PRIX
+Prix du séjour, charges comprises (eau, électricité, chauffage ou climatisation, connexion internet le cas échéant) :
+{{recap_tarif}}
+Total du séjour : {{total}}.
+{{offerts}}
+La taxe de séjour, fixée par la collectivité, est collectée par le Loueur pour son compte et indiquée distinctement : {{taxe}} ({{taxe_detail}}). Elle est due en plus du prix du séjour, sauf exonération légale (notamment les mineurs).
+Montant total à régler : {{total_a_payer}}.
+{{mention_tva}}
+
+ARTICLE 6 · MODALITÉS DE PAIEMENT
+Échéancier :
+{{echeancier}}
+Le règlement s'effectue par virement bancaire : {{iban}}, en indiquant la référence {{ref}}. À défaut de paiement du solde à l'échéance, le Loueur peut, après relance restée sans effet, considérer le contrat comme résilié aux torts du Locataire et conserver l'acompte.
+
+ARTICLE 7 · DÉPÔT DE GARANTIE (CAUTION)
+Un dépôt de garantie de {{caution}} est demandé avant l'arrivée. {{caution_modalites}} Il garantit la bonne exécution des obligations du Locataire (dégradations, objets manquants, ménage non effectué, clés perdues). Il est restitué ou libéré dans un délai maximal de 30 jours après le départ, déduction faite, sur justificatifs, des sommes dues au Loueur. Il ne constitue pas une limite de la responsabilité du Locataire.
+
+ARTICLE 8 · ARRIVÉE, DÉPART ET ÉTAT DES LIEUX
+Un état des lieux et un inventaire contradictoires sont établis à l'arrivée et au départ. Le Locataire s'engage à restituer le logement propre, rangé et dans l'état où il l'a reçu, la vaisselle lavée et les poubelles vidées, sauf prestation de ménage souscrite.
+
+ARTICLE 9 · OBLIGATIONS DU LOCATAIRE
+Le Locataire s'engage à user paisiblement des lieux, à respecter la tranquillité du voisinage et de la résidence, ainsi que le règlement intérieur : {{reglement}} Il lui est interdit de sous-louer ou de céder le contrat, d'organiser des fêtes ou rassemblements, et de fumer à l'intérieur du logement. Les animaux ne sont admis qu'avec l'accord écrit préalable du Loueur. Le Locataire répond des dégradations survenues pendant son séjour, de son fait ou de celui des personnes qu'il héberge.
+
+ARTICLE 10 · ASSURANCE ET RESPONSABILITÉ
+Le Locataire déclare être couvert par une assurance responsabilité civile « villégiature » (ou par son contrat multirisque habitation) pour les risques locatifs : incendie, dégâts des eaux et dommages causés aux tiers. Le Loueur n'est pas responsable des vols, pertes ou dommages subis par les effets personnels du Locataire, ni des interruptions de services indépendantes de sa volonté (eau, électricité, internet, ascenseur).
+
+ARTICLE 11 · ANNULATION ET ABSENCE DE DROIT DE RÉTRACTATION
+Conformément à l'article L.221-28 12° du Code de la consommation, le droit de rétractation ne s'applique pas aux prestations d'hébergement fournies à une date ou selon une périodicité déterminée. Conditions d'annulation :
+{{annulation}}
+Toute annulation doit être notifiée par écrit. En cas de non-présentation du Locataire sans information préalable dans les 24 heures suivant la date d'arrivée, le contrat est résilié et les sommes versées restent acquises au Loueur.
+
+ARTICLE 12 · MÉDIATION DE LA CONSOMMATION
+En cas de litige, le Locataire peut d'abord adresser une réclamation écrite au Loueur. À défaut de solution amiable, il peut recourir gratuitement au médiateur de la consommation (articles L.611-1 et suivants du Code de la consommation) : {{mediateur}}
+
+ARTICLE 13 · DONNÉES PERSONNELLES
+Les données collectées sont nécessaires à la gestion de la réservation, à la facturation, à la déclaration de la taxe de séjour et aux obligations légales. Elles sont conservées pendant la durée légale et ne sont pas communiquées à des tiers autres que ceux que la loi impose. Conformément au RGPD, le Locataire dispose d'un droit d'accès, de rectification et d'effacement en écrivant au Loueur ({{bailleur_contact}}).
+
+ARTICLE 14 · LOI APPLICABLE ET JURIDICTION
+Le contrat est soumis au droit français. À défaut de règlement amiable, tout litige relève des tribunaux compétents {{juridiction}}.
 
 Fait en deux exemplaires, le {{date}}.
 
-Le Loueur :                                   Le Locataire (« Lu et approuvé ») :
-`},
+[[SIGNATURES]]`},
+etat:{title:'État des lieux et inventaire',body:`ÉTAT DES LIEUX ET INVENTAIRE
+Référence {{ref}} · logement {{logement}} ({{type}}) · {{logement_adresse}}
+
+LOCATAIRE
+{{client_nom}} · séjour du {{arrivee}} au {{depart}}
+
+RELEVÉS ET CLÉS
+Arrivée : eau ......... électricité ......... clés remises ......... badge / télécommande .........
+Départ : eau ......... électricité ......... clés rendues ......... badge / télécommande .........
+
+ÉTAT DES PIÈCES (B = bon état · U = usure normale · D = dégradé)
+Entrée / couloir .......... ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+Séjour / salon ............ ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+Cuisine et électroménager . ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+Chambre(s) et literie ..... ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+Salle de bain / WC ........ ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+Balcon / terrasse ......... ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+Murs, sols, vitres ........ ARRIVÉE : B U D   DÉPART : B U D   Remarques : ..............................
+
+INVENTAIRE
+Vaisselle, ustensiles et petit électroménager complets : ARRIVÉE ☐ oui ☐ non   DÉPART ☐ oui ☐ non
+Linge de lit / de toilette fourni : ☐ oui ☐ non
+Manquants ou dégradations constatés au départ : ......................................................................
+Retenue sur la caution ({{caution}}) : ........................ €
+
+[[SIGNATURES]]`},
 recu:{title:'Reçu de paiement',body:`REÇU DE PAIEMENT
 Référence {{ref}} · établi le {{date}}
 
+Le Loueur
 {{bailleur_nom}}
 {{bailleur_adresse}}
 {{bailleur_siret}}
 
-Nous avons reçu de {{client_nom}} la somme de {{montant_paye}}
-au titre de : {{libelle_paiement}}
-le {{date_paiement}}, par {{mode_paiement}}.
+Reçu de : {{client_nom}}
+La somme de {{montant_paye}}
+Au titre de : {{libelle_paiement}}
+Le {{date_paiement}}, par {{mode_paiement}}.
 
-Séjour : logement {{logement}} ({{type}}), du {{arrivee}} au {{depart}}.
+SÉJOUR CONCERNÉ
+Logement {{logement}} ({{type}}), du {{arrivee}} au {{depart}}.
 Total du séjour : {{total}} · taxe de séjour : {{taxe}}
 Reste à payer à ce jour : {{reste_a_payer}}
 
 {{mention_tva}}
+Ce reçu atteste du paiement indiqué ci-dessus ; il ne vaut pas facture.
 
-Pour valoir ce que de droit.
-Le Loueur :
-`},
-facture:{title:'Facture',body:`FACTURE {{ref}}
-Établie le {{date}}
+[[SIGNATURES]]`},
+facture:{title:'Facture',body:`FACTURE N° {{ref}}
+Date d'émission : {{date}} · Date de la prestation : du {{arrivee}} au {{depart}}
 
+ÉMETTEUR
 {{bailleur_nom}}
 {{bailleur_adresse}}
 {{bailleur_siret}}
+{{bailleur_contact}}
 
-Facturé à : {{client_nom}}
-{{client_contact}}
+DESTINATAIRE
+{{client_nom}}
+{{client_adresse}}
 
-Séjour du {{arrivee}} au {{depart}} · logement {{logement}} ({{type}}) · {{voyageurs}}
-
-DÉTAIL
+DÉSIGNATION
+Location saisonnière meublée · logement {{logement}} ({{type}}) · {{voyageurs}} · {{nuits}} nuits
 {{recap_tarif}}
-
 Total du séjour : {{total}}
-Taxe de séjour : {{taxe}}
+Taxe de séjour (collectée pour le compte de la commune, hors prix du séjour) : {{taxe}} · {{taxe_detail}}
+{{offerts}}
+TOTAL À PAYER : {{total_a_payer}}
 
 RÈGLEMENTS
 {{echeancier}}
-
 Reste à payer : {{reste_a_payer}}
-Par virement : {{iban}}
+Paiement par virement : {{iban}} (référence {{ref}}).
 
 {{mention_tva}}
-`}}}
+En cas de retard de paiement, des pénalités peuvent être appliquées conformément aux conditions du contrat de location.`}}}
 function docVars(b,p){
   const u=unitOf(b.unit),O=S.owner,D=S.docSet,ct=S.contacts.find(x=>x.id===b.cid)||{};
   const ac=b.pays.find(x=>x.kind==='acompte'),so=b.pays.find(x=>x.kind==='solde'),ca=b.pays.find(x=>x.kind==='caution');
   const paidSum=b.pays.filter(x=>x.paid&&x.kind!=='caution').reduce((a,x)=>a+x.amount,0);
   const long=s=>fd(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const st=bStats(b),off=[];
+  (b.lines||[]).forEach(l=>{if(l.kind==='opt'&&l.free)off.push(l.label.replace(' (offert)','')+' ('+eur(l.value)+')')});
+  if(b.free&&b.free.tax)off.push('taxe de séjour ('+eur(b.taxeBrute)+')');
+  const txt=[];if(off.length)txt.push('Offert par le Loueur : '+off.join(', ')+'.');if(st.remise>0)txt.push('Remise commerciale accordée : '+eur(st.remise)+'.');
   return {ref:'RES-'+b.id,date:fd(TODAY,{day:'numeric',month:'long',year:'numeric'}),bailleur_nom:O.name||S.name,bailleur_adresse:O.address||S.address,bailleur_siret:O.siret?('SIRET '+O.siret):'',bailleur_contact:[O.email,O.tel].filter(Boolean).join(' · '),
-    client_nom:short(b.client.name),client_contact:[b.client.mail,b.client.tel].filter(Boolean).join(' · '),client_adresse:[ct.address,[ct.zip,ct.city].filter(Boolean).join(' '),ct.country].filter(Boolean).join(', '),client_naissance:ct.birth?('né(e) le '+fd(ct.birth,{day:'numeric',month:'long',year:'numeric'})+(ct.birthplace?' à '+ct.birthplace:'')):'',client_piece:ct.idNum?(ct.idType+' n° '+ct.idNum):'',logement:u.name,type:u.type,capacite:u.cap,residence:S.name,adresse:S.address,
+    client_nom:short(b.client.name),client_contact:[b.client.mail,b.client.tel].filter(Boolean).join(' · '),client_adresse:[ct.address,[ct.zip,ct.city].filter(Boolean).join(' '),ct.country].filter(Boolean).join(', '),client_naissance:ct.birth?('Né(e) le '+fd(ct.birth,{day:'numeric',month:'long',year:'numeric'})+(ct.birthplace?' à '+ct.birthplace:'')+'.'):'',client_piece:ct.idNum?(ct.idType+' n° '+ct.idNum+'.'):'',
+    logement:u.name,type:u.type,capacite:u.cap,logement_adresse:S.address,logement_classement:u.stars?('Meublé de tourisme classé '+u.stars+' étoile'+(u.stars>1?'s':'')+'.'):'',logement_enreg:u.reg?('Numéro d\'enregistrement : '+u.reg+'.'):'',logement_dpe:u.dpe||'',logement_desc:u.desc||'',residence:S.name,
     arrivee:long(b.from),depart:long(b.to),nuits:diff(b.from,b.to),heure_arrivee:D.arrivee,heure_depart:D.depart,voyageurs:b.adults+' adulte'+(b.adults>1?'s':'')+(b.kids?' et '+b.kids+' enfant'+(b.kids>1?'s':''):''),
-    recap_tarif:b.lines.map(l=>'• '+l.label+' : '+eur(l.amount)).join('\n'),total:eur(b.total),taxe:eur(b.taxe),acompte:ac?eur(ac.amount):'',solde:so?eur(so.amount):'',caution:ca?eur(ca.amount):eur(S.rules.caution),
+    recap_tarif:b.lines.map(l=>'• '+l.label+' : '+eur(l.amount)).join('\n'),total:eur(b.total),taxe:b.free&&b.free.tax?'offerte':eur(b.taxe),taxe_detail:(b.taxLabel||'par adulte et par nuit')+(b.free&&b.free.tax?' · valeur '+eur(b.taxeBrute):''),total_a_payer:eur(b.total+b.taxe),offerts:txt.join(' '),
+    acompte:ac?eur(ac.amount):'',solde:so?eur(so.amount):'',caution:ca?eur(ca.amount):eur(S.rules.caution),
     echeancier:b.pays.map(x=>'• '+x.label+' : '+eur(x.amount)+' — '+(x.paid?'réglé le '+fd(x.date):'à régler avant le '+fd(x.due))).join('\n'),
     validite:D.validite,annulation:D.annulation,iban:S.iban||'(IBAN à renseigner)',mention_tva:D.tva||'',reste_a_payer:eur(b.total+b.taxe-paidSum),
+    mediateur:D.mediateur||'(nom et coordonnées du médiateur à renseigner dans l\'onglet Documents)',reglement:D.reglement||'respect des horaires de silence, tri des déchets, interdiction de fumer dans les parties communes.',juridiction:D.juridiction||'du lieu de situation du logement',caution_modalites:D.cautionModalites||'',
     montant_paye:p?eur(p.amount):'',libelle_paiement:p?p.label:'',date_paiement:p&&p.date?fd(p.date,{day:'numeric',month:'long',year:'numeric'}):'',mode_paiement:p?(p.mode||''):''};
 }
-function docRender(type,b,p){const V=docVars(b,p);return S.docs[type].body.replace(/\{\{(\w+)\}\}/g,(m,k)=>(k in V)?V[k]:m).split('\n').map(l=>/^Le Loueur :/.test(l)?l:l.replace(/\.(\s*\.)+/g,'.').replace(/ {2,}/g,' ').replace(/ +$/,'')).join('\n').replace(/\n{3,}/g,'\n\n')}
+function docRender(type,b,p){
+  const V=docVars(b,p),out=[];
+  S.docs[type].body.split('\n').forEach(l=>{
+    const keys=[...l.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]);
+    let r=l.replace(/\{\{(\w+)\}\}/g,(m,k)=>(k in V)?V[k]:m);
+    if(keys.length&&keys.every(k=>(k in V)&&String(V[k])===''))return;
+    if(!/^\[\[/.test(r)&&keys.length)r=r.replace(/\.(\s*\.)+/g,'.').replace(/ {2,}/g,' ').replace(/ +$/,'').replace(/^ +/,'');
+    out.push(r);
+  });
+  return out.join('\n').replace(/\n{3,}/g,'\n\n');
+}
+const LOGOSVG='<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#272c26"/><circle cx="44" cy="22" r="8" fill="#bed000"/><path d="M10 50V34l16-12 16 12v16z" fill="#62aa47"/><rect x="22" y="38" width="8" height="12" rx="1" fill="#272c26"/></svg>';
+const LOGO='<img src="https://i0.wp.com/azurmareresidence.com/wp-content/uploads/2023/01/Azur-Mare.png" alt="Azur-Mare" style="max-width:130px;max-height:56px;object-fit:contain" onerror="this.outerHTML=LOGOSVG">';
+const PHOTOS=['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15'].map(n=>'https://i0.wp.com/azurmareresidence.com/wp-content/uploads/2025/09/image000'+n+'.jpeg?w=640');
+
+function signBlock(type){
+  const m={precontrat:['Le Loueur','Le Locataire<br><small>« Bon pour accord »</small>'],contrat:['Le Loueur<br><small>« Lu et approuvé »</small>','Le Locataire<br><small>« Lu et approuvé »</small>'],etat:['Le Loueur','Le Locataire'],recu:['Le Loueur','']}[type]||['Le Loueur',''];
+  return '<div class="sig"><div>'+m[0]+'<i></i></div>'+(m[1]?'<div>'+m[1]+'<i></i></div>':'')+'</div>';
+}
+function docHtml(type,b,p){
+  const O=S.owner,lines=docRender(type,b,p).split('\n'),title=lines.shift();
+  const head='<div class="lh"><div class="lh-logo">'+(O.logo?'<img src="'+O.logo+'" alt="Logo">':LOGO)+'</div><div class="lh-t"><b>'+esc(O.name||S.name)+'</b><span>'+esc(O.address||S.address)+'</span><span>'+esc([O.siret?'SIRET '+O.siret:'',O.email,O.tel].filter(Boolean).join(' · '))+'</span></div></div><h1>'+esc(title)+'</h1>';
+  const body=lines.map(l=>{
+    if(l==='[[SIGNATURES]]')return signBlock(type);
+    if(l.trim()==='')return '<div class="gap"></div>';
+    if(l.length<90&&l===l.toUpperCase()&&/[A-ZÀ-Ý]{3}/.test(l)&&!/[a-zà-ÿ]/.test(l)&&!/^[•·]/.test(l))return '<h3>'+esc(l)+'</h3>';
+    if(/^ARTICLE \d+ · /.test(l))return '<h3>'+esc(l)+'</h3>';
+    return '<p>'+esc(l)+'</p>';
+  }).join('');
+  return head+body;
+}
 function openDoc(type,id,payId){
   const b=S.bookings.find(x=>x.id===id);if(!b)return;
   let p=null;
   if(type==='recu'){p=b.pays.find(x=>x.id===payId)||b.pays.filter(x=>x.paid).slice(-1)[0]||null;if(!p){toast('Aucun paiement reçu pour le moment');return}}
-  modal(esc(S.docs[type].title),'<div class="docpage" id="docp" contenteditable="true" spellcheck="false">'+esc(docRender(type,b,p))+'</div><p class="empty">Le texte est modifiable ici avant impression. Pour changer le modèle pour toutes les réservations, onglet Documents.</p>','<button class="btn" data-act="close">Fermer</button><button class="btn" data-act="doccopy">Copier le texte</button><button class="btn pri" data-act="docprint">Imprimer / PDF</button>');
+  modal(esc(S.docs[type].title),'<div class="docpage" id="docp" contenteditable="true" spellcheck="false">'+docHtml(type,b,p)+'</div><p class="empty">Le texte est modifiable directement ici avant impression. Pour changer le modèle de toutes les réservations : onglet Documents.</p>','<button class="btn" data-act="close">Fermer</button><button class="btn" data-act="doccopy">Copier le texte</button><button class="btn pri" data-act="docprint">Imprimer / PDF</button>');
 }
 function vDocuments(){
-  const O=S.owner,D=S.docSet,inp=(k,l,v,ph)=>'<label class="f">'+l+'<input type="text" value="'+esc(v)+'" data-bind="'+k+'" placeholder="'+(ph||'')+'"></label>';
-  return '<div class="grid2"><div class="card"><h2>Modèles de documents</h2>'+DOCTYPES.map(d=>'<div class="row"><span class="grow"><b>'+d[1]+'</b><span style="white-space:normal">'+d[2]+'</span></span><button class="btn sm" data-act="docview" data-t="'+d[0]+'">Aperçu</button><button class="btn sm pri" data-act="docedit" data-t="'+d[0]+'">Modifier</button></div>').join('')+'<p class="empty" style="margin-top:8px">Les modèles sont remplis automatiquement avec les données de la réservation. Faites-les relire par un professionnel avant usage réel.</p></div>'+
-  '<div class="card"><h2>Informations reprises dans les documents</h2><div class="fgrid">'+inp('own:name','Loueur (société ou nom)',O.name)+inp('own:address','Adresse du loueur',O.address)+inp('own:siret','SIRET',O.siret)+inp('own:email','E-mail',O.email)+inp('own:tel','Téléphone',O.tel)+inp('ds:arrivee','Heure d\'arrivée',D.arrivee)+inp('ds:depart','Heure de départ',D.depart)+inp('ds:validite','Validité du pré-contrat (jours)',D.validite)+'</div><div style="display:grid;gap:10px;margin-top:10px"><label class="f">Conditions d\'annulation (à adapter)<textarea rows="3" data-bind="ds:annulation">'+esc(D.annulation)+'</textarea></label>'+inp('ds:tva','Mention légale ou TVA (facultatif)',D.tva)+'</div></div></div>';
+  const O=S.owner,D=S.docSet,inp=(k,l,v,ph)=>'<label class="f">'+l+'<input type="text" value="'+esc(v)+'" data-bind="'+k+'" placeholder="'+(ph||'')+'"></label>',ta=(k,l,v,r)=>'<label class="f">'+l+'<textarea rows="'+(r||3)+'" data-bind="'+k+'">'+esc(v)+'</textarea></label>';
+  return '<div class="grid2"><div class="card"><h2>Modèles de documents</h2>'+DOCTYPES.map(d=>'<div class="row"><span class="grow"><b>'+d[1]+'</b><span>'+d[2]+'</span></span><button class="btn sm" data-act="docview" data-t="'+d[0]+'">Aperçu</button><button class="btn sm pri" data-act="docedit" data-t="'+d[0]+'">Modifier</button></div>').join('')+'<p class="empty" style="margin-top:8px">Les modèles se remplissent tout seuls avec la réservation, le contact et le logement. Ils s\'appuient sur le droit français courant de la location saisonnière, mais font-les relire par un juriste ou un notaire avant un usage réel : je ne remplace pas un conseil juridique.</p></div>'+
+  '<div class="card"><h2>En-tête des documents <span class="chips"><label class="btn sm" style="cursor:pointer">Importer mon logo<input type="file" id="ownlogo" accept="image/*" hidden></label>'+(O.logo?'<button class="btn sm" data-act="logodel">Retirer</button>':'')+'</span></h2><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="lh-logo">'+(O.logo?'<img src="'+O.logo+'" alt="Logo">':LOGO)+'</div><small style="color:var(--muted)">'+(O.logo?'Votre logo':'Logo par défaut (à remplacer par le vôtre)')+'</small></div><div class="fgrid">'+inp('own:name','Loueur (société ou nom)',O.name)+inp('own:address','Adresse du loueur',O.address)+inp('own:siret','SIRET',O.siret)+inp('own:email','E-mail',O.email)+inp('own:tel','Téléphone',O.tel)+'</div></div>'+
+  '<div class="card" style="grid-column:1/-1"><h2>Mentions et conditions reprises dans les contrats</h2><div class="fgrid">'+inp('ds:arrivee','Heure d\'arrivée',D.arrivee)+inp('ds:depart','Heure de départ',D.depart)+inp('ds:validite','Validité du pré-contrat (jours)',D.validite)+inp('ds:juridiction','Juridiction compétente',D.juridiction)+'</div><div style="margin-top:10px">'+inp('ds:cautionModalites','Modalités de la caution (ex. non encaissée, via Swikly)',D.cautionModalites)+'</div><div style="display:grid;gap:10px;margin-top:10px">'+ta('ds:annulation','Conditions d\'annulation (à adapter)',D.annulation)+ta('ds:reglement','Règlement intérieur résumé',D.reglement,2)+inp('ds:mediateur','Médiateur de la consommation (nom, adresse, site : obligatoire pour un professionnel)',D.mediateur)+inp('ds:tva','Mention TVA ou légale sur factures et reçus (facultatif)',D.tva,'Ex. TVA non applicable, art. 293 B du CGI')+'</div></div></div>';
 }
 function openDocEdit(t){
   const d=S.docs[t];
-  modal('Modifier le modèle','<label class="f">Titre<input type="text" id="de-t" value="'+esc(d.title)+'"></label><label class="f">Texte du document<textarea id="de-b" rows="16" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">'+esc(d.body)+'</textarea></label><div><small style="font-weight:700;color:var(--muted)">CHAMPS AUTOMATIQUES (cliquez pour insérer)</small><div class="chips" style="margin-top:6px">'+PH.map(k=>'<button class="btn sm" data-act="phins" data-k="'+k+'">'+k+'</button>').join('')+'</div></div>','<button class="btn" data-act="docreset" data-t="'+t+'">Revenir au modèle d\'origine</button><span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="docsave" data-t="'+t+'">Enregistrer</button>');
+  modal('Modifier le modèle','<label class="f">Titre<input type="text" id="de-t" value="'+esc(d.title)+'"></label><label class="f">Texte du document (la première ligne est le titre, [[SIGNATURES]] insère le cadre de signatures)<textarea id="de-b" rows="16" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">'+esc(d.body)+'</textarea></label><div><small style="font-weight:700;color:var(--muted)">CHAMPS AUTOMATIQUES (cliquez pour insérer)</small><div class="chips" style="margin-top:6px">'+PH.map(k=>'<button class="btn sm" data-act="phins" data-k="'+k+'">'+k+'</button>').join('')+'</div></div>','<button class="btn" data-act="docreset" data-t="'+t+'">Revenir au modèle d\'origine</button><span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="docsave" data-t="'+t+'">Enregistrer</button>');
+}
+function logoFromFile(f){
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.owner.logo=c.toDataURL('image/png');save();render();toast('Logo enregistré')};im.onerror=()=>toast('Image illisible');im.src=r.result};r.readAsDataURL(f);
+}
+</script>
+
+
+<script>
+/* ---------- Bilan et exports ---------- */
+const YCOL=['#4a8a33','#bed000','#8fb3c4','#b58be0','#f2a43a','#c23a3a'];
+const MOIS=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+let BY=null,BX={from:TODAY.slice(0,4)+'-01-01',to:TODAY.slice(0,4)+'-12-31'};
+const sold=()=>S.bookings.filter(b=>b.status==='confirme');
+const yearsAvail=()=>[...new Set(sold().map(b=>+b.from.slice(0,4)))].sort();
+function bPeriod(f,t){return sold().filter(b=>b.from>=f&&b.from<=t)}
+function aggregate(L,f,t){
+  const A={sejours:L.length,nuits:0,hebC:0,opt:0,remise:0,taxe:0,offO:0,offT:0,total:0,paid:0,seas:{},type:{},src:{},mois:Array(12).fill(0),opts:{}};
+  L.forEach(b=>{const s=bStats(b);A.nuits+=s.nights;A.hebC+=s.hebC;A.opt+=s.opt;A.remise+=s.remise;A.taxe+=s.taxe;A.offO+=s.offO;A.offT+=s.offT;A.total+=s.total;A.paid+=s.paid;
+    Object.keys(s.seas).forEach(k=>{const o=A.seas[k]=A.seas[k]||{n:0,a:0};o.n+=s.seas[k].n;o.a+=s.seas[k].a});
+    const u=unitOf(b.unit),ty=A.type[u.type]=A.type[u.type]||{n:0,s:0,a:0};ty.n+=s.nights;ty.s++;ty.a+=s.total;
+    const sr=A.src[b.source||'Direct']=A.src[b.source||'Direct']||{s:0,a:0};sr.s++;sr.a+=s.total;
+    A.mois[+b.from.slice(5,7)-1]+=s.total;
+    (b.lines||[]).forEach(l=>{if(l.kind==='opt'){const o=A.opts[l.id]=A.opts[l.id]||{name:(S.options.find(x=>x.id===l.id)||{name:l.label}).name,q:0,paid:0,off:0};o.q++;o.paid+=l.amount;if(l.free)o.off+=l.value}})});
+  A.off=A.offO+A.offT+A.remise;A.panier=A.sejours?A.total/A.sejours:0;A.nuitMoy=A.nuits?A.hebC/A.nuits:0;A.duree=A.sejours?A.nuits/A.sejours:0;A.reste=A.total+A.taxe-A.paid;
+  const days=diff(f,add(t,1));A.occ=S.units.length&&days>0?A.nuits/(S.units.length*days):0;
+  return A;
+}
+const yAgg=y=>aggregate(bPeriod(y+'-01-01',y+'-12-31'),y+'-01-01',y+'-12-31');
+const METR=[['Séjours','sejours','n'],['Nuitées vendues','nuits','n'],['Taux d\'occupation','occ','p'],['Durée moyenne (nuits)','duree','d'],['Chiffre d\'affaires hébergement','hebC','e'],['Chiffre d\'affaires options','opt','e'],['Total des séjours (hors taxe)','total','e'],['Prix moyen par nuit','nuitMoy','e'],['Panier moyen par séjour','panier','e'],['Taxe de séjour collectée','taxe','e'],['Offert : options','offO','e'],['Offert : taxe de séjour','offT','e'],['Remises accordées','remise','e'],['Total offert et remises','off','e'],['Encaissé (hors caution)','paid','e'],['Reste à encaisser','reste','e']];
+const fmtM=(v,k)=>k==='n'?String(Math.round(v)):k==='p'?(v*100).toFixed(1).replace('.',',')+' %':k==='d'?v.toFixed(1).replace('.',','):eur(v);
+function vBilan(){
+  const ys=yearsAvail();
+  if(!ys.length)return '<div class="card"><p class="empty">Pas encore de séjours confirmés. Le bilan se remplit tout seul avec vos réservations (essayez la résidence d\'exemple dans Réglages).</p></div>';
+  if(!BY)BY=ys.filter(y=>y<=+TODAY.slice(0,4)).slice(-3);BY=BY.filter(y=>ys.includes(y));if(!BY.length)BY=[ys[ys.length-1]];
+  const sel=BY.slice().sort(),A=sel.map(yAgg);
+  const chips=ys.map(y=>'<label class="chk" style="display:inline-flex;margin-right:12px"><input type="checkbox" data-by="'+y+'"'+(sel.includes(y)?' checked':'')+'> <b>'+y+'</b></label>').join('');
+  const evo=(a,b)=>b?((a-b)/b*100):null;
+  const rows=METR.map(m=>{const v=A.map(x=>x[m[1]]);let ev='';if(v.length>1){const e=evo(v[v.length-1],v[v.length-2]);ev=e==null?'—':'<span style="color:var('+(((e>=0)!==(['offO','offT','remise','off','reste'].includes(m[1])))?'--ok':'--bad')+');font-weight:700">'+(e>=0?'+':'')+e.toFixed(1).replace('.',',')+' %</span>'}
+    return '<tr><td>'+m[0]+'</td>'+v.map(x=>'<td class="num">'+fmtM(x,m[2])+'</td>').join('')+(v.length>1?'<td class="num">'+ev+'</td>':'')+'</tr>'}).join('');
+  const mx=Math.max(1,...A.map(a=>Math.max(...a.mois)));
+  const bars=MOIS.map((mn,i)=>{const w=100/12;return A.map((a,k)=>{const h=a.mois[i]/mx*120,bw=w/(A.length+0.6);return '<rect x="'+(i*w+k*bw+bw*.3)+'%" y="'+(140-h)+'" width="'+bw*.9+'%" height="'+h+'" rx="2" fill="'+YCOL[k%YCOL.length]+'"><title>'+sel[k]+' · '+mn+' : '+eur(a.mois[i])+'</title></rect>'}).join('')+'<text x="'+(i*w+w/2)+'%" y="156" text-anchor="middle" font-size="10" fill="#525254">'+mn+'</text>'}).join('');
+  const legend=sel.map((y,k)=>'<span><i style="background:'+YCOL[k%YCOL.length]+'"></i>'+y+'</span>').join('');
+  const P=aggregate(bPeriod(BX.from,BX.to),BX.from,BX.to);
+  const seasOpts=S.seasons.map(k=>'<button class="btn sm" data-act="bxseason" data-id="'+k.id+'">'+esc(k.label)+'</button>').join('');
+  return '<div class="card"><h2>Comparer les années <span class="chips"><button class="btn pri sm" data-act="xcmp">Excel</button><button class="btn pri sm" data-act="xrep" data-k="cmp">PDF illustré</button></span></h2><div style="margin-bottom:8px"><small style="font-weight:700;color:var(--muted)">ANNÉES À COMPARER</small><br>'+chips+'</div><div class="tw"><table><thead><tr><th>Indicateur</th>'+sel.map(y=>'<th class="num">'+y+'</th>').join('')+(sel.length>1?'<th class="num">Évolution '+sel[sel.length-1]+' / '+sel[sel.length-2]+'</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div><p class="empty">Les chiffres d\'une réservation sont comptés à l\'année de son arrivée (séjours confirmés uniquement).</p></div>'+
+  '<div class="card" style="margin-top:12px"><h2>Chiffre d\'affaires par mois <span class="legend">'+legend+'</span></h2><svg viewBox="0 0 600 162" width="100%" role="img" aria-label="Chiffre d\'affaires par mois" style="max-height:230px">'+bars+'</svg></div>'+
+  '<div class="card" style="margin-top:12px"><h2>Extraire une période en détail <span class="chips"><button class="btn pri sm" data-act="xdet">Excel détaillé</button><button class="btn pri sm" data-act="xrep" data-k="per">PDF illustré</button></span></h2><div class="fgrid" style="max-width:520px">'+fld('bx-f','Du',BX.from,'date')+fld('bx-t','Au',BX.to,'date')+'</div><div class="chips" style="margin:10px 0"><button class="btn sm" data-act="bxyear" data-y="'+TODAY.slice(0,4)+'">Année '+TODAY.slice(0,4)+'</button><button class="btn sm" data-act="bxyear" data-y="'+(+TODAY.slice(0,4)-1)+'">Année '+(+TODAY.slice(0,4)-1)+'</button>'+seasOpts+'</div>'+
+  '<div class="tiles"><div class="tile"><small>Séjours</small><strong>'+P.sejours+'</strong></div><div class="tile"><small>Total des séjours</small><strong>'+eur(P.total)+'</strong></div><div class="tile"><small>Taxe de séjour</small><strong>'+eur(P.taxe)+'</strong></div><div class="tile"><small>Options vendues</small><strong>'+eur(P.opt)+'</strong></div><div class="tile '+(P.off?'bad':'')+'"><small>Total offert + remises</small><strong>'+eur(P.off)+'</strong></div></div>'+
+  '<p class="empty">Le fichier contient : synthèse, détail de chaque réservation, chaque ligne de prix (hébergement par saison, options payées ou offertes, remises), paiements, totaux par saison, par option, par logement, taxe de séjour et tout ce qui a été offert. Les réservations sont retenues selon leur date d\'arrivée.</p></div>';
+}
+/* ---- création d'un fichier Excel (.xlsx) sans bibliothèque ---- */
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const w16=(a,v)=>a.push(v&255,(v>>8)&255),w32=(a,v)=>a.push(v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255);
+  files.forEach(f=>{const nm=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,c=crc32(d),h=[];
+    w32(h,0x04034b50);w16(h,20);w16(h,0x0800);w16(h,0);w16(h,0);w16(h,0x21);w32(h,c);w32(h,d.length);w32(h,d.length);w16(h,nm.length);w16(h,0);
+    parts.push(new Uint8Array(h),nm,d);
+    const e=[];w32(e,0x02014b50);w16(e,20);w16(e,20);w16(e,0x0800);w16(e,0);w16(e,0);w16(e,0x21);w32(e,c);w32(e,d.length);w32(e,d.length);w16(e,nm.length);w16(e,0);w16(e,0);w16(e,0);w16(e,0);w32(e,0);w32(e,off);
+    cen.push(new Uint8Array(e),nm);off+=h.length+nm.length+d.length});
+  let cs=0;cen.forEach(x=>cs+=x.length);const z=[];w32(z,0x06054b50);w16(z,0);w16(z,0);w16(z,files.length);w16(z,files.length);w32(z,cs);w32(z,off);w16(z,0);
+  return new Blob(parts.concat(cen,[new Uint8Array(z)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const colL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+function makeXlsx(sheets){
+  const names=sheets.map((s,i)=>(s.name.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||'Feuille'+(i+1)));
+  const sx=sheets.map(sh=>{
+    const widths=[];sh.rows.forEach(r=>r.forEach((v,i)=>{const l=String(v&&v.p!=null?'00,0 %':(v==null?'':v)).length;widths[i]=Math.min(60,Math.max(widths[i]||8,l+2))}));
+    const rows=sh.rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>{
+      if(v==null||v==='')return '';const ref=colL(ci)+(ri+1),head=(ri===0&&!sh.noHead)||(v&&v.b);
+      if(v&&v.p!=null)return '<c r="'+ref+'" s="3"><v>'+v.p+'</v></c>';
+      if(typeof v==='number')return '<c r="'+ref+'" s="'+(head?1:Number.isInteger(v)?0:2)+'"><v>'+(Math.round(v*100)/100)+'</v></c>';
+      return '<c r="'+ref+'" t="inlineStr" s="'+(head?1:0)+'"><is><t xml:space="preserve">'+xe(v&&v.b?v.b:v)+'</t></is></c>'}).join('')+'</row>').join('');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">'+(sh.noHead?'':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows+'</sheetData></worksheet>';
+  });
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files=[
+   {name:'[Content_Types].xml',data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'},
+   {name:'_rels/.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+   {name:'xl/workbook.xml',data:H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((n,i)=>'<sheet name="'+xe(n)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'},
+   {name:'xl/_rels/workbook.xml.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+   {name:'xl/styles.xml',data:H+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4A8A33"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>'}
+  ].concat(sx.map((x,i)=>({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:x})));
+  return zipStore(files);
+}
+function downloadBlob(blob,name){
+  try{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Fichier téléchargé : '+name)}
+  catch(e){toast('Téléchargement impossible ici : ouvrez le lien en ligne du logiciel')}
+}
+function exportCompare(){
+  const sel=BY.slice().sort(),A=sel.map(yAgg),ev=(a,b)=>b?{p:(a-b)/b}:'';
+  const cmp=[['Indicateur'].concat(sel.map(String)).concat(sel.length>1?['Évolution '+sel[sel.length-1]+' / '+sel[sel.length-2]]:[])];
+  METR.forEach(m=>{const v=A.map(x=>m[2]==='p'?{p:x[m[1]]}:x[m[1]]);cmp.push([m[0]].concat(v).concat(sel.length>1?[ev(A[A.length-1][m[1]],A[A.length-2][m[1]])]:[]))});
+  const mois=[['Mois'].concat(sel.map(y=>'CA '+y))];MOIS.forEach((m,i)=>mois.push([m].concat(A.map(a=>a.mois[i]))));
+  const seas=[['Saison'].concat(sel.flatMap(y=>['Nuits '+y,'CA '+y]))];S.seasons.forEach(k=>seas.push([k.label].concat(A.flatMap(a=>[(a.seas[k.id]||{n:0}).n,(a.seas[k.id]||{a:0}).a]))));
+  const types=[...new Set(S.units.map(u=>u.type))],ty=[['Type de logement'].concat(sel.flatMap(y=>['Séjours '+y,'Nuits '+y,'CA '+y]))];types.forEach(t=>ty.push([t].concat(A.flatMap(a=>[(a.type[t]||{s:0}).s,(a.type[t]||{n:0}).n,(a.type[t]||{a:0}).a]))));
+  const srcs=[...new Set(A.flatMap(a=>Object.keys(a.src)))],sr=[['Origine'].concat(sel.flatMap(y=>['Séjours '+y,'CA '+y]))];srcs.forEach(s=>sr.push([s].concat(A.flatMap(a=>[(a.src[s]||{s:0}).s,(a.src[s]||{a:0}).a]))));
+  const oids=[...new Set(A.flatMap(a=>Object.keys(a.opts)))],op=[['Option'].concat(sel.flatMap(y=>['Vendues '+y,'CA payé '+y,'Offert '+y]))];oids.forEach(id=>{const nm=(A.map(a=>a.opts[id]).find(Boolean)||{}).name;op.push([nm].concat(A.flatMap(a=>[(a.opts[id]||{q:0}).q,(a.opts[id]||{paid:0}).paid,(a.opts[id]||{off:0}).off])))});
+  downloadBlob(makeXlsx([{name:'Comparatif',rows:cmp},{name:'Par mois',rows:mois},{name:'Par saison',rows:seas},{name:'Par type',rows:ty},{name:'Par origine',rows:sr},{name:'Options',rows:op}]),'comparatif-'+sel.join('-')+'.xlsx');
+}
+function exportPeriod(){
+  const f=BX.from,t=BX.to,L=bPeriod(f,t).sort((a,b)=>a.from<b.from?-1:1),A=aggregate(L,f,t);
+  const syn=[['Indicateur','Valeur'],['Période du',fd(f,{day:'numeric',month:'long',year:'numeric'})],['au',fd(t,{day:'numeric',month:'long',year:'numeric'})],['Résidence',S.name]].concat(METR.map(m=>[m[0],m[2]==='p'?{p:A[m[1]]}:A[m[1]]]));
+  const res=[['Réf.','Client','Ville','Logement','Type','Arrivée','Départ','Nuits','Adultes','Enfants','Origine','Statut','Hébergement','Supplément court séjour','Options payées','Options offertes (valeur)','Remise','Total séjour','Taxe de séjour payée','Taxe de séjour offerte (valeur)','Total à régler','Payé','Reste à payer','Acompte %','Caution']];
+  const lin=[['Réf.','Client','Logement','Arrivée','Nature','Libellé','Saison','Nuits','Montant facturé','Offert (valeur)']];
+  const pay=[['Réf.','Client','Libellé','Type','Échéance','Montant','Payé','Date de paiement','Mode','Caution restituée le']];
+  const tax=[['Réf.','Client','Logement','Classement','Arrivée','Nuits','Adultes','Mineurs (exonérés)','Taxe due','Taxe facturée','Taxe offerte']];
+  L.forEach(b=>{const s=bStats(b),u=unitOf(b.unit),c=S.contacts.find(x=>x.id===b.cid)||{},ca=b.pays.find(p=>p.kind==='caution');const ref='RES-'+b.id,nm=short(b.client.name);
+    res.push([ref,nm,c.city||'',u.name,u.type,b.from,b.to,s.nights,b.adults,b.kids,b.source||'Direct',stateOf(b)[0],s.heb,s.court,s.opt,s.offO,s.remise,b.total,b.taxe,s.offT,b.total+b.taxe,s.paid,b.total+b.taxe-s.paid,b.acPct!=null?b.acPct:'',ca?ca.amount:'']);
+    (b.lines||[]).forEach(l=>lin.push([ref,nm,u.name,b.from,{heb:'Hébergement',court:'Supplément court séjour',opt:'Option',remise:'Remise'}[l.kind]||'Autre',l.label,l.season?seasonById(l.season).label:'',l.nights||'',l.amount,l.kind==='opt'&&l.free?l.value:'']));
+    lin.push([ref,nm,u.name,b.from,'Taxe de séjour',b.taxLabel||'Taxe de séjour','','',b.taxe,b.free&&b.free.tax?(b.taxeBrute!=null?b.taxeBrute:0):'']);
+    b.pays.forEach(p=>pay.push([ref,nm,p.label,{acompte:'Acompte',solde:'Solde',caution:'Caution',autre:'Autre'}[p.kind]||p.kind,p.due,p.amount,p.paid?'Oui':'Non',p.date||'',p.mode||'',p.refunded||'']));
+    tax.push([ref,nm,u.name,u.stars?u.stars+' étoile'+(u.stars>1?'s':''):'Non classé',b.from,s.nights,b.adults,b.kids,b.taxeBrute!=null?b.taxeBrute:b.taxe,b.taxe,s.offT]);});
+  const seas=[['Saison','Nuits vendues','CA hébergement','Prix moyen par nuit']];S.seasons.forEach(k=>{const o=A.seas[k.id]||{n:0,a:0};seas.push([k.label,o.n,o.a,o.n?o.a/o.n:0])});
+  const op=[['Option','Vendues','CA payé','Offert (valeur)']];Object.keys(A.opts).forEach(k=>{const o=A.opts[k];op.push([o.name,o.q,o.paid,o.off])});
+  const lg=[['Logement','Type','Séjours','Nuits','Taux d\'occupation','Total séjours']];const days=diff(f,add(t,1));
+  S.units.forEach(u=>{const m=L.filter(b=>b.unit===u.id),n=m.reduce((a,b)=>a+diff(b.from,b.to),0);lg.push([u.name,u.type,m.length,n,{p:days>0?n/days:0},m.reduce((a,b)=>a+b.total,0)])});
+  const off=[['Réf.','Client','Logement','Arrivée','Nature','Libellé','Valeur offerte']];let tot=0;
+  L.forEach(b=>{const ref='RES-'+b.id,nm=short(b.client.name),u=unitOf(b.unit);
+    (b.lines||[]).forEach(l=>{if(l.kind==='opt'&&l.free){off.push([ref,nm,u.name,b.from,'Option offerte',l.label.replace(' (offert)',''),l.value]);tot+=l.value}else if(l.kind==='remise'){off.push([ref,nm,u.name,b.from,'Remise',l.label,-l.amount]);tot+=-l.amount}});
+    if(b.free&&b.free.tax){const v=b.taxeBrute||0;off.push([ref,nm,u.name,b.from,'Taxe de séjour offerte','Taxe de séjour',v]);tot+=v}});
+  off.push([{b:'TOTAL OFFERT'},'','','','','',{b:tot}].map(x=>x&&x.b!=null&&typeof x.b==='number'?x.b:x));
+  downloadBlob(makeXlsx([{name:'Synthèse',rows:syn},{name:'Réservations',rows:res},{name:'Lignes de prix',rows:lin},{name:'Paiements',rows:pay},{name:'Par saison',rows:seas},{name:'Options',rows:op},{name:'Par logement',rows:lg},{name:'Taxe de séjour',rows:tax},{name:'Offert',rows:off}]),'detail-'+f+'-au-'+t+'.xlsx');
+}
+function seedHistory(){
+  let sd=12345;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const NM=['Dubois','Lefèvre','Andre','Lopez','Colin','Vidal','Barbier','Arnaud','Marchand','Dupuis','Renard','Picard','Gauthier','Masson','Carpentier','Jacob','Meyer','Brun','Fabre','Roy'];
+  const yrs=[[TODAY.slice(0,4)-2,190,.8],[TODAY.slice(0,4)-1,260,1],[+TODAY.slice(0,4),320,1.15]];
+  let k=0;
+  yrs.forEach(([y,cnt,mult])=>{
+    for(let i=0;i<cnt;i++){
+      const u=S.units[Math.floor(rnd()*S.units.length)];
+      const month=rnd()<.55?6+Math.floor(rnd()*2):4+Math.floor(rnd()*6),day=1+Math.floor(rnd()*26);
+      const from=y+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),n=rnd()<.5?7:(rnd()<.5?14:2+Math.floor(rnd()*8)),to=add(from,n);
+      if(to>=add(TODAY,-14)||overlap(u.id,from,to)||!(+seasonById(seasonOf(from)).prices[u.type]>0))continue;
+      const opts=['dossier'],fo=rnd()<.1?['dossier']:[];
+      const nm=NM[k%NM.length];k++;
+      createBooking({unit:u,from,to,adults:1+Math.floor(rnd()*Math.min(u.cap,2)),kids:rnd()<.3&&u.cap>2?1:0,opts,status:'confirme',name:nm+' (exemple)',mail:nm.toLowerCase().replace(/[éèè]/g,'e')+k+'@exemple.fr',tel:'06 10 00 '+String(10+k%80).padStart(2,'0')+' 00',source:SOURCES[Math.floor(rnd()*SOURCES.length)],note:'',seed:true,hist:true,idx:k,free:{opts:fo,tax:rnd()<.06},remise:rnd()<.08?20:0,cx:{address:(5+k)+' avenue des Pins',zip:CITY[k%6][1],city:CITY[k%6][0],country:'France',nat:'Française',lang:'Français'}});
+    }
+  });
+}
+
+/* ---- rapport illustré (impression / PDF) ---- */
+function repHead(title,sub){const O=S.owner;return '<div class="lh"><div class="lh-logo">'+(O.logo?'<img src="'+O.logo+'" alt="Logo">':LOGO)+'</div><div class="lh-t"><b>'+esc(O.name||S.name)+'</b><span>'+esc(O.address||S.address)+'</span></div></div><h1>'+esc(title)+'</h1><p class="rsub">'+esc(sub)+'</p>'}
+function svgBars(items,color,fmt){const mx=Math.max(1,...items.map(i=>i.v));return '<div class="hb">'+items.map(i=>'<div class="hb-r"><span>'+esc(i.l)+'</span><div class="hb-b"><i style="width:'+Math.max(1,i.v/mx*100)+'%;background:'+(i.c||color)+'"></i></div><b>'+fmt(i.v)+'</b></div>').join('')+'</div>'}
+function svgDonut(items){const tot=items.reduce((a,i)=>a+i.v,0)||1;let a0=-Math.PI/2;const R=60,r=36,cx=70,cy=70;
+  const arcs=items.filter(i=>i.v>0).map(i=>{const a1=a0+i.v/tot*Math.PI*2-0.0001,big=a1-a0>Math.PI?1:0,p=(R2,a)=>[cx+R2*Math.cos(a),cy+R2*Math.sin(a)];
+    const d='M'+p(R,a0)+' A'+R+','+R+' 0 '+big+' 1 '+p(R,a1)+' L'+p(r,a1)+' A'+r+','+r+' 0 '+big+' 0 '+p(r,a0)+' Z';a0=a1;return '<path d="'+d+'" fill="'+i.c+'"/>'}).join('');
+  return '<div class="dn"><svg viewBox="0 0 140 140" width="140" height="140">'+arcs+'</svg><div>'+items.map(i=>'<div><i style="background:'+i.c+'"></i>'+esc(i.l)+' <b>'+Math.round(i.v/tot*100)+' %</b></div>').join('')+'</div></div>'}
+function reportBody(sel,A,f,t){
+  const kp=(l,v,c)=>'<div class="rk" style="border-top-color:'+(c||'#4a8a33')+'"><small>'+l+'</small><b>'+v+'</b></div>';
+  const last=A[A.length-1],ly=sel[sel.length-1];
+  let h='<div class="rks">'+kp('Séjours',last.sejours)+kp('Nuitées',last.nuits)+kp('Occupation',fmtM(last.occ,'p'))+kp('Total des séjours',eur(last.total))+kp('Taxe de séjour',eur(last.taxe),'#8fb3c4')+kp('Offert + remises',eur(last.off),'#c23a3a')+'</div>';
+  if(sel.length>1){
+    const mx=Math.max(1,...A.map(a=>Math.max(...a.mois)));
+    h+='<h3>Chiffre d\'affaires par mois</h3><svg viewBox="0 0 600 170" width="100%">'+MOIS.map((mn,i)=>{const w=50;return A.map((a,k)=>{const hh=a.mois[i]/mx*130,bw=w/(A.length+.6);return '<rect x="'+(i*w+k*bw+bw*.3)+'" y="'+(142-hh)+'" width="'+bw*.9+'" height="'+hh+'" rx="2" fill="'+YCOL[k%YCOL.length]+'"/>'}).join('')+'<text x="'+(i*w+w/2)+'" y="160" text-anchor="middle" font-size="10" fill="#525254">'+mn+'</text>'}).join('')+'</svg><div class="legend">'+sel.map((y,k)=>'<span><i style="background:'+YCOL[k%YCOL.length]+'"></i>'+y+'</span>').join('')+'</div>';
+    h+='<h3>Indicateurs</h3><table><thead><tr><th>Indicateur</th>'+sel.map(y=>'<th class="num">'+y+'</th>').join('')+'<th class="num">Évolution</th></tr></thead><tbody>'+METR.map(m=>{const v=A.map(a=>a[m[1]]),p=v[v.length-2],e=p?((v[v.length-1]-p)/p*100):null;return '<tr><td>'+m[0]+'</td>'+v.map(x=>'<td class="num">'+fmtM(x,m[2])+'</td>').join('')+'<td class="num">'+(e==null?'—':(e>=0?'+':'')+e.toFixed(1).replace('.',',')+' %')+'</td></tr>'}).join('')+'</tbody></table>';
+  }else{
+    const mx=Math.max(1,...last.mois);
+    h+='<h3>Chiffre d\'affaires par mois</h3>'+svgBars(MOIS.map((m,i)=>({l:m,v:last.mois[i]})),'#4a8a33',eur);
+  }
+  const sc=S.seasons.map(k=>({l:k.label,v:(last.seas[k.id]||{a:0}).a,c:k.color}));
+  h+='<div class="r2"><div><h3>Hébergement par saison ('+ly+')</h3>'+svgDonut(sc)+'</div><div><h3>Total par type de logement ('+ly+')</h3>'+svgBars(Object.keys(last.type).map(k=>({l:k,v:last.type[k].a})),'#62aa47',eur)+'</div></div>';
+  h+='<div class="r2"><div><h3>Origine des réservations</h3>'+svgBars(Object.keys(last.src).map(k=>({l:k,v:last.src[k].a})),'#bed000',eur)+'</div><div><h3>Options vendues</h3>'+(Object.keys(last.opts).length?svgBars(Object.keys(last.opts).map(k=>({l:last.opts[k].name,v:last.opts[k].paid})),'#f2a43a',eur):'<p>Aucune option.</p>')+'</div></div>';
+  h+='<h3>Offert et remises ('+ly+')</h3><table><tbody><tr><td>Options offertes</td><td class="num">'+eur(last.offO)+'</td></tr><tr><td>Taxe de séjour offerte</td><td class="num">'+eur(last.offT)+'</td></tr><tr><td>Remises commerciales</td><td class="num">'+eur(last.remise)+'</td></tr><tr><td><b>Total offert et remises</b></td><td class="num"><b>'+eur(last.off)+'</b></td></tr></tbody></table>';
+  return h;
+}
+function openReport(kind){
+  let sel,A,f,t,title,sub;
+  if(kind==='cmp'){sel=BY.slice().sort();A=sel.map(yAgg);f=sel[sel.length-1]+'-01-01';t=sel[sel.length-1]+'-12-31';title='Bilan annuel '+(sel.length>1?'comparé ':'')+sel.join(' · ');sub='Édité le '+fd(TODAY,{day:'numeric',month:'long',year:'numeric'})+' · séjours confirmés, comptés à l\'année d\'arrivée'}
+  else{f=BX.from;t=BX.to;sel=[f.slice(0,4)];A=[aggregate(bPeriod(f,t),f,t)];title='Bilan de la période';sub='Du '+fd(f,{day:'numeric',month:'long',year:'numeric'})+' au '+fd(t,{day:'numeric',month:'long',year:'numeric'})+' · édité le '+fd(TODAY,{day:'numeric',month:'long',year:'numeric'})}
+  modal('Bilan illustré','<div class="docpage rep" id="docp">'+repHead(title,sub)+reportBody(sel,A,f,t)+'</div>','<button class="btn" data-act="close">Fermer</button><button class="btn pri" data-act="docprint">Imprimer / enregistrer en PDF</button>');
 }
 </script>
 
@@ -835,10 +1201,18 @@ document.addEventListener('click',e=>{
     case 'edit':openBookingForm(null,num);break;
     case 'bsub':openBooking(num,t.dataset.k);break;
     case 'pmonth':{const d=parse(planStart);d.setMonth(d.getMonth()+(+t.dataset.n),1);planStart=iso(d);render();break}
-    case 'pickunits':openPick();break;
-    case 'usel-all':S.planSel=null;save();render();$('#pk').innerHTML=pickList();break;
-    case 'usel-none':S.planSel=[];save();render();$('#pk').innerHTML=pickList();break;
-    case 'usel-type':S.planSel=S.units.filter(u=>u.type===t.dataset.t).map(u=>u.id);save();render();$('#pk').innerHTML=pickList();break;
+    case 'pickunits':UP=!UP;render();break;
+    case 'upclose':UP=false;render();break;
+    case 'upin':S.planPin=!S.planPin;if(S.planPin)UP=false;save();render();break;
+    case 'usel-all':S.planSel=null;save();render();break;
+    case 'usel-none':S.planSel=[];save();render();break;
+    case 'usel-type':S.planSel=S.units.filter(u=>u.type===t.dataset.t).map(u=>u.id);save();render();break;
+    case 'xcmp':exportCompare();break;
+    case 'xdet':exportPeriod();break;
+    case 'xrep':openReport(t.dataset.k);break;
+    case 'bxyear':BX={from:t.dataset.y+'-01-01',to:t.dataset.y+'-12-31'};render();break;
+    case 'bxseason':{const r=S.ranges.find(x=>x.s===id);if(!r){toast('Aucune période définie pour cette saison');break}const y=+BX.from.slice(0,4);BX={from:y+'-'+r.f,to:(r.f<=r.t?y:y+1)+'-'+r.t};render();break}
+    case 'logodel':S.owner.logo='';save();render();break;
     case 'refund':{const b=byId(id),p=b.pays.find(x=>x.id===t.dataset.p);p.refunded=TODAY;save();render();openBooking(b.id);toast(b.rib==='recu'?'Caution restituée':'Caution restituée (RIB du client pas encore reçu)');break}
     case 'opendoc':openDoc(t.dataset.t,num,t.dataset.p);break;
     case 'docflag':{const b=byId(id);b.docs=b.docs||{};const f=b.docs[t.dataset.t]=b.docs[t.dataset.t]||{};f[t.dataset.k]=f[t.dataset.k]?null:TODAY;save();render();openBooking(b.id,'documents');break}
@@ -885,14 +1259,14 @@ document.addEventListener('click',e=>{
     case 'copytab':{const P=allPays().sort((a,b)=>a.p.due<b.p.due?-1:1);copyText(['Échéance\tClient\tLogement\tPaiement\tMontant\tÉtat'].concat(P.map(x=>[x.p.due,short(x.b.client.name),unitOf(x.b.unit).name,x.p.label,x.p.amount,x.p.paid?'Payé':payState(x.p)==='late'?'En retard':'À encaisser'].join('\t'))).join('\n'));break}
     case 'unit':openUnit(id);break;
     case 'unitsave':{const n=$('#un-n').value.trim();if(!n)return;
-      const v={name:n,type:$('#un-t').value,cap:+$('#un-c').value||1,surf:+$('#un-s').value||1,floor:+$('#un-f').value||0};
+      const v={name:n,type:$('#un-t').value,cap:+$('#un-c').value||1,surf:+$('#un-s').value||1,floor:+$('#un-f').value||0,stars:$('#un-st').value,reg:$('#un-rg').value.trim(),dpe:$('#un-dpe').value.trim(),desc:$('#un-ds').value.trim()};
       if(id==='new'){const nu=Object.assign({id:'u'+S.nextId++},v);S.units.push(nu);if(S.planSel)S.planSel.push(nu.id)}else Object.assign(unitOf(id),v);
       save();closeModal();render();break}
     case 'unitdel':{if(S.bookings.some(b=>b.unit===id)){toast('Des réservations existent pour ce logement : supprimez-les d\'abord');break}
       if(t.dataset.sure){S.units=S.units.filter(u=>u.id!==id);save();closeModal();render();break}t.dataset.sure='1';t.textContent='Confirmer la suppression';break}
     case 'opt':openOpt(id);break;
     case 'optsave':{const n=$('#op-n').value.trim();if(!n)return;
-      const v={name:n,price:+$('#op-p').value||0,mode:$('#op-m').value,byType:null};
+      const v={name:n,price:+$('#op-p').value||0,mode:$('#op-m').value,byType:null,auto:$('#op-auto').checked};
       if($('#op-bt').checked){v.byType={};document.querySelectorAll('.op-t').forEach(x=>{v.byType[x.dataset.t]=+x.value||0})}
       if(id==='new')S.options.push(Object.assign({id:'o'+S.nextId++,on:true},v));else Object.assign(S.options.find(x=>x.id===id),v);
       save();closeModal();render();break}
@@ -907,13 +1281,13 @@ document.addEventListener('click',e=>{
     case 'deltype':{const n=t.dataset.t;if(S.units.some(u=>u.type===n)){toast('Des logements sont de ce type : changez-les d\'abord');break}
       if(S.types.length<2){toast('Gardez au moins un type');break}S.types=S.types.filter(x=>x!==n);save();render();break}
     case 'addseason':openSimple('Nouvelle saison','Nom (ex. Vacances de février)','','seasonsave');break;
-    case 'seasonsave':{const n=$('#sv').value.trim();if(!n)break;const p={};S.types.forEach(x=>p[x]=0);S.seasons.push({id:'s'+S.nextId++,label:n,color:'#4aa3c7',min:3,prices:p});save();closeModal();render();toast('Saison ajoutée : renseignez ses prix et ses périodes');break}
+    case 'seasonsave':{const n=$('#sv').value.trim();if(!n)break;const p={};S.types.forEach(x=>p[x]=0);S.seasons.push({id:'s'+S.nextId++,label:n,color:'#4aa3c7',min:3,prices:p,short:{}});save();closeModal();render();toast('Saison ajoutée : renseignez ses prix et ses périodes');break}
     case 'delseason':{if(S.seasons.length<2){toast('Gardez au moins une saison');break}
       if(t.dataset.sure){S.seasons=S.seasons.filter(s=>s.id!==id);S.ranges=S.ranges.filter(r=>r.s!==id);save();render();break}t.dataset.sure='1';t.textContent='Sûr ?';break}
     case 'backup':{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='gestion-saisonniere-'+TODAY+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Sauvegarde téléchargée')}catch(x){copyBox('Sauvegarde (copiez ce texte)',JSON.stringify(S))}break}
-    case 'example':confirmBox('Charger l\'exemple','Cela remplace toutes vos données actuelles par une résidence d\'exemple de 10 appartements.','exampleok','','Charger l\'exemple');break;
+    case 'example':confirmBox('Charger l\'exemple','Cela remplace vos données actuelles par la résidence Azur-Mare avec des réservations d\'exemple (trois années d\'historique pour tester le bilan).','exampleok','','Charger l\'exemple');break;
     case 'exampleok':S=defaults();seed();save();tab='accueil';closeModal();render();toast('Exemple chargé');break;
-    case 'blank':confirmBox('Tout effacer','Logements, réservations, tarifs et options seront remis à zéro. Pensez à sauvegarder avant.','blankok','','Tout effacer');break;
+    case 'blank':confirmBox('Tout effacer','Les réservations, contacts et vos modifications seront effacés : la résidence Azur-Mare revient à sa configuration de départ. Pensez à sauvegarder avant.','blankok','','Tout effacer');break;
     case 'blankok':S=defaults();save();tab='accueil';closeModal();render();toast('Données effacées');break;
   }
 });
@@ -927,16 +1301,25 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='goto'&&t.value){planStart=t.value;render();return}
   if(t.id==='restore'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.v===2&&o.units){S=fix(o);save();render();toast('Données restaurées')}else toast('Fichier non reconnu')}catch(x){toast('Fichier illisible')}};r.readAsText(t.files[0]);return}
+  if(t.dataset&&t.dataset.by){const y=+t.dataset.by,s=new Set(BY||[]);t.checked?s.add(y):s.delete(y);BY=[...s].sort();render();return}
+  if(t.id==='bx-f'||t.id==='bx-t'){if(t.value){BX[t.id==='bx-f'?'from':'to']=t.value;if(BX.to<BX.from)BX.to=BX.from;render()}return}
+  if(t.id==='ownlogo'&&t.files[0]){logoFromFile(t.files[0]);return}
+  if(t.classList&&t.classList.contains('bf-f')&&t.checked){const o=document.querySelector('.bf-o[value="'+t.value+'"]');if(o)o.checked=true}
   if(t.id==='pdays'){S.planDays=+t.value;save();render();return}
   if(t.dataset&&t.dataset.usel){const sel=new Set(S.planSel||S.units.map(u=>u.id));t.checked?sel.add(t.dataset.usel):sel.delete(t.dataset.usel);S.planSel=S.units.map(u=>u.id).filter(i=>sel.has(i));if(S.planSel.length===S.units.length)S.planSel=null;save();render();return}
+  if(t.id==='bf-u'&&!BF.edit){const cf=$('#bf-cau');if(cf)cf.value=cautionFor(unitOf(t.value))}
   if(t.id==='bf-ct'){const c=S.contacts.find(x=>x.id===t.value);if(c){$('#bf-nm').value=c.name;$('#bf-ml').value=c.mail;$('#bf-tl').value=c.tel}else{$('#bf-nm').value='';$('#bf-ml').value='';$('#bf-tl').value=''}}
   if(t.id==='op-bt'){$('#op-types').style.display=t.checked?'grid':'none';return}
-  if($('#bf-q')&&(/^bf-/.test(t.id)||t.classList.contains('bf-o'))){
+  if($('#bf-q')&&(/^bf-/.test(t.id)||t.classList.contains('bf-o')||t.classList.contains('bf-f'))){
     if(t.id==='bf-from'&&t.value&&!BF.edit)$('#bf-to').value=add(t.value,seasonById(seasonOf(t.value)).min);
     bfUpdate();return}
   const k=t.dataset&&t.dataset.bind;if(!k)return;
   const p=k.split(':'),num=Math.max(0,+t.value||0);let rerender=false;
-  if(p[0]==='own')S.owner[p[1]]=t.value.trim();
+  if(p[0]==='cb'){(S.rules.cautionBy=S.rules.cautionBy||{})[p[1]]=num}
+  else if(p[0]==='ss'){const k=seasonById(p[1]);(k.short=k.short||{})[p[2]]=num}
+  else if(p[0]==='tx'){S.tax[p[1]]=p[1]==='name'?t.value.trim():num;rerender=true}
+  else if(p[0]==='txr'){S.tax.rates[p[1]]=num;rerender=true}
+  else if(p[0]==='own')S.owner[p[1]]=t.value.trim();
   else if(p[0]==='ds')S.docSet[p[1]]=p[1]==='validite'?Math.max(1,num):t.value;
   else if(p[0]==='sp')seasonById(p[1]).prices[p[2]]=num;
   else if(p[0]==='sm')seasonById(p[1]).min=Math.max(1,num);

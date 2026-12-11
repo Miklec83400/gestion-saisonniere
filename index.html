@@ -20,6 +20,17 @@ button{cursor:pointer}
 h1,h2,h3{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:230px;overflow:auto}.gal img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
+.hero{min-height:190px;background-size:cover;background-position:center;align-content:end}
+.lbv{position:fixed;inset:0;background:rgba(10,14,10,.92);z-index:9999;display:flex;align-items:center;justify-content:center}
+.lbv img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px}
+.lbv button{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;cursor:pointer}
+.lbv button:hover{background:rgba(255,255,255,.3)}
+.lbv .lbp{left:14px;top:50%}.lbv .lbn{right:14px;top:50%}.lbv .lbx{right:14px;top:14px}.lbv .lbf{right:68px;top:14px}
+.lbv .lbc{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#dfe6dc;font-size:14px}
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pth{position:relative}.pth img{width:100%;height:105px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
+.pth .pe{display:flex;gap:4px;margin-top:4px;justify-content:center}.pth .pe button{padding:2px 8px;border:1px solid var(--line,#dfe5dc);background:#fff;border-radius:8px;cursor:pointer;font-size:13px}
+@media(max-width:720px){.lbv .lbp,.lbv .lbn{top:auto;bottom:50px}.pgal{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
 </style>
 <style>
 .pl-c.s,.pl-c.s.we{background:color-mix(in srgb,var(--t) 17%,transparent)}
@@ -232,13 +243,15 @@ const SOURCES=['Direct','Téléphone','Airbnb','Booking.com','Abritel','Autre'];
 let S=null, tab='accueil', planStart=add(TODAY,-2), payFilter='all', payMax=8, resF={q:'',st:'all'}, BF={};
 
 /* ---------- Données ---------- */
+const PHO=n=>'https://i0.wp.com/azurmareresidence.com/wp-content/uploads/2025/09/image000'+n+'.jpeg?w=800';
+const DEFPHOTOS=()=>({res:[PHO('15')],T1:[PHO('01'),PHO('02'),PHO('03'),PHO('04'),PHO('12'),PHO('13'),PHO('14')],T2:[PHO('05'),PHO('09'),PHO('10'),PHO('11')],T3:[PHO('06'),PHO('07'),PHO('08')]});
 function defaults(){
   const T1=[],units=[];let id=1;
   for(let k=1;k<=14;k++)units.push(['T1-'+String(k).padStart(2,'0'),'T1',3,32,'Appartement meublé de 32 m² : grande pièce à vivre ouverte sur un balcon avec salon de jardin, cuisine équipée, salle d\'eau avec WC, rangements. Couchages : lits doubles et lit BZ (2 adultes et 1 enfant maximum).']);
   units.push(['T2-01','T2',4,41,'Appartement meublé de 41 m² : grand séjour lumineux sur terrasse avec salon de jardin, chambre séparée, cuisine équipée, salle d\'eau avec WC, rangements. Couchages : lits doubles et lit BZ (2 adultes et 2 enfants maximum).']);
   units.push(['T3-01','T3',5,64,'Appartement meublé de 64 m² : grand séjour avec cuisine ouverte entièrement équipée, deux chambres, salle d\'eau à double vasque, WC séparé, deux terrasses, rangements. Couchages : 2 lits doubles (4 adultes et 2 enfants maximum).']);
   units.push(['T3-02','T3',5,64,'Appartement meublé de 64 m² : grand séjour avec cuisine ouverte entièrement équipée, deux chambres, salle d\'eau à double vasque, WC séparé, deux terrasses, rangements. Couchages : 2 lits doubles (4 adultes et 2 enfants maximum).']);
-  const U=units.map(x=>({id:'u'+(id++),name:x[0],type:x[1],cap:x[2],surf:x[3],floor:'',stars:'',reg:'',dpe:'',desc:x[4]}));
+  const U=units.map(x=>({id:'u'+(id++),name:x[0],type:x[1],cap:x[2],surf:x[3],floor:'',stars:'3',reg:'',dpe:'',desc:x[4]}));
   const P=(a,b,c)=>({T1:a,T2:b,T3:c});
   return {v:2,name:'Résidence Azur-Mare',address:'Chemin des Naiades, Saint-Clair, 83980 Le Lavandou',iban:'',nextId:id+100,
     types:['T1','T2','T3'],
@@ -258,7 +271,7 @@ function defaults(){
       {id:'animal',name:'Animal de compagnie, sur accord (tarif à renseigner)',price:0,mode:'sejour',on:false}],
     units:U,bookings:[],contacts:[],owner:{name:'',address:'',siret:'',email:'azurmare@groupepbi.immo',tel:'04 94 46 15 02 · 06 70 32 74 43',logo:''},
     docSet:{arrivee:'15h00',depart:'10h00',validite:7,annulation:"Les arrhes de 25 % versées à la réservation ne sont pas remboursables. Le solde est à régler 30 jours avant l'arrivée, sans rappel de la résidence. En cas de départ anticipé, quelle qu'en soit la raison, le séjour reste intégralement dû.",tva:'',mediateur:'',reglement:'animaux acceptés uniquement sur accord préalable de la résidence ; respect de la tranquillité du voisinage et des espaces communs.',juridiction:'du lieu de situation du logement',cautionModalites:"Il n'est pas encaissé : il est sécurisé via le partenaire Swikly."},
-    docs:docDefaults(),planSel:null,planDays:28,planPin:true,docsVer:3,tax:{name:'Le Lavandou',pct:5,cap:3.6,dep:10,reg:0,rates:{1:0.8,2:1,3:1.7,4:2.6,5:3.6}}};
+    docs:docDefaults(),photos:DEFPHOTOS(),planSel:null,planDays:28,planPin:true,docsVer:3,tax:{name:'Le Lavandou',pct:5,cap:3.6,dep:10,reg:0,rates:{1:0.8,2:1,3:1.7,4:2.6,5:3.6}}};
 }
 const CITY=[['Lyon','69003'],['Paris','75011'],['Lille','59000'],['Bordeaux','33000'],['Toulouse','31000'],['Nantes','44000']];
 function seed(){
@@ -405,7 +418,8 @@ const needUnits=()=>'<div class="card"><p class="empty">Ajoutez d\'abord vos log
 
 function vAccueil(){
   let w='';
-  if(!S.bookings.length)w='<div class="welcome"><h2>Bienvenue dans la gestion de la résidence Azur-Mare</h2><p>Les 17 logements (14 T1, 1 T2, 2 T3), les saisons et les tarifs 2026 du site de la résidence sont déjà en place, et tout reste modifiable. Il ne reste qu\'à saisir vos réservations, ou à charger des réservations d\'exemple pour tout tester.</p><div class="btns"><button class="btn pri" data-act="newres">+ Nouvelle réservation</button><button class="btn" data-act="example">Charger des réservations d\'exemple</button><button class="btn" data-act="tab" data-tab="tarifs">Voir les tarifs</button></div></div>';
+  const ph=(S.photos&&S.photos.res&&S.photos.res[0])||'';
+  w='<div class="welcome hero"'+(ph?' style="background-image:linear-gradient(90deg,rgba(25,30,24,.88) 0%,rgba(25,30,24,.55) 55%,rgba(25,30,24,.15) 100%),url(\''+ph+'\')"':'')+'><h2>'+(S.bookings.length?esc(S.name):'Bienvenue dans la gestion de la résidence Azur-Mare')+'</h2><p>'+(S.bookings.length?esc(S.address)+' · '+S.units.length+' logements ('+S.types.map(t=>S.units.filter(u=>u.type===t).length+' '+t).join(', ')+')':'Les 17 logements (14 T1, 1 T2, 2 T3), les saisons et les tarifs 2026 du site de la résidence sont déjà en place, et tout reste modifiable. Il ne reste qu\'à saisir vos réservations, ou à charger des réservations d\'exemple pour tout tester.')+'</p><div class="btns"><button class="btn pri" data-act="newres">+ Nouvelle réservation</button>'+(S.bookings.length?'':'<button class="btn" data-act="example">Charger des réservations d\'exemple</button>')+'<button class="btn" data-act="lb" data-t="res" data-i="0">Voir la résidence</button><button class="btn" data-act="tab" data-tab="logements">Photos des logements</button></div></div>';
   const occ=Math.round(occupancy(TODAY,30)*100);
   const arr=stays().filter(b=>b.from>=TODAY&&b.from<add(TODAY,7)).length;
   const P=allPays(),due=P.filter(x=>!x.p.paid&&x.p.kind!=='caution').reduce((a,x)=>a+x.p.amount,0);
@@ -487,8 +501,28 @@ function vResas(){
   return '<div class="card"><h2>Réservations <span class="chips"><input type="search" id="rq" placeholder="Rechercher un client ou un logement" value="'+esc(resF.q)+'" style="width:240px">'+chip('all','Toutes')+chip('avenir','À venir')+chip('cours','En séjour')+chip('fin','Terminées')+chip('option','Options')+chip('annule','Annulées')+'</span></h2><div id="rl">'+rlHtml()+'</div></div>';
 }
 
+let PT='T1';
+const photosOf=k=>(S.photos&&S.photos[k])||[];
 function galerie(){
-  return '<div class="card"><h2>Photos de la résidence <span class="pill info">site azurmareresidence.com</span></h2><div class="gal">'+PHOTOS.map(p=>'<a href="'+p.replace('?w=640','')+'" target="_blank" rel="noopener"><img loading="lazy" src="'+p+'" alt="Photo de la résidence Azur-Mare" onerror="this.parentNode.remove()"></a>').join('')+'</div></div>';
+  const keys=S.types.concat(['res']),lab=k=>k==='res'?'Résidence':k;
+  if(!keys.includes(PT))PT=keys[0];
+  const L=photosOf(PT);
+  return '<div class="card"><h2>Photos <span class="chips">'+keys.map(k=>'<button class="btn sm'+(k===PT?' pri':'')+'" data-act="phtab" data-t="'+k+'">'+lab(k)+' ('+photosOf(k).length+')</button>').join('')+'</span></h2>'+
+  (PT==='res'?'<p class="empty" style="margin:0 0 8px">La première photo de « Résidence » s\'affiche en haut de l\'accueil.</p>':'')+
+  '<div class="pgal">'+L.map((p,i)=>'<div class="pth"><img loading="lazy" src="'+esc(p)+'" alt="Photo '+esc(lab(PT))+'" data-act="lb" data-t="'+PT+'" data-i="'+i+'" onerror="this.style.opacity=.2"><div class="pe"><button data-act="phl" data-t="'+PT+'" data-i="'+i+'" title="Avancer">◀</button><button data-act="phr" data-t="'+PT+'" data-i="'+i+'" title="Reculer">▶</button>'+(PT==='res'&&i===0?'':'<button data-act="phhome" data-t="'+PT+'" data-i="'+i+'" title="Mettre en photo d\'accueil">🏠</button>')+'<button data-act="phdel" data-t="'+PT+'" data-i="'+i+'" title="Supprimer">✕</button></div></div>').join('')+
+  '<label class="pth" style="display:grid;place-items:center;height:105px;border:2px dashed #b9c4b5;border-radius:10px;cursor:pointer;color:#5a6a56;text-align:center;font-size:14px">+ Ajouter des photos<input type="file" id="phadd" accept="image/*" multiple hidden></label></div>'+
+  '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><input id="phurl" placeholder="ou coller le lien d\'une photo (https://…)" style="flex:1;min-width:200px"><button class="btn sm" data-act="phurl">Ajouter le lien</button></div></div>';
+}
+let LB=null;
+function lbShow(){
+  let v=$('#lbv');if(!v){v=document.createElement('div');v.id='lbv';v.className='lbv';document.body.appendChild(v)}
+  v.innerHTML='<img src="'+esc(LB.l[LB.i].replace('?w=800',''))+'" alt="Photo" onerror="this.src=\''+esc(LB.l[LB.i])+'\'"><button class="lbp" data-act="lbn" data-d="-1" aria-label="Précédente">‹</button><button class="lbn" data-act="lbn" data-d="1" aria-label="Suivante">›</button><button class="lbf" data-act="lbfs" aria-label="Plein écran">⛶</button><button class="lbx" data-act="lbx" aria-label="Fermer">×</button><div class="lbc">'+(LB.i+1)+' / '+LB.l.length+'</div>';
+}
+function lbOpen(k,i){const l=photosOf(k);if(!l.length)return;LB={l,i:Math.min(i,l.length-1)};lbShow()}
+function lbClose(){const v=$('#lbv');if(v)v.remove();LB=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function phAdd(k,src){(S.photos[k]=S.photos[k]||[]).push(src)}
+function phFiles(files){
+  let n=0;[...files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);phAdd(PT,c.toDataURL('image/jpeg',.8));if(++n===files.length){save();render();toast('Photos ajoutées')}};im.src=r.result};r.readAsDataURL(f)});
 }
 function vLogements(){
   const c=t=>S.units.filter(u=>u.type===t);
@@ -643,7 +677,7 @@ function fix(o){
   if(!o.tax)o.tax=D.tax;if(o.planPin===undefined)o.planPin=true;if(o.owner.logo===undefined)o.owner.logo='';
   if(o.docSet.mediateur===undefined)o.docSet.mediateur='';if(o.docSet.reglement===undefined)o.docSet.reglement='';if(o.docSet.juridiction===undefined)o.docSet.juridiction=D.docSet.juridiction;
   if(o.docsVer!==3){o.docs=docDefaults();o.docsVer=3}
-  if(o.docSet.cautionModalites===undefined)o.docSet.cautionModalites='';o.seasons.forEach(k=>{if(!k.short)k.short={}});if(!o.rules.cautionBy)o.rules.cautionBy={};
+  if(!o.photos)o.photos=DEFPHOTOS();if(o.docSet.cautionModalites===undefined)o.docSet.cautionModalites='';o.seasons.forEach(k=>{if(!k.short)k.short={}});if(!o.rules.cautionBy)o.rules.cautionBy={};
   o.units.forEach(u=>{if(u.stars===undefined){u.stars='';u.reg='';u.dpe='';u.desc=''}});
   o.bookings.forEach(b=>{if(b.status==='bloque')return;if(b.free===undefined){b.free={opts:[],tax:false};b.remise=0}
     if(b.lines&&b.lines[0]&&b.lines[0].kind===undefined)b.lines.forEach(l=>{const sk=o.seasons.find(s=>l.label.startsWith(s.label+' · '));
@@ -1212,6 +1246,15 @@ document.addEventListener('click',e=>{
     case 'xrep':openReport(t.dataset.k);break;
     case 'bxyear':BX={from:t.dataset.y+'-01-01',to:t.dataset.y+'-12-31'};render();break;
     case 'bxseason':{const r=S.ranges.find(x=>x.s===id);if(!r){toast('Aucune période définie pour cette saison');break}const y=+BX.from.slice(0,4);BX={from:y+'-'+r.f,to:(r.f<=r.t?y:y+1)+'-'+r.t};render();break}
+    case 'lb':lbOpen(t.dataset.t,+t.dataset.i);break;
+    case 'lbn':if(LB){LB.i=(LB.i+ +t.dataset.d+LB.l.length)%LB.l.length;lbShow()}break;
+    case 'lbx':lbClose();break;
+    case 'lbfs':{const v=$('#lbv');if(document.fullscreenElement)document.exitFullscreen();else if(v&&v.requestFullscreen)v.requestFullscreen().catch(()=>{})}break;
+    case 'phtab':PT=t.dataset.t;render();break;
+    case 'phdel':photosOf(t.dataset.t).splice(+t.dataset.i,1);save();render();break;
+    case 'phl':case 'phr':{const l=photosOf(t.dataset.t),i=+t.dataset.i,j=a==='phl'?i-1:i+1;if(j>=0&&j<l.length){const x=l[i];l[i]=l[j];l[j]=x;save();render()}}break;
+    case 'phhome':{const x=photosOf(t.dataset.t).splice(+t.dataset.i,1)[0];S.photos.res=S.photos.res||[];S.photos.res.unshift(x);PT='res';save();render();toast('Photo d\'accueil changée')}break;
+    case 'phurl':{const u=($('#phurl').value||'').trim();if(/^https?:\/\//.test(u)){phAdd(PT,u);save();render()}else toast('Collez un lien commençant par https://')}break;
     case 'logodel':S.owner.logo='';save();render();break;
     case 'refund':{const b=byId(id),p=b.pays.find(x=>x.id===t.dataset.p);p.refunded=TODAY;save();render();openBooking(b.id);toast(b.rib==='recu'?'Caution restituée':'Caution restituée (RIB du client pas encore reçu)');break}
     case 'opendoc':openDoc(t.dataset.t,num,t.dataset.p);break;
@@ -1304,6 +1347,7 @@ document.addEventListener('change',e=>{
   if(t.dataset&&t.dataset.by){const y=+t.dataset.by,s=new Set(BY||[]);t.checked?s.add(y):s.delete(y);BY=[...s].sort();render();return}
   if(t.id==='bx-f'||t.id==='bx-t'){if(t.value){BX[t.id==='bx-f'?'from':'to']=t.value;if(BX.to<BX.from)BX.to=BX.from;render()}return}
   if(t.id==='ownlogo'&&t.files[0]){logoFromFile(t.files[0]);return}
+  if(t.id==='phadd'&&t.files.length){phFiles(t.files);return}
   if(t.classList&&t.classList.contains('bf-f')&&t.checked){const o=document.querySelector('.bf-o[value="'+t.value+'"]');if(o)o.checked=true}
   if(t.id==='pdays'){S.planDays=+t.value;save();render();return}
   if(t.dataset&&t.dataset.usel){const sel=new Set(S.planSel||S.units.map(u=>u.id));t.checked?sel.add(t.dataset.usel):sel.delete(t.dataset.usel);S.planSel=S.units.map(u=>u.id).filter(i=>sel.has(i));if(S.planSel.length===S.units.length)S.planSel=null;save();render();return}
@@ -1330,7 +1374,7 @@ document.addEventListener('change',e=>{
   else if(p[0]==='pay'){const pay=byId(p[1]).pays.find(x=>x.id===p[2]);if(p[3]==='amount')pay.amount=+t.value||0;else if(p[3]==='due')pay.due=t.value||pay.due;else pay.label=t.value;rerender=true}
   save();toast('Enregistré');if(rerender){const sy=window.scrollY;render();window.scrollTo(0,sy)}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(LB){if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight'){LB.i=(LB.i+1)%LB.l.length;lbShow()}else if(e.key==='ArrowLeft'){LB.i=(LB.i-1+LB.l.length)%LB.l.length;lbShow()}return}if(e.key==='Escape')closeModal()});
 
 load();render();
 </script>
